@@ -16,6 +16,7 @@
   var link = document.createElement('link');
   link.rel = 'stylesheet'; link.media = 'screen'; link.href = base + 'brand.css';
   document.head.appendChild(link);
+  (function () { var c = document.createElement('script'); c.src = base + 'copyright.js?v=20261209a'; document.head.appendChild(c); })();   // ownership notice on every page (Dec 9, 2026)
 
   var SERIF = "'Source Serif 4', Georgia, 'Times New Roman', serif";
   var SANS = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";

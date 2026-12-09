@@ -301,6 +301,14 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (!/math-keys\.js\?v=/.test(w) || !/SW_KEYS = 'always'/.test(w)) fail('J7', f, 'math-keys.js + SW_KEYS always');
   }
   if (!/SW_KEYS === 'always'/.test(rd('grade8/step-work.js'))) fail('J7', 'grade8/step-work.js', 'SW_KEYS = always keeps the workspace keys on screen');
+  /* L1 (Dec 9, 2026): the ownership notice on every page: copyright.js is loaded by site-bar.js and brand.js, links to terms.html, and stays off paper copies */
+  {
+    const c = rd('copyright.js');
+    if (!/All rights reserved/.test(c) || !/terms\.html/.test(c) || !/paper\|key\|mini/.test(c)) fail('L1', 'copyright.js', 'notice text, Terms link, off for paper/key/mini');
+    if (!/copyright\.js\?v=/.test(rd('site-bar.js'))) fail('L1', 'site-bar.js', 'does not load copyright.js');
+    if (!/copyright\.js\?v=/.test(rd('brand.js'))) fail('L1', 'brand.js', 'does not load copyright.js');
+    if (!fs.existsSync(path.join(ROOT, 'terms.html')) || !/All rights reserved/.test(rd('terms.html'))) fail('L1', 'terms.html', 'Terms of Use page missing');
+  }
   const lvh = rd('grade8/laser-vault.html');
   if (!/id="brief"/.test(lvh) || !/function fence\(/.test(lvh) || !/function drawObj\(/.test(lvh) || !/lv-tut/.test(lvh) || !/AGENT_MAP/.test(lvh)) fail('I9', 'grade8/laser-vault.html', 'briefing, agent, laser fences, objectives, guided first fence');
   const rr = rd('grade8/root-rocket.html');

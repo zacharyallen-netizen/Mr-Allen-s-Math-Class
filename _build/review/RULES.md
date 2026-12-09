@@ -140,6 +140,12 @@ J7. Winter Break Review notation + pictures (Nov 23, 2026, Zach: "buttons for no
     every device (window.SW_KEYS = 'always'), the exponent "Find the value" problems have a workspace that fills the box with the
     VALUE, and every angle problem has a to-scale picture (_build/winter_review/figs.py; no right-angle mark or measure on an
     unknown). The paper copies drop the key rows.
+
+## L. Ownership
+L1. Copyright notice (Dec 9, 2026, Zach: "copyright my entire website"): every page ends with "© 2026 Zach Allen · Mr. Allen's Math
+    Class. All rights reserved. · Terms of Use" (`copyright.js`, loaded by site-bar.js and brand.js; hub pages show it inside their
+    own .site-footer; full-screen games get a small pinned line; never on ?paper=1 / ?key=1 / ?mini=1 or in print, so PDFs are
+    unchanged). `terms.html` says who owns the site and what needs permission. The year grows by itself (2026–20xx).
     Every 3 different videos watched to the end = 5 minutes of Arcade time (arcade-pass.js, honor system, never locks).
 
 ## K. Finding things (Nov 18, 2026 site rebuild)

@@ -29,6 +29,7 @@
   if (!me || document.getElementById("site-bar")) return;
   if (/[?&]mini=1/.test(location.search)) return;                 // the small pop-out music player has no top bar
   var root = me.src.replace(/site-bar\.js(\?.*)?$/, "");          // site root URL
+  (function () { var c = document.createElement("script"); c.src = root + "copyright.js?v=20261209a"; document.head.appendChild(c); })();   // ownership notice on every page (Dec 9, 2026)
   var here = location.href.split("#")[0].split("?")[0];
   var rel  = here.indexOf(root) === 0 ? here.slice(root.length) : "";
   if (rel === "" || /\/$/.test(rel)) rel += "index.html";
