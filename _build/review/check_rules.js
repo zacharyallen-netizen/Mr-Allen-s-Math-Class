@@ -369,9 +369,10 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
       let n = 0;
       for (const std of Object.keys(data)) for (const t of data[std].targets) {
         n++;
-        for (const f of ['video', 'lesson', 'example', 'practice', 'notes', 'try']) if (t[f] && t[f].indexOf(SITE) !== 0) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': ' + f + ' link is not on the class website: ' + t[f]);
+        for (const f of ['video', 'lesson', 'walk', 'practice', 'notes', 'try']) if (t[f] && t[f].indexOf(SITE) !== 0) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': ' + f + ' link is not on the class website: ' + t[f]);
         if (!t.notes || !t['try']) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Notes + Practice (try) link');
-        if (!/^NC\.8\.G\.9$/.test(std) && !(t.video && t.lesson && t.example && t.practice)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Video / Lesson / Example / Practice');
+        if (!/^NC\.8\.G\.9$/.test(std) && !(t.video && t.lesson && t.walk && t.practice)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Video / Lesson / Walk (Example link) / Practice');
+        if (/^https?:/.test(t.example)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': the example text is a URL');
         if (!/^I (can|have|understand) /.test(t.ican)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': not an "I can" statement');
       }
       if (n !== 219) fail('M1', 'TrackerData.gs', 'expected 219 targets, found ' + n);

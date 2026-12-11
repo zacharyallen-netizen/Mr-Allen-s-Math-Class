@@ -171,7 +171,7 @@ if (mode === 'sample') {
     targets: byStd[std].map((t, i) => { const K = links[t.code], L = LAB[t.code];
       ['video', 'lesson', 'practice', 'notes', 'try'].forEach(f => { if (K[f]) site(K[f]); });
       return { n: i + 1, code: t.code, level: t.level, label: L.label, ican: t.ican, example: L.example,
-        video: K.video || '', lesson: K.lesson || '', example: K.example || '', lessonNum: K.lesson_num || '', practice: K.practice || '', notes: K.notes, notesName: /notes/i.test(K.notes_name) ? 'Notes' : 'Unit page', try: K.try }; }) })) })) };
+        video: K.video || '', lesson: K.lesson || '', walk: K.example || '', lessonNum: K.lesson_num || '', practice: K.practice || '', notes: K.notes, notesName: /notes/i.test(K.notes_name) ? 'Notes' : 'Unit page', try: K.try }; }) })) })) };
   fs.writeFileSync(path.join(OUT, 'tracker_data.json'), JSON.stringify(out));
   console.log('data written:', out.units.reduce((a, u) => a + u.standards.reduce((b, s) => b + s.targets.length, 0), 0), 'targets');
 }

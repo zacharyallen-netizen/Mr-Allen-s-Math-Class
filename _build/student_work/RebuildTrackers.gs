@@ -309,7 +309,7 @@ function fillTargetCell_(cell, t) {
 
   var links = [];
   // Zach, Dec 11, 2026: Video · Example · Practice (Unit 9 has no Skill Builders: Notes · Practice). Example = the lesson's Walk through.
-  if (t.video) links.push(['▶ Video ' + t.lessonNum, t.video], ['Example', t.example]);
+  if (t.video) links.push(['▶ Video ' + t.lessonNum, t.video], ['Example', t.walk]);   // t.walk = the lesson's Walk through; t.example = the example SENTENCE
   else links.push([t.notesName || 'Notes', t.notes]);
   links.push(['Practice →', t['try']]);
   links.forEach(function (l) { if (String(l[1]).indexOf(RT.SITE) !== 0) throw new Error('Link not on the class website: ' + l[1]); });
