@@ -265,13 +265,30 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (!/fx-print/.test(fx) || /'Printables ▾'/.test(fx)) fail('K1', 'student-fx.js', 'PDF / answer key buttons in a Print it bar at the TOP, not folded at the bottom');
     for (const id of ['today', 'learn', 'practice-review', 'my-progress', 'take-a-break']) if (!new RegExp('id="' + id + '"').test(home)) fail('K1', 'grade8/index.html', 'Start here today + the four groups (' + id + ')');
     if (!/site-config\.js/.test(home) || !/thisUnit:\s*\d/.test(cfg)) fail('K1', 'site-config.js', 'thisUnit drives the This unit button');
-    for (const t of ["title: 'Learn'", "title: 'Practice & Review'", "title: 'My Progress'", "title: 'Take a Break'", 'class="srch"']) if (sn.indexOf(t) < 0) fail('K1', 'side-nav.js', 'same four groups + search (' + t + ')');
+    for (const t of ["title: 'Learn'", "title: 'Practice & Review'", "title: 'My Progress'", "title: 'Arcade, Music & Extras'", 'class="srch"']) if (sn.indexOf(t) < 0) fail('K1', 'side-nav.js', 'same four groups + search (' + t + ')');
     { const dg = rd('_build/student_work/Digit.gs'), sw = rd('_build/student_work/StudentWork.gs');
       if (!/getActiveUser\(\)/.test(dg) || !/teacher = owner && email === owner/.test(dg) || !/if \(teacher\) \{\s*if \(!p\.student\)/.test(dg)) fail('K2', 'Digit.gs', 'student only from the signed-in account; &student= only for the owner');
       if (!/digitEsc_/.test(dg) || /appendRow|setValue|insertSheet/.test(dg)) fail('K2', 'Digit.gs', 'escape sheet values; never write');
       if (!/p\.digit\) return digitPage_/.test(sw)) fail('K2', 'StudentWork.gs', 'doGet sends ?digit=1 to Digit.gs');
       if (!/script\\\.google\\\.com/.test(home)) fail('K2', 'grade8/index.html', 'Ask Digit link only for a script.google.com address'); }
-    for (let n = 1; n <= 9; n++) if (!/<!--unit-extras-->/.test(rd('grade8/unit' + n + '.html'))) fail('K1', 'grade8/unit' + n + '.html', 'Also for this unit row (python3 _build/unit_extras.py)');
+    for (let n = 1; n <= 9; n++) {   // L2 (Dec 11, 2026): "More for Unit N" at the END, after the Pre-Tests, with no link the page already has; jump row under the goals
+      const u = rd('grade8/unit' + n + '.html'), m = /<!--unit-extras-->([\s\S]*?)<!--\/unit-extras-->/.exec(u);
+      if (!m) { fail('K1', 'grade8/unit' + n + '.html', 'More for this unit section (python3 _build/unit_extras.py)'); continue; }
+      const rest = u.replace(m[0], '');
+      if (m.index < u.lastIndexOf('id="pretest"') || !/More for Unit \d/.test(m[1])) fail('L2', 'grade8/unit' + n + '.html', '"More for Unit N" must come after the Pre-Tests');
+      for (const h of m[1].match(/href="[^"]+"/g) || []) if (rest.indexOf(h) >= 0) fail('L2', 'grade8/unit' + n + '.html', 'link repeated in More for Unit N: ' + h);
+      if (u.indexOf('<!--/unit-goals--><!--unit-path-->') < 0) fail('L2', 'grade8/unit' + n + '.html', 'the In this unit row must follow What you will learn (python3 _build/unit_path.py)');
+      if (/section-label"[^>]*>Games[\s\S]*section-label"[^>]*>Games/.test(u)) fail('L2', 'grade8/unit' + n + '.html', 'two Games & Extras sections');
+    }
+    { const li = sn.indexOf("X('Materials Index'"), fl = sn.indexOf("X('Math in Financial Literacy'");   // L2(b)
+      if (li < 0 || fl < 0 || li < fl) fail('L2', 'side-nav.js', 'Learn: Materials Index must be the last link, after Math in Financial Literacy');
+      const hm = home.indexOf('href="materials_index.html"'), hf = home.indexOf('href="math-finlit/index.html"');
+      if (hm < hf) fail('L2', 'grade8/index.html', 'Materials Index card after Math in Financial Literacy');
+      const eog = rd('grade8/8th_grade_eog_hub.html');   // L2(c)
+      if (/show\('ela'|show\('sci'|id="ela"|id="sci"|ELA Q\d|Sci Q\d/.test(eog)) fail('L2', 'grade8/8th_grade_eog_hub.html', 'EOG Prep is math only (no English / Science tabs)');
+      for (const f of ['grade8/index.html', 'grade7/index.html']) if (/door-t">Take a Break</.test(rd(f))) fail('L2', f, 'group is "Arcade, Music & Extras" now');   // L2(d)
+      if (!/class="home" href="' \+ root \+ 'index\.html"/.test(sn) || !/class="menu" data-open=""/.test(sn) || /class="logo"/.test(sn) || !/class="dhome"/.test(sn)) fail('L2', 'side-nav.js', 'rail: Home link to index.html, then a Menu button; drawer title is a Home link');   // L2(e)
+    }
     if (!/window\.SITE_SEARCH = /.test(si) || si.indexOf('vocab-flashcards.html') < 0) fail('K1', 'search-index.js', 'rebuild with python3 _build/search_index.py');
     const homeLinks = (home.match(/href="([^"#]+)/g) || []).map(h => h.slice(6)); for (const h of ['anchor_charts.html', 'vocab-flashcards.html', 'skill-builders.html', 'arcade.html', 'reset-room.html', 'grading.html', 'benchmarks.html', '8th_grade_eog_hub.html', 'materials_index.html', 'winter-break-review-v2.html']) if (homeLinks.indexOf(h) < 0) fail('K1', 'grade8/index.html', 'missing card ' + h); }
   { const home = rd('grade8/index.html');   /* K3: doors + unit paths + Quick Checks */

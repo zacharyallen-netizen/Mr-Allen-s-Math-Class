@@ -6,7 +6,8 @@ On unit1-9.html it:
   1. puts a "Quick Check" section (link to unitN-screener.html, built by _build/screener/make.py) before the first section;
   2. gives every section label an id and an icon (data-ic, drawn by CSS) and adds a plain meaning in parentheses to the
      class terms (Targeted Practice (homework), Pre-Test (practice test ...), EOG Practice (...), Tutorial (...));
-  3. writes an "In this unit" row of numbered jump links, in page order, right after the "Also for this unit" row.
+  3. writes an "In this unit" row of numbered jump links, in page order, right after "What you will learn"
+     (Dec 11, 2026: the "More for Unit N" chips moved to the end of the page, so the row now follows the goals block).
 Nothing is locked or reordered. units3-4.html gets the plain meanings and icons only.
 Safe to rerun; run it LAST, after unit_start_here.py, unit_extras.py and build_units34.py:   python3 _build/unit_path.py
 """
@@ -29,6 +30,7 @@ PLAIN = [  # (label regex, plain meaning, icon, short name for the path row)
     (r'^Practice( \d)?$', None, 'practice', None),
     (r'^Printable Project$', None, 'project', 'Project'),
     (r'^Games &amp; Extras$', None, 'games', 'Games'),
+    (r'^More for Units? [\d–]+$', 'extra help and review', 'more', 'More'),
 ]
 ICON = {  # simple line icons (24×24, stroke = currentColor through a CSS mask)
  'check':    '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
@@ -41,6 +43,7 @@ ICON = {  # simple line icons (24×24, stroke = currentColor through a CSS mask)
  'tutorial': '<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',
  'review':   '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
  'project':  '<path d="M3 17L17 3l4 4L7 21H3z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+ 'more':     '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
 }
 def svg_url(body):
     s = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" '
@@ -102,7 +105,7 @@ def process(fn, unit):
     if unit:
         row = '<nav class="unit-path" aria-label="In this unit"><b>In this unit:</b>' + ''.join(
             f'<a href="#{sid}"{" class=qc" if sid == "screener" else ""}><span class="n">{i + 1}</span>{t}</a>' for i, (sid, t) in enumerate(path)) + '</nav>'
-        anchor = '<!--/unit-extras-->' if '<!--/unit-extras-->' in s else '<!--/unit-goals-->'
+        anchor = '<!--/unit-goals-->'
         assert anchor in s, fn
         s = s.replace(anchor, anchor + '<!--unit-path-->' + row + '<!--/unit-path-->', 1)
     s = s.replace('</head>', CSS + '\n</head>', 1)

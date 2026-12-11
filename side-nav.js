@@ -32,7 +32,7 @@
     ['unit4.html', 'Unit 4', 'Angles & Geometry'], ['units3-4.html', 'Units 3–4', 'Pre-Test & Tutorial'], ['unit5.html', 'Unit 5', 'Pythagorean Theorem'],
     ['unit6.html', 'Unit 6', 'Functions, Slope & Systems'], ['unit7.html', 'Unit 7', 'Data Analysis'], ['unit8.html', 'Unit 8', 'Transformations'], ['unit9.html', 'Unit 9', 'Volume']];
   /* Nov 18, 2026 site rebuild (Zach: students knowing what is available and where to find it): the same FOUR groups
-     as the 8th Grade home page (Learn · Practice & Review · My Progress · Take a Break), then Math 1, Calculators and
+     as the 8th Grade home page (Learn · Practice & Review · My Progress · Arcade, Music & Extras [was "Take a Break" until Dec 11, 2026]), then Math 1, Calculators and
      Class Info. "This unit" comes from site-config.js (thisUnit). A search box at the top of the drawer searches
      search-index.js (built by _build/search_index.py). */
   var X = function (t, h, n) { return { t: t, h: h, n: n }; };
@@ -40,8 +40,9 @@
     { id: 'le', icon: 'book', label: 'Learn', title: 'Learn', desc: 'Your units. Each unit page has the notes, practice, Targeted Practice (homework) and pre-test in order, plus games for that unit.',
       links: [{ t: 'This unit', h: 'grade8/index.html', tu: 1 }, { t: 'Ask Digit', dg: 1 }, X('8th Grade home', 'grade8/index.html')].concat(U.map(function (u) { return X(u[1], 'grade8/' + u[0], u[2]); }))
         .concat([X('Anchor Charts', 'grade8/anchor_charts.html', 'one chart for each unit'), X('Formula Sheet', 'grade8/formulas.html'), X('Vocabulary', 'grade8/vocabulary.html', 'key words for every unit'),
-          X('Interactive Tools', 'grade8/tools.html'), X('Materials Index', 'grade8/materials_index.html', 'every PDF and answer key'),
-          X('Math in Science', 'grade8/math-science/index.html'), X('Math in Financial Literacy', 'grade8/math-finlit/index.html')]),
+          X('Interactive Tools', 'grade8/tools.html'),
+          X('Math in Science', 'grade8/math-science/index.html'), X('Math in Financial Literacy', 'grade8/math-finlit/index.html'),
+          X('Materials Index', 'grade8/materials_index.html', 'every PDF and answer key')]),   // last (Dec 11, 2026, Zach)
       sec: ['grade8/unit', 'grade8/units', 'grade8/index.html', 'grade8/homework_turn_in', 'grade8/anchor', 'grade8/formulas', 'grade8/vocabulary.html', 'grade8/tools', 'grade8/materials_index', 'grade8/math-science', 'grade8/math-finlit', 'grade8/volume'] },
     { id: 'pr', icon: 'puzzle', label: 'Practice', title: 'Practice & Review', desc: 'Stuck on a skill, or getting ready for a test? Short lessons, flashcards and test practice.',
       links: [X('Skill Builders', 'grade8/skill-builders.html', 'short lessons and videos'), X('Vocab Flashcards & Blitz', 'grade8/vocab-flashcards.html', 'learn the words, then race the Blitz'),
@@ -52,7 +53,7 @@
     { id: 'gr', icon: 'star', label: 'Progress', title: 'My Progress', desc: 'How grades work: the 1–5 scale, your I Can Tracker, the I Can targets, and how to raise a score.',
       links: [{ t: 'Ask Digit', dg: 1 }, X('Grading & Standards', 'grade8/grading.html'), X('Video: your folder and I Can Tracker', 'grade8/grading.html#video-trackers', '2 minutes with Digit'),
         X('Durable Skills', 'grade8/durable-skills.html', 'good work habits')], sec: ['grade8/grading', 'grade8/targets/', 'grade8/durable'] },
-    { id: 'ar', icon: 'game', label: 'Break', title: 'Take a Break', desc: 'Finished your work? Math games, a calm-down room and focus music.',
+    { id: 'ar', icon: 'game', label: 'Arcade', title: 'Arcade, Music & Extras', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
       links: [X('Math Arcade', 'grade8/arcade.html', 'every math game'), X('Reset Room', 'grade8/reset-room.html', 'calm-down activities'), { t: 'Chill Math Music', n: 'small player that keeps playing', music: true }],
       sec: ['grade8/arcade', 'grade8/reset-room', 'grade8/ripples', 'grade8/drift'] },
     { id: 'm1', icon: 'm1', label: 'Math 1', title: 'NC Math 1', desc: 'For students in NC Math 1. Your teacher gives you the password.', links: [X('NC Math 1 home', 'math1/index.html'), X('Math 1 Arcade', 'math1/arcade.html', 'a game for every Math 1 unit')], sec: ['math1/'] },
@@ -83,7 +84,7 @@
         sec: ['grade7/skill'] },
       { id: 'gr', icon: 'star', label: 'Progress', title: 'My Progress', desc: 'Good work habits and class information.',
         links: [X('Durable Skills', 'grade8/durable-skills.html', 'good work habits'), X('Class Information', 'class-information.html')], sec: [] },
-      { id: 'ar', icon: 'game', label: 'Break', title: 'Take a Break', desc: 'Finished your work? Math games, a calm-down room and focus music.',
+      { id: 'ar', icon: 'game', label: 'Arcade', title: 'Arcade, Music & Extras', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
         links: [X('7th Grade Arcade', 'grade7/arcade.html', 'every 7th grade math game'), X('Reset Room', 'grade8/reset-room.html', 'calm-down activities'), { t: 'Chill Math Music', n: 'small player that keeps playing', music: true }],
         sec: ['grade7/arcade', 'grade7/market', 'grade7/canyon', 'grade7/lantern'] });
     /* Zach (Nov 20, 2026): 7th grade can open the 8th grade site, but the 7th grade menu does not show Math 1. */
@@ -107,11 +108,16 @@
     '.rail{position:fixed;left:0;top:0;bottom:0;width:' + W + 'px;background:#1E2D4F;color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:stretch;z-index:2147483000;padding:8px 0;box-shadow:1px 0 0 rgba(0,0,0,.08)}' +
     '.rail button{background:none;border:0;color:#D9DEE8;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;cursor:pointer;position:relative;width:100%}' +
     '.rail button:hover{color:#fff;background:rgba(255,255,255,.06)}.rail button.cur{color:#fff}.rail button.cur::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#FFC107}' +
-    '.rail .logo{font:600 17px "Source Serif 4",Georgia,serif;color:#fff;padding:12px 2px 14px}.rail .logo small{font:500 10px Inter,sans-serif;color:#AEB7C8;letter-spacing:.04em}' +
+    /* Dec 11, 2026 (Zach: the "MA MENU" button was confusing; the top left should take the visitor back to the home page):
+       a Home link (house icon) at the very top, then a Menu button that opens the drawer. */
+    '.rail a.home{color:#FFC107;text-decoration:none;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 9px;width:100%}' +
+    '.rail a.home:hover,.rail a.home:focus-visible{color:#fff;background:rgba(255,255,255,.06)}.rail a.home svg{width:26px;height:26px}' +
+    '.rail button.menu{border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:4px;padding-bottom:11px}' +
     '.rail .sp{flex:1}.rail .mus.on{color:#FFC107}' +
     '.scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:2147483001}.scrim[hidden],.drawer[hidden]{display:none}' +
     '.drawer{position:fixed;left:0;top:0;bottom:0;width:min(380px,92vw);background:#fff;color:#1E2D4F;font-family:Inter,system-ui,sans-serif;z-index:2147483002;box-shadow:8px 0 30px rgba(15,23,42,.25);display:flex;flex-direction:column}' +
     '.dh{display:flex;align-items:center;justify-content:space-between;background:#1E2D4F;color:#fff;padding:14px 16px}.dh b{font:600 19px "Source Serif 4",Georgia,serif}.dh span{font-size:12px;color:#AEB7C8;display:block}' +
+    '.dh a.dhome{color:#fff;text-decoration:none}.dh a.dhome:hover b,.dh a.dhome:focus-visible b{color:#FFC107}' +
     '.dh button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
     '.list{overflow:auto;padding:8px 10px 20px;flex:1}' +
     '.sec{border-radius:12px;margin:4px 0}.sec.open{background:#F7F7F4}' +
@@ -131,10 +137,11 @@
     '@media (max-width:760px){.rail{display:none}.mob{display:inline-flex}}' +
     '@media print{.rail,.mob,.drawer,.scrim{display:none!important}}';
   if (G7) css = css.replace(/#1E2D4F/g, '#3E2414').replace(/#FFC107/g, '#F2B13C').replace(/#E0A800/g, '#D98E1C').replace(/#EEF1F6/g, '#F6E7C8').replace(/#FFF6D6/g, '#FCEBC8').replace(/#FFFBEB/g, '#FFF8EB').replace(/#AEB7C8/g, '#D9C6AE').replace(/#D9DEE8/g, '#EADCC8').replace(/#8A6100/g, '#8A4B0F');
-  var rail = '<div class="rail"><button type="button" class="logo" data-open="" aria-label="Open the menu">MA<small>MENU</small></button><button type="button" class="sbtn" aria-label="Search the site">' + svg(I.search) + '<span>Search</span></button>' +
+  var rail = '<div class="rail"><a class="home" href="' + root + 'index.html" aria-label="Home page: Mr. Allen\'s Math Class">' + svg(I.home, 26) + '<span>Home</span></a>' +
+    '<button type="button" class="menu" data-open="" aria-label="Open the menu">' + svg(I.menu) + '<span>Menu</span></button><button type="button" class="sbtn" aria-label="Search the site">' + svg(I.search) + '<span>Search</span></button>' +
     S.map(function (s) { return '<button type="button" data-open="' + s.id + '" class="' + (s.id === cur ? 'cur' : '') + '" aria-label="' + esc(s.title) + '">' + svg(I[s.icon]) + '<span>' + esc(s.label) + '</span></button>'; }).join('') +
     '<span class="sp"></span><button type="button" class="mus" aria-label="Music player">' + svg(I.note) + '<span>Music</span></button></div>';
-  var drawer = '<div class="scrim" hidden></div><div class="drawer" hidden role="dialog" aria-label="Menu"><div class="dh"><div><b>Mr. Allen</b><span>Mathematics</span></div><button type="button" class="x" aria-label="Close the menu">' + svg(I.close, 18) + '</button></div><div class="srch"><input type="search" placeholder="Search: slope, exponents, games…" aria-label="Search the site"><div class="res" role="list"></div></div><div class="list">' +
+  var drawer = '<div class="scrim" hidden></div><div class="drawer" hidden role="dialog" aria-label="Menu"><div class="dh"><a class="dhome" href="' + root + 'index.html" aria-label="Home page: Mr. Allen\'s Math Class"><b>Mr. Allen</b><span>Mathematics · Home page</span></a><button type="button" class="x" aria-label="Close the menu">' + svg(I.close, 18) + '</button></div><div class="srch"><input type="search" placeholder="Search: slope, exponents, games…" aria-label="Search the site"><div class="res" role="list"></div></div><div class="list">' +
     S.map(function (s) {
       return '<div class="sec' + (s.id === cur ? ' cur' : '') + '" data-id="' + s.id + '"><button type="button" class="sh" aria-expanded="false">' + '<span class="ic">' + svg(I[s.icon]) + '</span><span class="tx">' + esc(s.title) + '</span><span class="chev">' + svg(I.chev, 16) + '</span></button>' +
         '<div class="sb" hidden><p>' + esc(s.desc) + '</p>' + s.links.map(function (l) {

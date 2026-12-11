@@ -147,12 +147,23 @@ L1. Copyright notice (Dec 9, 2026, Zach: "copyright my entire website"): every p
     own .site-footer; full-screen games get a small pinned line; never on ?paper=1 / ?key=1 / ?mini=1 or in print, so PDFs are
     unchanged). `terms.html` says who owns the site and what needs permission. The year grows by itself (2026–20xx).
     Every 3 different videos watched to the end = 5 minutes of Arcade time (arcade-pass.js, honor system, never locks).
+L2. Less to wade through (Dec 11, 2026, Zach: "Students and parents get overwhelmed easily and are prone to giving up"):
+    (a) on every unit page the extra links (anchor chart, Skill Builders lessons + practice, vocab flashcards, glossary) come
+    at the END, after the Pre-Tests, as "More for Unit N" (_build/unit_extras.py), and a link already on the page (the games
+    are in Games & Extras) is NOT repeated there; the "In this unit" jump row stays right under "What you will learn".
+    (b) Side menu, Learn: Materials Index is the LAST link, after Math in Financial Literacy (same on the 8th Grade home).
+    (c) EOG Prep (grade8/8th_grade_eog_hub.html) is MATH ONLY: the English and Science tabs, panes and flashcard decks were
+    removed (they are in git history). Math in Science / Math in Financial Literacy live under Learn and were not touched.
+    (d) The group "Take a Break" is now "Arcade, Music & Extras" (side menu title, rail label Arcade, 8th and 7th grade home doors).
+    (e) The top left of the side rail is a HOME link (house icon, "Home" → the main home page index.html), then a "Menu" button
+        that opens the drawer; the drawer title is a Home link too (phones). The old "MA MENU" button (which only opened the
+        menu) is gone.
 
 ## K. Finding things (Nov 18, 2026 site rebuild)
 K1. Students can find everything: the 8th Grade home starts with "Start here today" (This unit from site-config.js, Get help
     with a skill, Take a break) and "What's new", then the same FOUR groups as the side menu (Learn · Practice & Review ·
-    My Progress · Take a Break); the side menu has a Search box (search-index.js); every unit page has an "Also for this
-    unit" row (games, anchor chart, Skill Builders, vocab); PDFs and answer keys sit in a Print it bar right under the
+    My Progress · Arcade, Music & Extras [named "Take a Break" until Dec 11, 2026]); the side menu has a Search box
+    (search-index.js); every unit page has a "More for Unit N" section (anchor chart, Skill Builders, vocab; see L2); PDFs and answer keys sit in a Print it bar right under the
     page title (never folded away at the bottom); new cards carry data-new and get a NEW badge for 14 days. No old card or
     page link is removed from the home page.
 K2. Ask Digit (_build/student_work/Digit.gs, Nov 18, 2026): a student sees ONLY their own work. The student comes from the
@@ -161,7 +172,7 @@ K2. Ask Digit (_build/student_work/Digit.gs, Nov 18, 2026): a student sees ONLY 
     page writes nothing. The website button stays hidden until site-config.js digitUrl is a script.google.com address.
 K3. Doors and unit paths (Nov 19, 2026; Zach approved the plan "four big doors ... a picture or icon for each door and section",
     "keep things in sequence but allow students to move through different parts", plain meanings in parentheses, one way to get around):
-    the 8th Grade home is the gold "This unit" bar + FOUR picture doors (Learn · Practice & Review · My Progress · Take a Break);
+    the 8th Grade home is the gold "This unit" bar + FOUR picture doors (Learn · Practice & Review · My Progress · Arcade, Music & Extras);
     a door opens its group below (#learn etc. open it too, so menu links work); the old jump-chip row is gone; What's new is one line.
     Every card is still on the home page (inside its group). Every unit page has an "In this unit" row of numbered jump links in page order (_build/unit_path.py); nothing is
     locked or reordered. Section labels carry an icon; class terms get a plain meaning in parentheses: Targeted Practice

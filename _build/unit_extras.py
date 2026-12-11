@@ -1,9 +1,12 @@
-""""Also for this unit" row on every unit page (Nov 18, 2026 site rebuild, Zach: students knowing what is available
-and where to find it). Right under "What you will learn in Unit N" it lists, as chips: the Arcade games for that unit
-(read from the tags on grade8/arcade.html), the unit's anchor chart, the Skill Builders lessons + practice for the unit,
-the unit's vocab flashcards (vocab-flashcards.html?unit=uN) and the glossary.
-Writes between <!--unit-extras--> and <!--/unit-extras--> after <!--/unit-goals-->; safe to rerun (run it after
-_build/unit_start_here.py, which rewrites the goals block).   python3 _build/unit_extras.py
+""""More for this unit" on every unit page (Nov 18, 2026 site rebuild, Zach: students knowing what is available
+and where to find it). Dec 11, 2026 (Zach: the row of mixed links under the standards "feels a little overwhelming ...
+I would like these after the main links for notes, practice problems etc... and make sure to remove any redundant
+links"): the chips now sit at the END of the page, after the Pre-Tests, as a small "More for Unit N" section, and a
+chip is left out when the page already links to the same thing (the Arcade games are already in Games & Extras).
+Chips: the Arcade games for that unit (read from the tags on grade8/arcade.html; usually all dropped as redundant),
+the unit's anchor chart, the Skill Builders lessons + practice, the unit's vocab flashcards and the glossary.
+Writes between <!--unit-extras--> and <!--/unit-extras--> just before the site footer; safe to rerun (run it after
+_build/unit_start_here.py and before _build/unit_path.py).   python3 _build/unit_extras.py
 """
 import os, re, html
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -24,33 +27,43 @@ ANCHOR = {1: 'Unit1_Real_Number_System_Anchor_Chart', 2: 'Unit2_Exponents_Scient
           7: 'Unit7_Statistics_Anchor_Chart', 8: 'Unit8_Transformations_Anchor_Chart'}
 for v in ANCHOR.values(): assert os.path.exists(os.path.join(G8, 'anchor-charts', v + '.pdf')), v
 
-CSS = ('<style id="unit-extras-css">.unit-extras{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font:500 14px Inter,sans-serif;color:#1E2D4F}'
-       '.unit-extras b{font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#C9D2E3;margin-right:4px}'
-       '.unit-extras a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#1E2D4F;background:#fff;border:1px solid #D5DAE3;border-radius:999px;padding:6px 12px;font:600 13.5px Inter,sans-serif}'
-       '.unit-extras a:hover{border-color:#E0A800;background:#FFF6D6}.unit-extras a.g{border-color:#C9B6F2;background:#F7F3FF}'
-       '@media print{.unit-extras{display:none}}</style>')
+CSS = ('<style id="unit-extras-css">.unit-more{margin-top:28px}'
+       '.unit-more .ue-in{color:#C9D2E3;font:500 15px/1.5 Inter,sans-serif;margin:6px 0 12px}'
+       '.unit-extras{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:14px 16px;font:500 14px Inter,sans-serif;color:#1E2D4F}'
+       '.unit-extras a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#1E2D4F;background:#F7F7F4;border:1px solid #D5DAE3;border-radius:999px;padding:7px 13px;font:600 13.5px Inter,sans-serif}'
+       '.unit-extras a:hover,.unit-extras a:focus-visible{border-color:#E0A800;background:#FFF6D6}.unit-extras a.g{border-color:#C9B6F2;background:#F7F3FF}'
+       '@media print{.unit-more{display:none}}</style>')
 
-def chips(n, label):
+def chips(n, label, page):
+    """The chips for unit n, leaving out any link the page already has (page = the page with the old block removed)."""
     out = []
-    for href, name, emo in GAMES.get(n, []): out.append(f'<a class="g" href="{href}">{emo} {html.escape(name)}</a>')
-    if n in ANCHOR: out.append(f'<a href="anchor-charts/{ANCHOR[n]}.pdf" target="_blank" rel="noopener">📌 Anchor chart</a>')
-    if n <= 8: out += [f'<a href="skill-builders-unit{n}.html">🧩 Skill Builders lessons</a>', f'<a href="skill-builders-unit{n}-practice.html">✏️ Skill Builders practice</a>']
-    out.append(f'<a href="vocab-flashcards.html?unit={"vol" if n == 9 else "u" + str(n)}">📇 Vocab flashcards</a>')
-    out.append('<a href="vocabulary.html">🔤 Vocabulary</a>')
-    return f'<div class="unit-extras" aria-label="Also for {label}"><b>Also for {label}:</b>' + ''.join(out) + '</div>'
+    for href, name, emo in GAMES.get(n, []): out.append((href, f'<a class="g" href="{href}">{emo} {html.escape(name)}</a>'))
+    if n in ANCHOR: out.append((f'anchor-charts/{ANCHOR[n]}.pdf', f'<a href="anchor-charts/{ANCHOR[n]}.pdf" target="_blank" rel="noopener">📌 Anchor chart</a>'))
+    if n <= 8: out += [(f'skill-builders-unit{n}.html', f'<a href="skill-builders-unit{n}.html">🧩 Skill Builders lessons</a>'),
+                       (f'skill-builders-unit{n}-practice.html', f'<a href="skill-builders-unit{n}-practice.html">✏️ Skill Builders practice</a>')]
+    vf = f'vocab-flashcards.html?unit={"vol" if n == 9 else "u" + str(n)}'
+    out.append((vf, f'<a href="{vf}">📇 Vocab flashcards</a>'))
+    out.append(('vocabulary.html', '<a href="vocabulary.html">🔤 Vocabulary</a>'))
+    kept = [a for href, a in out if f'href="{href}"' not in page]          # redundant links are left out
+    return (f'<div class="unit-more" id="more-wrap"><div class="section-label" id="more">More for {label}</div>'
+            f'<p class="ue-in">Finished the sections above? Use these to review the ideas or get extra help.</p>'
+            f'<div class="unit-extras" aria-label="More for {label}">' + ''.join(kept) + '</div></div>')
 
-def write(fn, block):
-    p = os.path.join(G8, fn); s = open(p, encoding='utf-8').read()
+def strip(s):
     s = re.sub(r'<!--unit-extras-->.*?<!--/unit-extras-->', '', s, flags=re.S)
-    s = re.sub(r'<style id="unit-extras-css">.*?</style>', '', s, flags=re.S)
+    s = re.sub(r'<!--unit-path-->.*?<!--/unit-path-->', '', s, flags=re.S)   # unit_path.py writes it again (run it after this)
+    return re.sub(r'<style id="unit-extras-css">.*?</style>\n?', '', s, flags=re.S)
+
+END = '</div>\n<div class="site-footer">'
+def write(fn, n, label):
+    p = os.path.join(G8, fn); s = strip(open(p, encoding='utf-8').read())
     s = s.replace('</head>', CSS + '\n</head>', 1)
-    blk = '<!--unit-extras-->' + block + '<!--/unit-extras-->'
-    if '<!--/unit-goals-->' in s: s = s.replace('<!--/unit-goals-->', '<!--/unit-goals-->' + blk, 1)
-    else:                                     # units3-4.html has no goals block: put it after the page header
-        m = re.search(r'</h1>.*?</(div|header)>', s, re.S); assert m, fn; s = s[:m.end()] + blk + s[m.end():]
+    blk = '<!--unit-extras-->' + chips(n, label, s) + '<!--/unit-extras-->'
+    assert s.count(END) == 1, fn
+    s = s.replace(END, blk + '\n' + END)                                   # after the last section (the Pre-Tests)
     open(p, 'w', encoding='utf-8').write(s)
 
-for n in range(1, 10): write(f'unit{n}.html', chips(n, f'Unit {n}'))
+for n in range(1, 10): write(f'unit{n}.html', n, f'Unit {n}')
 
 # Units 3–4 page (Nov 19, 2026, Zach: "move the other activities down until after the Pre-Test and Tutorial and provide a
 # brief summary of what they are and how they can be best utilized"): a "More for Units 3–4" section AFTER the pre-test
