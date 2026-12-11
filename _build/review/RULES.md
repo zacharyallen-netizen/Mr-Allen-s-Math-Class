@@ -185,6 +185,12 @@ K4. Units taught together (Nov 19, 2026, Zach: "students are working on Unit 3 a
     8th Grade home (gold bar + Learn intro) say so, and "This unit" opens units3-4.html. On units3-4.html the other activities
     come AFTER the Pre-Test & Tutorial, in "More for Units 3–4", grouped, each group with a "Best use" line (_build/unit_extras.py).
 
+M3. Link names on every target (Zach, Dec 11, 2026, 12:22): **▶ Video n.n · Example · Practice →** (Unit 9: Notes ·
+    Practice →). Example = the lesson opened at its Walk through (`skill-builders-unitN.html#example-<id>`); Practice =
+    the target's own problem on the I Can Targets page (`targets/<page>.html#CODE`, the link `codeInCell_` reads the
+    code from). The How-to step 3, the Key line, grading.html, the tracker video caption and the targets hub say the
+    same. (He typed "practise"; the site uses the US spelling.)
+
 ## N. Unit page order (Dec 11, 2026)
 N1. Zach (Dec 11, 2026): no numbered "In this unit" jump row on the unit pages (`PATH_ROW = False` in unit_path.py), and
     sections in THIS order on unit1–9.html: What you will learn → Notes (Unit 2: Part 1 / Part 2) → Tutorials (the
@@ -203,7 +209,7 @@ M1. ONE student tracker, "My Math Standards and Targets Tracker" (Zach: consolid
     `python3 _build/targets/tracker_gs.py` → `_build/student_work/TrackerData.gs`, which `RebuildTrackers.gs` writes into
     every student's doc IN PLACE (same document, same link, check boxes untouched). Every link in TrackerData.gs is on
     https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/ (never YouTube, albert.io or any other site); every
-    target has Try a problem; Units 1–8 targets have ▶ Video + Practice from Skill Builders, Unit 9 targets Notes
+    target has Practice (its own problem on the targets page; labeled "Try a problem" until Dec 11, 12:22); Units 1–8 targets have ▶ Video + Example (the lesson's Walk through, `#example-<id>`) from Skill Builders, Unit 9 targets Notes
     (Zach, Dec 11, 2026: fewer links per target). The data still carries lesson + notes links for later use.
     Skill Builders deep links the tracker needs: `skill-builders-unitN.html#lesson-<id>` opens that mini-lesson,
     `#video-<id>` its video, `skill-builders-unitN-practice.html#std-<standard>` the first practice problem for that
@@ -211,7 +217,7 @@ M1. ONE student tracker, "My Math Standards and Targets Tracker" (Zach: consolid
 M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCDPI"): 17 targets reworded (A1–A12, B4,
     B5, B7; B1, B2, B3, B6 kept as stretches) and ONE new target, F.4-10 "Graph a Line" (Approaching, Target 5 of
     NC.8.F.4, so F.4-5…9 are now Targets 6–10). Target NUMBERS in a doc can change, so marks and ticks are keyed by
-    CODE: a rewritten row names its code in its "Try a problem" link (`codeInCell_`), an old row is numbered the old way
+    CODE: a rewritten row names its code in its targets link (`codeInCell_` scans every link in the cell for …/targets/x.html#CODE), an old row is numbered the old way
     (`codeOf_` in RebuildTrackers.gs; `data.old` in TrackerData.gs = the old order). rewriteTargets_ inserts a missing
     target's row (copy of the template's unchecked row) and fixes the level headings, "Practice all N targets" and the
     unit tab's "N targets". A new target needs: targets.json + labels (apply_edits.py), links.py, a question in q_*.json,

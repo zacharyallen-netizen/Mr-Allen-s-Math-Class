@@ -515,7 +515,7 @@ def hub_page(targets):
                  f'<div class="prog" data-count="{",".join(codes)}"><div class="bar"><i></i></div><b>0 / {len(codes)}</b></div></a>')
     o.append("</div>")
     o.append('<section class="how"><h2>How to use the targets</h2><ol>'
-             "<li>Find the standard we are working on (or tap <b>Try a problem</b> in your Standards and Targets Tracker).</li>"
+             "<li>Find the standard we are working on (or tap <b>Practice</b> in your Standards and Targets Tracker).</li>"
              "<li>Work the problem on paper first, then pick an answer.</li>"
              "<li>If it's wrong, read the note — it tells you what mistake that answer comes from — and try again. Use <b>Hint</b> if you're stuck.</li>"
              "<li>When you get it, read <b>How to solve it</b>, then set that statement to <b>Got it ✓</b> in your tracker.</li>"

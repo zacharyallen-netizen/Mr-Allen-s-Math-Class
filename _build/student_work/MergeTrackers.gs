@@ -57,7 +57,7 @@ var MT = {
   HOWTO: [
     'Pick a standard. Tap it in "My focus right now" or in the table below. You can also click ☰ at the top left and choose it from the menu.',
     'Read the gold box. It shows your score and which targets to work on next.',
-    'Work on those targets. Each target has a short video and practice. Then tap "Try a problem →" to check yourself.',
+    'Work on those targets. Each target has a short video and a worked example. Then tap "Practice →" to check yourself.',
     'Check it off. When you can do a target on your own, click its box. Tap "← Back to Start Here" to pick another standard.'
   ]
 };

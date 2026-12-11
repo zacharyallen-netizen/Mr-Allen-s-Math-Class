@@ -118,10 +118,11 @@
   function num(id, q, ans, fig, hint, miss, sol, extra) { var o = { id: id, std: STD, q: q, ans: ans, unit: '°', fig: fig, hint: hint, miss: miss || [], sol: sol }; for (var k in extra || {}) o[k] = extra[k]; return o; }
   function sub180(id, q, a, fig) { return num(id, q, 180 - a, fig, 'Supplementary angles add to 180°. Subtract: 180 − ' + a + '.', [[90 - a, 'You used 90. Supplementary angles add to 180°.', 'Straight line or corner?'], [180 + a, 'You added. Subtract from 180.', 'What plus ' + a + ' makes 180?'], [a, 'These angles are not equal. They add to 180°.', 'Is the pair equal or supplementary?']], [{ ln: '180 − ' + a + ' = ' + (180 - a) + '°' }]); }
 
+  // prac (Dec 11, 2026, PATH mode): the practice problems that belong to each lesson (ids from the practice list)
   SB.unit({
     n: 4, title: 'Angle Relationships', std: 'NC.8.G.5', std0: STD,
     lessons: [
-      { id: '4a', title: 'Angle pairs', std: STD, anim: pairsAnim(),
+      { id: '4a', prac: ['u4p1', 'u4p2', 'u4p3', 'u4p11'], title: 'Angle pairs', std: STD, anim: pairsAnim(),
         big: 'Angles come in pairs that follow rules. <b>Complementary</b> angles add to <b>90°</b>. <b>Supplementary</b> angles add to <b>180°</b>. <b>Vertical</b> angles (across from each other where two lines cross) are <b>equal</b>.',
         words: [['Complementary', 'two angles that add to 90° (a corner)'], ['Supplementary', 'two angles that add to 180° (a straight line)'], ['Vertical angles', 'across from each other at a crossing: equal'], ['Adjacent', 'next to each other, sharing a side']],
         fig: cross(40, ['40°', '140°', '40°', '140°']),
@@ -138,7 +139,7 @@
         can: 'find a missing angle using complementary, supplementary and vertical angles.',
         recap: ['Corner → add to 90°', 'Straight line → add to 180°', 'Across a crossing → equal'] },
 
-      { id: '4b', title: 'Parallel lines cut by a transversal', std: STD, anim: transAnim(),
+      { id: '4b', prac: ['u4p4', 'u4p5', 'u4p6', 'u4p10'], title: 'Parallel lines cut by a transversal', std: STD, anim: transAnim(),
         big: 'When a transversal cuts two <b>parallel</b> lines, every angle is either <b>equal</b> to a given angle or <b>adds with it to 180°</b>. Equal pairs: <b>corresponding, alternate interior, alternate exterior, vertical</b>. Same-side interior angles add to <b>180°</b>.',
         words: [['Transversal', 'a line that crosses two other lines'], ['Corresponding', 'same corner at each crossing: equal'], ['Alternate interior', 'between the lines, opposite sides: equal'], ['Same-side interior', 'between the lines, same side: add to 180°']],
         fig: trans({ th: 60, nums: true }),
@@ -155,7 +156,7 @@
         can: 'name angle pairs made by a transversal and find missing angles.',
         recap: ['Corresponding, alternate interior, alternate exterior, vertical → equal', 'Same-side interior, or side by side on a line → add to 180°', 'Small angles match small; small + big = 180°'] },
 
-      { id: '4c', title: 'Angles in a triangle', std: STD, anim: sumAnim(),
+      { id: '4c', prac: ['u4p7', 'u4p8'], title: 'Angles in a triangle', std: STD, anim: sumAnim(),
         big: 'The three inside angles of <b>any</b> triangle add to <b>180°</b>. To find a missing angle: add the two you know, then subtract from 180.',
         words: [['Interior angle', 'an angle inside the triangle'], ['Right triangle', 'a triangle with one 90° angle (a square corner)']],
         fig: tri(45, 70),
@@ -171,7 +172,7 @@
         can: 'find a missing angle in a triangle.',
         recap: ['Add the two angles you know', 'Subtract from 180°'] },
 
-      { id: '4d', title: 'The exterior angle of a triangle', std: STD, anim: extAnim(),
+      { id: '4d', prac: ['u4p9'], title: 'The exterior angle of a triangle', std: STD, anim: extAnim(),
         big: 'An <b>exterior angle</b> is outside the triangle, made by stretching one side. It <b>equals the two far inside angles added together</b>.',
         words: [['Exterior angle', 'the angle outside the triangle, next to one inside angle'], ['Remote (far) interior angles', 'the two inside angles that do not touch the exterior angle']],
         fig: tri(40, 75, { ext: true, lab: ['40°', '75°', '65°'], extLab: '105°' }),

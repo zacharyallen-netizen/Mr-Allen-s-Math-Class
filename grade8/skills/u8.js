@@ -45,10 +45,11 @@
     return o;
   }
 
+  // prac (Dec 11, 2026, PATH mode): the practice problems that belong to each lesson (ids from the practice list)
   SB.unit({
     n: 8, title: 'Transformations', std: 'NC.8.G.2–4', std0: G3,
     lessons: [
-      { id: '8a', title: 'Translations (slides)', std: G3,
+      { id: '8a', prac: ['u8p1'], title: 'Translations (slides)', std: G3,
         anim: moveAnim('Translation: slide', ['Triangle ABC. A <b>translation</b> slides every point the same way.', 'Slide it <b>right 4</b> and <b>up 1</b>. The new triangle is the <b>image</b> A′B′C′.', 'Every x goes up by 4 and every y goes up by 1.', 'Rule: <b>(x, y) → (x + 4, y + 1)</b>. Same size and shape: <b>congruent</b>.'], function (q) { return [q[0] + 4, q[1] + 1]; }, { arrow: true, rule: '(x, y) → (x + 4, y + 1)', after: 'same size and shape: congruent' }),
         big: 'A <b>translation</b> slides a figure. <b>Right/left changes x</b> (add or subtract). <b>Up/down changes y</b>. The image is <b>congruent</b> (same size and shape).',
         words: [['Pre-image', 'the original figure'], ['Image', 'the figure after the move, named with ′ (A′, "A prime")'], ['Congruent', 'same size and same shape']],
@@ -65,7 +66,7 @@
         can: 'translate a point or figure and write the rule.',
         recap: ['Right/left → change x', 'Up/down → change y', 'The image is congruent'] },
 
-      { id: '8b', title: 'Reflections (flips)', std: G3,
+      { id: '8b', prac: ['u8p2', 'u8p3', 'u8p11'], title: 'Reflections (flips)', std: G3,
         anim: moveAnim('Reflection: flip', ['A <b>reflection</b> flips a figure over a line, like a mirror.', 'Flip triangle ABC over the <b>x-axis</b>. Each point lands the same distance on the other side.', 'x stays the same. y changes sign.', 'Over the x-axis: <b>(x, y) → (x, −y)</b>. Over the y-axis: (x, y) → (−x, y). Congruent.'], function (q) { return [q[0], -q[1]]; }, { rule: '(x, y) → (x, −y)', after: 'over the x-axis: y changes sign', mirror: function (P) { var a = P(-6, 0), b = P(6, 0); return D.line(a[0], a[1], b[0], b[1], { c: C.red, w: 3.5, dash: '8 5' }); } }),
         big: 'A <b>reflection</b> flips a figure over a line. Over the <b>x-axis</b>: y changes sign, <span class="m">(x, y) → (x, −y)</span>. Over the <b>y-axis</b>: x changes sign, <span class="m">(x, y) → (−x, y)</span>.',
         words: [['Line of reflection', 'the mirror line'], ['Opposite', 'same number, other sign: the opposite of 5 is −5']],
@@ -81,7 +82,7 @@
         can: 'reflect a point or figure over the x-axis or y-axis.',
         recap: ['Over the x-axis: (x, −y)', 'Over the y-axis: (−x, y)', 'The image is congruent'] },
 
-      { id: '8c', title: 'Rotations (turns)', std: G3,
+      { id: '8c', prac: ['u8p4', 'u8p6', 'u8p8'], title: 'Rotations (turns)', std: G3,
         anim: moveAnim('Rotation: turn about the origin', ['A <b>rotation</b> turns a figure around a point. Here the point is the origin (0, 0).', 'Turn triangle ABC <b>180°</b> (a half turn).', 'Both coordinates change sign.', '180°: <b>(x, y) → (−x, −y)</b>. 90° counterclockwise: (x, y) → (−y, x). Congruent.'], function (q) { return [-q[0], -q[1]]; }, { ghost: 'rotate(-180deg)', rule: '(x, y) → (−x, −y)', after: '180° turn: both signs change' }),
         big: 'A <b>rotation</b> turns a figure around the origin. <b>180°</b>: <span class="m">(x, y) → (−x, −y)</span>. <b>90° counterclockwise</b>: <span class="m">(x, y) → (−y, x)</span>. <b>270° counterclockwise</b> (90° clockwise): <span class="m">(x, y) → (y, −x)</span>.',
         words: [['Counterclockwise', 'the opposite way a clock’s hands turn'], ['Origin', 'the point (0, 0) where the axes cross']],
@@ -98,7 +99,7 @@
         can: 'rotate a point 90°, 180° or 270° about the origin.',
         recap: ['180°: (−x, −y)', '90° CCW: (−y, x)', '270° CCW: (y, −x)'] },
 
-      { id: '8d', title: 'Dilations, congruent and similar', std: G4,
+      { id: '8d', prac: ['u8p5', 'u8p7', 'u8p9', 'u8p10'], title: 'Dilations, congruent and similar', std: G4,
         anim: moveAnim('Dilation: resize', ['A <b>dilation</b> resizes a figure from the origin by a <b>scale factor</b> k.', 'Dilate triangle ABC by <b>k = 2</b>. It grows to twice the size.', 'Multiply <b>both</b> coordinates by 2.', 'Rule: <b>(x, y) → (2x, 2y)</b>. Same shape, different size: <b>similar</b>, not congruent.'], function (q) { return [2 * q[0], 2 * q[1]]; }, { rule: '(x, y) → (2x, 2y)', after: 'same shape, new size: similar' }),
         big: 'A <b>dilation</b> multiplies both coordinates by the <b>scale factor k</b>: <span class="m">(x, y) → (kx, ky)</span>. k &gt; 1 makes it bigger; k between 0 and 1 makes it smaller. The image is <b>similar</b>. Slides, flips and turns keep the image <b>congruent</b>.',
         words: [['Scale factor (k)', 'the number you multiply by'], ['Similar', 'same shape, maybe a different size'], ['Congruent', 'same shape AND same size']],

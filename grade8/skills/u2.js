@@ -89,10 +89,11 @@
 
   function rule(id, std, q, right, wrongs, hint, extra) { var o = { id: id, std: std, q: q, ch: [right].concat(wrongs), hint: hint }; for (var k in extra || {}) o[k] = extra[k]; return o; }
 
+  // prac (Dec 11, 2026, PATH mode): the practice problems that belong to each lesson (ids from the practice list)
   SB.unit({
     n: 2, title: 'Exponents & Scientific Notation', std: 'NC.8.EE.1, 3–4', std0: E1,
     lessons: [
-      { id: '2a', title: 'What an exponent means', std: E1, anim: meaning(),
+      { id: '2a', prac: ['u2p6'], title: 'What an exponent means', std: E1, anim: meaning(),
         big: 'An <b>exponent</b> is a shortcut for multiplying the same number over and over. <span class="m">' + p(2, 5) + ' = 2 × 2 × 2 × 2 × 2 = 32</span>.',
         words: [['Base', 'the number being multiplied (in ' + p(2, 5) + ', the 2)'], ['Exponent', 'how many times the base is multiplied (the 5)'], ['Expanded form', 'written out the long way: 2 × 2 × 2 × 2 × 2']],
         more: '<b>Parentheses matter:</b> <span class="m">(−3)<sup>2</sup> = (−3)(−3) = 9</span>, but <span class="m">−3<sup>2</sup> = −(3 × 3) = −9</span>.',
@@ -109,7 +110,7 @@
         can: 'write a power in expanded form and find its value, including negative bases.',
         recap: ['Write the base as many times as the exponent says', 'Multiply', 'Watch the parentheses with negatives'] },
 
-      { id: '2b', title: 'Multiply and divide powers', std: E1, anim: product(),
+      { id: '2b', prac: ['u2p1', 'u2p2', 'u2p11'], title: 'Multiply and divide powers', std: E1, anim: product(),
         big: 'Same base: when you <b>multiply</b>, <b>add</b> the exponents. When you <b>divide</b>, <b>subtract</b> the exponents. <span class="m">x<sup>a</sup> · x<sup>b</sup> = x<sup>a+b</sup></span> and <span class="m">x<sup>a</sup> ÷ x<sup>b</sup> = x<sup>a−b</sup></span>.',
         words: [['Same base', 'the numbers or letters being raised to powers match: ' + p(2, 3) + ' and ' + p(2, 4)], ['Coefficient', 'the number in front: in 3' + p('x', 2) + ', the 3']],
         more: '<div class="m" style="line-height:2">' + p(2, 3) + ' × ' + p(2, 4) + ' = ' + p(2, '3+4') + ' = ' + p(2, 7) + '<br>' + p('x', 5) + ' ÷ ' + p('x', 2) + ' = ' + p('x', '5−2') + ' = ' + p('x', 3) + '<br>(3' + p('x', 2) + ')(2' + p('x', 4) + ') = 6' + p('x', 6) + ' <span style="font-family:Inter;font-weight:500;color:#5B6475">(multiply the numbers, add the exponents)</span></div>',
@@ -125,7 +126,7 @@
         can: 'multiply and divide powers with the same base.',
         recap: ['Multiply → add exponents', 'Divide → subtract exponents', 'Multiply or divide the numbers in front'] },
 
-      { id: '2c', title: 'Power of a power, zero and negative exponents', std: E1, anim: pattern(),
+      { id: '2c', prac: ['u2p3', 'u2p4', 'u2p5'], title: 'Power of a power, zero and negative exponents', std: E1, anim: pattern(),
         big: '<b>Power of a power:</b> multiply the exponents, ' + '<span class="m">(' + p('x', 3) + ')<sup>2</sup> = ' + p('x', 6) + '</span>. <b>Zero exponent:</b> any nonzero number to the 0 power is <b>1</b>. <b>Negative exponent:</b> flip it to a fraction, <span class="m">' + p(2, -3) + ' = 1/' + p(2, 3) + ' = 1/8</span>.',
         words: [['Reciprocal', 'the flip of a number: the reciprocal of 5 is 1/5'], ['Power of a power', 'a power raised to another power, like (' + p('x', 3) + ')<sup>2</sup>']],
         more: '<table class="tbl"><tr><th>Rule</th><th>Example</th></tr><tr><td>(x<sup>a</sup>)<sup>b</sup> = x<sup>a·b</sup></td><td>(' + p(3, 2) + ')<sup>3</sup> = ' + p(3, 6) + '</td></tr><tr><td>x<sup>0</sup> = 1</td><td>' + p(9, 0) + ' = 1</td></tr><tr><td>x<sup>−a</sup> = 1/x<sup>a</sup></td><td>' + p(10, -2) + ' = 1/100</td></tr></table>',
@@ -141,7 +142,7 @@
         can: 'use the power-of-a-power, zero-exponent and negative-exponent rules.',
         recap: ['Power of a power → multiply exponents', 'Exponent 0 → 1', 'Negative exponent → 1 over the positive power'] },
 
-      { id: '2d', title: 'Scientific notation', std: E3, anim: sciAnim(),
+      { id: '2d', prac: ['u2p7', 'u2p8'], title: 'Scientific notation', std: E3, anim: sciAnim(),
         big: 'Scientific notation writes a number as <span class="m">a × 10<sup>n</sup></span>, where <b>a is at least 1 and less than 10</b>. Big numbers get a <b>positive</b> exponent. Small numbers (less than 1) get a <b>negative</b> exponent.',
         words: [['Front number (a)', 'must be 1 or more, and less than 10: 4.5 ✓, 45 ✗, 0.45 ✗'], ['Power of 10', 'the exponent counts how many places the decimal point moves']],
         more: '<table class="tbl"><tr><th>Standard form</th><th>Hops</th><th>Scientific notation</th></tr><tr><td class="m">45,000,000</td><td>7 left</td><td class="m">' + sci(4.5, 7) + '</td></tr><tr><td class="m">0.00032</td><td>4 right</td><td class="m">' + sci(3.2, -4) + '</td></tr><tr><td class="m">6,020,000</td><td>6 left</td><td class="m">' + sci(6.02, 6) + '</td></tr></table>',
@@ -157,7 +158,7 @@
         can: 'write numbers in scientific notation and in standard form.',
         recap: ['Move the point so the front number is between 1 and 10', 'Count the hops', 'Big number → positive exponent; small → negative'] },
 
-      { id: '2e', title: 'Multiply and divide in scientific notation', std: E4, anim: sciOps(),
+      { id: '2e', prac: ['u2p9', 'u2p10'], title: 'Multiply and divide in scientific notation', std: E4, anim: sciOps(),
         big: '<b>Multiply:</b> multiply the front numbers and <b>add</b> the exponents. <b>Divide:</b> divide the front numbers and <b>subtract</b> the exponents. Then check that the front number is between 1 and 10.',
         words: [['Adjust', 'if the front number is 10 or more, move the point and fix the exponent: 15 × 10⁷ = 1.5 × 10⁸']],
         more: '<div class="m" style="line-height:2">(8 × 10<sup>7</sup>) ÷ (4 × 10<sup>3</sup>) = (8 ÷ 4) × 10<sup>7−3</sup> = 2 × 10<sup>4</sup></div>',

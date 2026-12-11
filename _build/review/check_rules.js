@@ -333,6 +333,13 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (/glint > 0 \? C\.green|val === .*answer.*C\.green/.test(ni)) fail('I4', 'grade8/neon-integer-assault.html', 'right answers must look like every other target');
 }
 
+{ // M3 (Dec 11, 2026, 12:22, Zach): tracker link labels are Video · Example · Practice (no "Try a problem")
+  const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8"), rt = rd('_build/student_work/RebuildTrackers.gs'), bt = rd('_build/targets/build_tracker.js');
+  for (const [f, s] of [['RebuildTrackers.gs', rt], ['build_tracker.js', bt]]) {
+    if (/Try a problem →'/.test(s) || !/'Example'/.test(s) || !/'Practice →'/.test(s)) fail('M3', f, 'link row must be ▶ Video n.n · Example · Practice → (Unit 9: Notes · Practice →)');
+  }
+  if (!/#(lesson|example)-/.test(rd('grade8/skills/sb.js'))) fail('M3', 'grade8/skills/sb.js', '#example-<id> must open the lesson at its Walk through');
+}
 { // N1: unit page order, no jump row, renamed practice sections, group name (Dec 11, 2026)
   const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
   const RANK = l => { l = l.toLowerCase(); if (l === 'notes' || l.startsWith('part ')) return 0; if (l.startsWith('tutorial') || l === 'interactive review') return 1;
@@ -362,9 +369,9 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
       let n = 0;
       for (const std of Object.keys(data)) for (const t of data[std].targets) {
         n++;
-        for (const f of ['video', 'lesson', 'practice', 'notes', 'try']) if (t[f] && t[f].indexOf(SITE) !== 0) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': ' + f + ' link is not on the class website: ' + t[f]);
-        if (!t.notes || !t['try']) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Notes + Try a problem');
-        if (!/^NC\.8\.G\.9$/.test(std) && !(t.video && t.lesson && t.practice)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Video / Lesson / Practice');
+        for (const f of ['video', 'lesson', 'example', 'practice', 'notes', 'try']) if (t[f] && t[f].indexOf(SITE) !== 0) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': ' + f + ' link is not on the class website: ' + t[f]);
+        if (!t.notes || !t['try']) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Notes + Practice (try) link');
+        if (!/^NC\.8\.G\.9$/.test(std) && !(t.video && t.lesson && t.example && t.practice)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Video / Lesson / Example / Practice');
         if (!/^I (can|have|understand) /.test(t.ican)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': not an "I can" statement');
       }
       if (n !== 219) fail('M1', 'TrackerData.gs', 'expected 219 targets, found ' + n);
@@ -372,7 +379,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     }
   }
   const sb = rd('grade8/skills/sb.js');
-  if (!/#lesson-\(\[\\w\]\+\)\$/.test(sb) || !/\(problem\|std\)-/.test(sb)) fail('M1', 'grade8/skills/sb.js', 'deep links #lesson-<id> and #problem-/#std- must open that lesson / problem');
+  if (!/#\(lesson\|example\)-\(\[\\w\]\+\)\$/.test(sb) || !/\(problem\|std\)-/.test(sb)) fail('M1', 'grade8/skills/sb.js', 'deep links #lesson-<id> and #problem-/#std- must open that lesson / problem');
   const rt = rd('_build/student_work/RebuildTrackers.gs');
   if (!/indexOf\(RT\.SITE\) !== 0\) throw/.test(rt)) fail('M1', 'RebuildTrackers.gs', 'must refuse any link that is not on the class website');
 }

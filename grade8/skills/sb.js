@@ -326,8 +326,8 @@
      ===================================================================== */
   /* Dec 11, 2026 (Zach: Skill Builders are "a bit confusing ... so many choices"): PATH mode = one straight path per
      lesson, Watch (video + animation, the big idea under it) → Walk through → Check (the checks one at a time) →
-     Practice (that lesson's practice problems, then the full set). On when the page sets window.SB_PATH (preview
-     pages first; every unit once Zach approves). */
+     Practice (that lesson's practice problems, then the full set). On when the page sets window.SB_PATH (every unit
+     since Dec 11, 2026, Zach: 'The Unit Preview is good, proceed'). */
   SB.path = !!window.SB_PATH;
   function slidesOf(L) {
     if (SB.path) {
@@ -354,10 +354,13 @@
   }
   function lessonsPage(root, U) {
     var KEYL = 'sb-u' + U.n + '-at', at = (store(KEYL) || '0:0').split(':').map(Number);
+    var ci = 0, pi = 0;          // path mode: which check / which practice problem is showing
     var li = Math.min(at[0] || 0, U.lessons.length - 1), si = at[1] || 0;
     /* Dec 11, 2026 (the student tracker links straight to a lesson): #lesson-<id> opens that lesson at its first screen. */
-    function fromHash() { var m = /^#lesson-([\w]+)$/.exec(location.hash); if (!m) return false;
-      var k = U.lessons.findIndex(function (L) { return L.id === m[1]; }); if (k < 0) return false; li = k; si = 0; return true; }
+    function fromHash() { var m = /^#(lesson|example)-([\w]+)$/.exec(location.hash); if (!m) return false;
+      var k = U.lessons.findIndex(function (L) { return L.id === m[2]; }); if (k < 0) return false; li = k; ci = 0; pi = 0;
+      si = m[1] === 'example' ? Math.max(0, slidesOf(U.lessons[k]).findIndex(function (x) { return x.k === 'walk'; })) : 0;   // #example-<id> = the Walk through (tracker link)
+      return true; }
     fromHash();
     addEventListener('hashchange', function () { if (fromHash()) { render(); try { card.scrollIntoView({ block: 'start' }); } catch (e) {} } });
     var chooser = el('div', 'sb-lessons'); root.appendChild(chooser);
@@ -369,7 +372,7 @@
       cards[L.id + ':' + i] = c; allChecks.push(c);
     }); });
     (window.__skipLists = window.__skipLists || []).push({ word: 'Check', items: function () { return allChecks; }, answered: function (c) { return c.answered(); } });
-    var player0 = null, ci = 0, pi = 0;          // path mode: which check / which practice problem is showing
+    var player0 = null;
     // path mode: the practice problems that belong to a lesson (L.prac = ids; else the unit's set split in order)
     var pcards = {};
     function pracOf(L) {

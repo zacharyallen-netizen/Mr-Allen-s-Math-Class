@@ -64,13 +64,13 @@ function startHere() {
   k.push(para([run('How to use this tracker', { size: 28, bold: true, color: NAVY })], { after: 60 }));
   [['Pick a standard.', ' Tap it in "My focus right now" or in the table below. You can also click ☰ at the top left and choose it from the menu.'],
    ['Read the gold box.', ' It shows your score and which targets to work on next.'],
-   ['Work on those targets.', ' Each target has a short video and practice. Then tap "Try a problem" to check yourself.'],
+   ['Work on those targets.', ' Each target has a short video and a worked example. Then tap "Practice" to check yourself.'],
    ['Check it off.', ' When you can do a target on your own, click its box. Tap "← Back to Start Here" to pick another standard.']]
     .forEach((s, i) => k.push(para([run(`${i + 1}.  `, { bold: true, color: NAVY }), run(s[0], { bold: true }), run(s[1])], { after: 50 })));
   k.push(para([run('Key', { size: 28, bold: true, color: NAVY })], { before: 160, after: 60 }));
   k.push(para([run('⭐ Priority standard (gold)      🔹 Supporting standard (blue)', { bold: true })], { after: 40 }));
   k.push(para([run('Levels:  1 Beginning → 2 Developing → 3 Approaching → 4 Proficient → 5 Mastery', { bold: true })], { after: 40 }));
-  k.push(para([run('Links on every target:  ▶ Video · Practice · Try a problem — all on our class website.', { color: MUTED, size: 20 })], { after: 160 }));
+  k.push(para([run('Links on every target:  ▶ Video · Example · Practice — all on our class website.', { color: MUTED, size: 20 })], { after: 160 }));
   k.push(para([run('My focus right now', { size: 28, bold: true, color: NAVY })], { after: 60 }));
   k.push(para([run('When Mr. Allen scores a standard below 4, it shows up here so you know where to focus.', { color: MUTED })], { after: 60 }));
   k.push(para([run('(Your focus list goes here.)', { italics: true, color: MUTED })], { after: 160 }));
@@ -109,10 +109,11 @@ function unitTab(uname, stds) {
 function targetRow(t, i) {
   const L = LAB[t.code], K = links[t.code]; if (!L || !K) throw new Error('missing label/links ' + t.code);
   const parts = [];
-  // Zach, Dec 11, 2026: fewer links per target: Video · Practice · Try a problem (Unit 9 has no Skill Builders: Notes · Try a problem)
-  if (K.video) parts.push(link('▶ Video ' + K.lesson_num, K.video), link('Practice', K.practice));
+  // Zach, Dec 11, 2026: fewer links per target: Video · Example · Practice (Unit 9 has no Skill Builders: Notes · Practice).
+  // Example = the lesson opened at its Walk through; Practice = the target's own problem on the I Can Targets page.
+  if (K.video) parts.push(link('▶ Video ' + K.lesson_num, K.video), link('Example', K.example));
   else parts.push(link(/notes/i.test(K.notes_name) ? 'Notes' : 'Unit page', K.notes));
-  parts.push(link('Try a problem →', K.try));
+  parts.push(link('Practice →', K.try));
   const linkRun = []; parts.forEach((p, j) => { if (j) linkRun.push(run('   ·   ', { color: LINE, size: 20 })); linkRun.push(p); });
   return new TableRow({ cantSplit: true, children: [
     cell([para([run('☐', { size: 34, color: NAVY })], { after: 0, align: AlignmentType.CENTER })], 620, { va: VerticalAlign.CENTER }),
@@ -170,7 +171,7 @@ if (mode === 'sample') {
     targets: byStd[std].map((t, i) => { const K = links[t.code], L = LAB[t.code];
       ['video', 'lesson', 'practice', 'notes', 'try'].forEach(f => { if (K[f]) site(K[f]); });
       return { n: i + 1, code: t.code, level: t.level, label: L.label, ican: t.ican, example: L.example,
-        video: K.video || '', lesson: K.lesson || '', lessonNum: K.lesson_num || '', practice: K.practice || '', notes: K.notes, notesName: /notes/i.test(K.notes_name) ? 'Notes' : 'Unit page', try: K.try }; }) })) })) };
+        video: K.video || '', lesson: K.lesson || '', example: K.example || '', lessonNum: K.lesson_num || '', practice: K.practice || '', notes: K.notes, notesName: /notes/i.test(K.notes_name) ? 'Notes' : 'Unit page', try: K.try }; }) })) })) };
   fs.writeFileSync(path.join(OUT, 'tracker_data.json'), JSON.stringify(out));
   console.log('data written:', out.units.reduce((a, u) => a + u.standards.reduce((b, s) => b + s.targets.length, 0), 0), 'targets');
 }

@@ -4,7 +4,7 @@ Run from the repo root:  python3 _build/skill_builders/make_pages.py
 Bump V after changing sb.js / sbfig.js / sb.css / uN.js (browsers keep .js files for 10 minutes)."""
 import pathlib
 
-V = '20261211b'
+V = '20261211c'
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 G8 = ROOT / 'grade8'
 UNITS = [
@@ -24,7 +24,7 @@ def pdf(n, kind, key=False):
     return f'SkillBuilders_Unit{n}_{kind}{"_AnswerKey" if key else ""}.pdf'
 
 
-def shell(n, title, mode, preview=False):
+def shell(n, title, mode, preview=True):   # Dec 11, 2026: PATH mode for every unit (Zach: 'The Unit Preview is good, proceed')
     is_p = mode == 'practice'
     what = 'Practice Set' if is_p else 'Mini-Lessons'
     intro = ('One problem at a time. If a problem is tricky, the page helps you find the mistake and walks you through the steps.'
@@ -58,7 +58,7 @@ def shell(n, title, mode, preview=False):
 <!-- SITE-BAR -->
 <script src="../site-bar.js"></script>
 <div class="sb-wrap">
-<div class="noprint"><a class="sb-back" href="skill-builders{'-preview' if preview else ''}.html">← All Skill Builders</a></div>
+<div class="noprint"><a class="sb-back" href="skill-builders.html">← All Skill Builders</a></div>
 <header class="sb-head noprint"><div class="k">Skill Builders · Unit {n} · <span class="sb-pill">Score 3</span></div><h1>{title}: {what}</h1><p>{intro}</p></header>
 <div class="noprint">{how}</div>
 <div id="sb" data-unit="{n}" data-mode="{mode}"></div>
@@ -74,7 +74,7 @@ def shell(n, title, mode, preview=False):
 '''
 
 
-def hub(preview=False):
+def hub(preview=True):
     if preview: return hub_preview()
     cards = ''.join(f'''<div class="hub-card"><div class="u">UNIT {n}</div><h2>{t}</h2><p>{d}</p><div class="sb-std">{s}</div>
 <div class="acts"><a class="p" href="skill-builders-unit{n}.html">Mini-Lessons</a><a href="skill-builders-unit{n}-practice.html">Practice Set</a><a href="skill-builders-unit{n}.html#video">▶ Videos</a></div>
@@ -121,10 +121,10 @@ def lesson_titles():
 
 def hub_preview():
     """Dec 11, 2026 (Zach: "so many choices I think it causes confusion"): one door per unit, a Find-a-skill box,
-    the PDFs folded into one Print line, no four-step strip. Unit 3 opens the PATH-mode preview page."""
+    the PDFs folded into one Print line, no four-step strip. Approved the same day for every unit."""
     import json
     cards = ''.join(f'''<div class="hub-card"><div class="u">UNIT {n}</div><h2>{t}</h2><p>{d}</p>
-<a class="start" href="skill-builders-unit{n}{'-preview' if n == 3 else ''}.html">Start Unit {n} →</a><div class="n">{len([x for x in lesson_titles() if x[0] == n])} short lessons · {s}</div></div>''' for n, t, d, s in UNITS)
+<a class="start" href="skill-builders-unit{n}.html">Start Unit {n} →</a><div class="n">{len([x for x in lesson_titles() if x[0] == n])} short lessons · {s}</div></div>''' for n, t, d, s in UNITS)
     data = json.dumps([[n, i, t] for n, i, t in lesson_titles()], ensure_ascii=False)
     pdfs = ''.join(f'<li>Unit {n}: <a href="skills/pdf/{pdf(n, "Lessons")}">lessons</a> · <a href="skills/pdf/{pdf(n, "Practice")}">practice</a> · keys: <a href="skills/pdf/{pdf(n, "Lessons", True)}">lessons</a>, <a href="skills/pdf/{pdf(n, "Practice", True)}">practice</a></li>' for n, *_ in UNITS)
     return f'''<!DOCTYPE html>
@@ -152,7 +152,7 @@ def hub_preview():
 <script>
 (function () {{
   var L = {data}, inp = document.getElementById('find'), out = document.getElementById('found');
-  function page(n) {{ return 'skill-builders-unit' + n + (n === 3 ? '-preview' : '') + '.html'; }}
+  function page(n) {{ return 'skill-builders-unit' + n + '.html'; }}
   inp.addEventListener('input', function () {{
     var q = inp.value.trim().toLowerCase(); out.innerHTML = ''; out.hidden = !q; if (!q) return;
     var hits = L.filter(function (x) {{ return x[2].toLowerCase().indexOf(q) >= 0; }}).slice(0, 8);
@@ -168,8 +168,9 @@ def hub_preview():
 
 if __name__ == '__main__':
     (G8 / 'skill-builders.html').write_text(hub())
-    (G8 / 'skill-builders-preview.html').write_text(hub_preview())
-    (G8 / 'skill-builders-unit3-preview.html').write_text(shell(3, UNITS[2][1], 'lessons', preview=True))
+    # the Dec 11 preview addresses forward to the real pages (Zach may have them bookmarked)
+    for old, new in (('skill-builders-preview.html', 'skill-builders.html'), ('skill-builders-unit3-preview.html', 'skill-builders-unit3.html')):
+        (G8 / old).write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="{new}"><title>Moved</title></head><body><p>This page moved to <a href="{new}">{new}</a>.</p></body></html>\n')
     for n, t, d, s in UNITS:
         if not (G8 / 'skills' / f'u{n}.js').exists():
             continue

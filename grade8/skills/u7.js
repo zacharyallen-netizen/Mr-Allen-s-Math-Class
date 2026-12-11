@@ -83,10 +83,11 @@
     return o;
   }
 
+  // prac (Dec 11, 2026, PATH mode): the practice problems that belong to each lesson (ids from the practice list)
   SB.unit({
     n: 7, title: 'Statistics', std: 'NC.8.SP.1–4', std0: SP1,
     lessons: [
-      { id: '7a', title: 'Scatter plots and correlation', std: SP1, anim: corrAnim(),
+      { id: '7a', prac: ['u7p1', 'u7p2', 'u7p3', 'u7p4', 'u7p10'], title: 'Scatter plots and correlation', std: SP1, anim: corrAnim(),
         big: 'A <b>scatter plot</b> shows two sets of data as dots. Describe it: <b>direction</b> (positive = up, negative = down, none), <b>strength</b> (close to a line = strong), and <b>outliers</b> (dots far from the rest).',
         words: [['Positive correlation', 'as x goes up, y goes up'], ['Negative correlation', 'as x goes up, y goes down'], ['Outlier', 'a dot far away from the pattern'], ['Correlation is not causation', 'two things moving together does not prove one causes the other']],
         fig: scatterSvg(NEG, { w: 260, h: 200 }) + ' ' + scatterSvg(NONE, { w: 260, h: 200 }),
@@ -104,7 +105,7 @@
         can: 'describe a scatter plot by direction, strength and outliers.',
         recap: ['Up → positive; down → negative; no pattern → none', 'Close → strong; spread out → weak', 'Far-away dot → outlier'] },
 
-      { id: '7b', title: 'Line of best fit and predictions', std: SP2, anim: fitAnim(),
+      { id: '7b', prac: ['u7p5', 'u7p6', 'u7p7'], title: 'Line of best fit and predictions', std: SP2, anim: fitAnim(),
         big: 'A <b>line of best fit</b> is a straight line through the middle of the dots. It is just <span class="m">y = mx + b</span>: plug in an x to <b>predict</b> y.',
         words: [['Line of best fit', 'a line close to most dots, about as many above as below'], ['Interpolation', 'predicting inside the data (safer)'], ['Extrapolation', 'predicting outside the data (riskier)']],
         watch: 'A good fit line does not have to touch any dot. It goes through the middle of the group.',
@@ -124,7 +125,7 @@
         can: 'judge a line of best fit and use its equation to predict.',
         recap: ['Line through the middle of the dots', 'y = mx + b: put in x', 'Inside the data → interpolation; outside → extrapolation'] },
 
-      { id: '7c', title: 'Two-way tables', std: SP4, anim: tableAnim(),
+      { id: '7c', prac: ['u7p8', 'u7p9'], title: 'Two-way tables', std: SP4, anim: tableAnim(),
         big: 'A <b>two-way table</b> counts data sorted two ways. Inside boxes are <b>joint</b> counts; the edge totals are <b>marginal</b> counts. <b>Relative frequency</b> = count ÷ total, often as a percent.',
         words: [['Joint frequency', 'one inside box'], ['Marginal frequency', 'a row or column total'], ['Relative frequency', 'a count divided by a total: 12 ÷ 40 = 30%']],
         more: DOGS,

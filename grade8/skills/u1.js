@@ -88,10 +88,11 @@
   }
 
   var STD1 = 'NC.8.NS.1', STD2 = 'NC.8.NS.2', STDE = 'NC.8.EE.2';
+  // prac (Dec 11, 2026, PATH mode): the practice problems that belong to each lesson (ids from the practice list)
   SB.unit({
     n: 1, title: 'Real Numbers', std: 'NC.8.NS.1–2 · NC.8.EE.2', std0: STD1,
     lessons: [
-      { id: '1a', title: 'Rational or irrational?', std: STD1, anim: families(),
+      { id: '1a', prac: ['u1p1', 'u1p2', 'u1p3'], title: 'Rational or irrational?', std: STD1, anim: families(),
         big: 'A number is <b>rational</b> if it can be written as a <b>fraction</b> of two integers. Its decimal <b>stops</b> or <b>repeats</b>. A number is <b>irrational</b> if its decimal <b>never stops and never repeats</b>, like π or √2.',
         words: [['Terminating decimal', 'a decimal that stops: 0.75'], ['Repeating decimal', 'a decimal with digits that repeat forever: 0.333…'], ['Perfect square', 'a whole number times itself: 1, 4, 9, 16, 25, 36, 49, …']],
         more: '<b>Square roots:</b> √(perfect square) is rational (√49 = 7). √(not a perfect square) is irrational (√10).<br><b>Say it this way:</b> "___ is rational because it can be written as a fraction."',
@@ -108,7 +109,7 @@
         can: 'sort numbers into rational and irrational, and explain why.',
         recap: ['Fraction, integer, stops, or repeats → rational', 'Never stops and never repeats → irrational', '√(perfect square) → rational; √(not perfect square) → irrational'] },
 
-      { id: '1b', title: 'Repeating decimals to fractions (the 9’s rule)', std: STD1, anim: nines(),
+      { id: '1b', prac: ['u1p4', 'u1p5'], title: 'Repeating decimals to fractions (the 9’s rule)', std: STD1, anim: nines(),
         big: 'To change a repeating decimal into a fraction: the <b>repeating digits go on top</b>. The <b>bottom is all 9s</b>, one 9 for each repeating digit. Then <b>simplify</b>.',
         words: [['Bar notation', 'a bar over the digits that repeat: ' + ov('3') + ' = 0.333…'], ['Simplify', 'divide the top and bottom by the same number']],
         more: '<table class="tbl"><tr><th>Decimal</th><th>Repeating digits</th><th>Fraction</th><th>Simplified</th></tr><tr><td class="m">' + ov('3') + '</td><td>1 digit</td><td>3/9</td><td>1/3</td></tr><tr><td class="m">' + ov('27') + '</td><td>2 digits</td><td>27/99</td><td>3/11</td></tr><tr><td class="m">' + ov('125') + '</td><td>3 digits</td><td>125/999</td><td>125/999</td></tr></table>',
@@ -124,7 +125,7 @@
         can: 'change a repeating decimal into a fraction with the 9’s rule.',
         recap: ['Repeating digits on top', 'One 9 for each repeating digit on the bottom', 'Simplify'] },
 
-      { id: '1c', title: 'Square roots and cube roots', std: STDE, anim: roots(),
+      { id: '1c', prac: ['u1p6', 'u1p7', 'u1p11'], title: 'Square roots and cube roots', std: STDE, anim: roots(),
         big: 'A <b>square root</b> undoes squaring: √25 = 5 because 5 × 5 = 25. A <b>cube root</b> undoes cubing: ∛27 = 3 because 3 × 3 × 3 = 27.',
         words: [['Squared (²)', 'a number times itself: 6² = 6 × 6 = 36'], ['Cubed (³)', 'a number times itself 3 times: 2³ = 2 × 2 × 2 = 8'], ['√ and ∛', 'square root and cube root: they go backward']],
         more: '<table class="tbl"><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>n²</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td></tr><tr><th>n³</th><td>1</td><td>8</td><td>27</td><td>64</td><td>125</td><td>216</td><td>343</td><td>512</td><td>729</td><td>1000</td></tr></table>',
@@ -141,7 +142,7 @@
         can: 'find square roots of perfect squares and cube roots of perfect cubes.',
         recap: ['√n: what number times itself is n?', '∛n: what number × itself × itself is n?', 'Check by multiplying back'] },
 
-      { id: '1d', title: 'Estimate roots and order numbers', std: STD2, anim: estimate(),
+      { id: '1d', prac: ['u1p8', 'u1p9', 'u1p10'], title: 'Estimate roots and order numbers', std: STD2, anim: estimate(),
         big: 'To estimate a square root that is not a perfect square, find the <b>perfect squares just below and just above</b>. The root is <b>between</b> their roots. To compare numbers, write them all as <b>decimals</b> first.',
         words: [['Estimate', 'a close guess you can explain'], ['Between', '√45 is between 6 and 7 because 36 &lt; 45 &lt; 49'], ['Least to greatest', 'smallest first, biggest last']],
         more: '<b>4-step estimate of √45:</b> 36 &lt; 45 &lt; 49 → (45 − 36) ÷ (49 − 36) = 9 ÷ 13 ≈ 0.7 → √45 ≈ 6.7',

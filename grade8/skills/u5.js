@@ -116,10 +116,11 @@
       hint: 'Square the two short sides and add. Compare with the longest side squared.', sol: [x + '² + ' + y + '² = ' + (x * x) + ' + ' + (y * y) + ' = ' + (x * x + y * y), z + '² = ' + (z * z), yes ? 'equal → right triangle' : 'not equal → not a right triangle'] };
   }
 
+  // prac (Dec 11, 2026, PATH mode): the practice problems that belong to each lesson (ids from the practice list)
   SB.unit({
     n: 5, title: 'Pythagorean Theorem', std: 'NC.8.G.6–8', std0: G7,
     lessons: [
-      { id: '5a', title: 'Legs, hypotenuse and a² + b² = c²', std: G6, anim: squaresAnim(),
+      { id: '5a', prac: ['u5p10'], title: 'Legs, hypotenuse and a² + b² = c²', std: G6, anim: squaresAnim(),
         big: 'In a <b>right triangle</b>, the two shorter sides are the <b>legs</b> (a and b). The longest side, across from the right angle, is the <b>hypotenuse</b> (c). The theorem: <span class="m">a² + b² = c²</span>.',
         words: [['Right triangle', 'a triangle with a 90° angle (a square corner)'], ['Leg', 'one of the two sides that make the square corner'], ['Hypotenuse', 'the longest side, across from the square corner']],
         fig: rt(5, 12, { a: 'a = 5', b: 'b = 12', c: 'c = 13' }),
@@ -135,7 +136,7 @@
         can: 'name the legs and hypotenuse of a right triangle and write a² + b² = c².',
         recap: ['Find the square corner', 'The two sides touching it are legs', 'The side across from it is the hypotenuse'] },
 
-      { id: '5b', title: 'Find the hypotenuse', std: G7, anim: hypAnim(6, 8, 10, false),
+      { id: '5b', prac: ['u5p1', 'u5p2', 'u5p8'], title: 'Find the hypotenuse', std: G7, anim: hypAnim(6, 8, 10, false),
         big: 'When the <b>hypotenuse is missing</b>: square each leg, <b>add</b>, then take the <b>square root</b>.',
         words: [['Square root (√)', 'undoes squaring: √100 = 10'], ['Round to the nearest tenth', 'one digit after the decimal point: √13 ≈ 3.6']],
         more: '<div class="m" style="line-height:2">6² + 8² = c²<br>36 + 64 = c²<br>100 = c²<br>c = √100 = 10</div>',
@@ -145,7 +146,7 @@
         can: 'find the hypotenuse of a right triangle.',
         recap: ['Square each leg', 'Add', 'Square root'] },
 
-      { id: '5c', title: 'Find a missing leg', std: G7, anim: hypAnim(12, 5, 13, true),
+      { id: '5c', prac: ['u5p3', 'u5p4', 'u5p7'], title: 'Find a missing leg', std: G7, anim: hypAnim(12, 5, 13, true),
         big: 'When a <b>leg is missing</b>: square the hypotenuse and the leg you know, <b>subtract</b>, then take the <b>square root</b>. <span class="m">leg² = c² − (other leg)²</span>',
         words: [['Hypotenuse → add', 'missing the long side: add the squares'], ['Leg → subtract', 'missing a short side: subtract the squares']],
         watch: 'If the missing side is a leg, the answer must be <b>shorter</b> than the hypotenuse. If it is not, you added by mistake.',
@@ -154,7 +155,7 @@
         can: 'find a missing leg of a right triangle.',
         recap: ['Is the missing side a leg?', 'Hypotenuse² − leg²', 'Square root'] },
 
-      { id: '5d', title: 'Is it a right triangle? (the converse)', std: G6, anim: converseAnim(),
+      { id: '5d', prac: ['u5p5', 'u5p6'], title: 'Is it a right triangle? (the converse)', std: G6, anim: converseAnim(),
         big: 'To test three side lengths: square the two <b>shorter</b> sides and add. If the sum <b>equals</b> the longest side squared, it <b>is</b> a right triangle. If not, it is not.',
         words: [['Converse', 'the theorem used backward, to test a triangle'], ['Longest side', 'the only side that could be the hypotenuse']],
         watch: 'Always use the <b>longest</b> side as c.',
@@ -166,7 +167,7 @@
         can: 'decide whether three side lengths make a right triangle.',
         recap: ['Longest side = c', 'a² + b²', 'Equal to c²? Yes → right triangle'] },
 
-      { id: '5e', title: 'Distance on the coordinate plane', std: G8, anim: distAnim(),
+      { id: '5e', prac: ['u5p9'], title: 'Distance on the coordinate plane', std: G8, anim: distAnim(),
         big: 'To find the distance between two points: draw a right triangle. The <b>across</b> change is one leg, the <b>up/down</b> change is the other leg, and the <b>distance</b> is the hypotenuse.',
         words: [['Run', 'the across change: subtract the x-values'], ['Rise', 'the up/down change: subtract the y-values']],
         watch: 'Count the length of each leg (always positive). Then use a² + b² = c².',

@@ -10,10 +10,10 @@
  *   • Start Here tab: new title, the 4 "How to use" steps (now mention the links), a "Links on every
  *     target" line in the Key. "My focus right now" and "My progress at a glance" stay.
  *   • Every standard tab: each target's text is rewritten from TrackerData.gs (the reviewed wording +
- *     example) and gets a link row:  ▶ Video 1.1 · Practice · Try a problem →
+ *     example) and gets a link row:  ▶ Video 1.1 · Example · Practice →   (Zach, Dec 11, 2026: these names)
  *     — every link on the class website (the Skill Builders video and practice set for that target,
  *     and the target's own practice problem). Unit 9 has no Skill Builders, so its targets get
- *     Notes + Try a problem.
+ *     Notes + Practice.
  *     The check box cell is NOT touched (a student's own check-offs stay). "✔ Checked off" and
  *     "✔ Mr. Allen checked this" marks are kept.
  *   • Then the usual refresh: 1–5 grid, gold score boxes, focus list (same code as updateTrackers).
@@ -51,7 +51,7 @@ var RT = {
   NAVY         : '#1E2D4F',
   MUTED        : '#5B6475',
   SEP          : '   ·   ',
-  KEY_LINE     : 'Links on every target:  ▶ Video · Practice · Try a problem — all on our class website.',
+  KEY_LINE     : 'Links on every target:  ▶ Video · Example · Practice — all on our class website.',
   SITE         : 'https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/'
 };
 
@@ -178,7 +178,7 @@ function setKeyLine_(body) {
 
 // Target n ↔ code. Numbering used to equal the code suffix; since Dec 11, 2026 a standard can have a target
 // inserted in the middle (F.4-10 is Target 5), so marks and ticks are keyed by CODE through TRACKER_DATA.
-// With the row's cell: a row this script rewrote names its code in its "Try a problem" link; a row that is still the
+// With the row's cell: a row this script rewrote names its code in its Practice (was "Try a problem") link; a row that is still the
 // old kind (doc not rebuilt yet) is numbered the old way, so the code is just the number.
 function codeOf_(std, n, cell) {
   if (cell) return codeInCell_(cell) || std.replace('NC.8.', '') + '-' + n;
@@ -210,7 +210,7 @@ function rewriteTargets_(doc, body, std, isTemplate) {
       var row = table.getRow(r);
       var m = row.getNumCells() > 1 && row.getCell(1).getText().match(/Target (\d+)/);
       if (!m) continue;
-      // a row this script already rewrote carries its code in the "Try a problem" link; an older row is numbered the old way
+      // a row this script already rewrote carries its code in a link (…targets/page.html#CODE); an older row is numbered the old way
       have.push(codeInCell_(row.getCell(1)) || data.old[Number(m[1]) - 1] || ('?' + m[1]));
     }
     for (var k = 0; k < want.length; k++) {
@@ -245,15 +245,20 @@ function fixUnitCount_(doc, std, count) {
   });
 }
 
-// The code written into a rewritten row's "Try a problem →" link (…/targets/page.html#F.4-10), or null.
+// The code written into a rewritten row's targets link (…/targets/page.html#F.4-10; the "Practice →" link, earlier
+// "Try a problem →"), or null. Looks at every link in the cell, so the label can change.
 function codeInCell_(cell) {
   for (var i = 0; i < cell.getNumChildren(); i++) {
     var el = cell.getChild(i);
     if (el.getType() !== DocumentApp.ElementType.PARAGRAPH) continue;
-    var t = el.getText(), k = t.indexOf('Try a problem');
-    if (k < 0) continue;
-    var url = el.editAsText().getLinkUrl(k), m = url && url.match(/#([A-Z]+\.\d+-\d+)$/);
-    if (m) return m[1];
+    var t = el.getText(), tx = el.editAsText(), last = null;
+    for (var k = 0; k < t.length; k++) {
+      var url = tx.getLinkUrl(k);
+      if (!url || url === last) continue;
+      last = url;
+      var m = url.match(/\/targets\/[\w-]+\.html#([A-Z]+\.\d+-\d+)$/);
+      if (m) return m[1];
+    }
   }
   return null;
 }
@@ -303,10 +308,10 @@ function fillTargetCell_(cell, t) {
   p3.setSpacingAfter(3);
 
   var links = [];
-  // Zach, Dec 11, 2026: fewer links per target: Video · Practice · Try a problem (Unit 9 has no Skill Builders: Notes · Try a problem)
-  if (t.video) links.push(['▶ Video ' + t.lessonNum, t.video], ['Practice', t.practice]);
+  // Zach, Dec 11, 2026: Video · Example · Practice (Unit 9 has no Skill Builders: Notes · Practice). Example = the lesson's Walk through.
+  if (t.video) links.push(['▶ Video ' + t.lessonNum, t.video], ['Example', t.example]);
   else links.push([t.notesName || 'Notes', t.notes]);
-  links.push(['Try a problem →', t['try']]);
+  links.push(['Practice →', t['try']]);
   links.forEach(function (l) { if (String(l[1]).indexOf(RT.SITE) !== 0) throw new Error('Link not on the class website: ' + l[1]); });
   var text = links.map(function (l) { return l[0]; }).join(RT.SEP);
   var p4 = cell.appendParagraph(text);

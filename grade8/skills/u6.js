@@ -104,10 +104,11 @@
     ] };
   }
 
+  // prac (Dec 11, 2026, PATH mode): the practice problems that belong to each lesson (ids from the practice list)
   SB.unit({
     n: 6, title: 'Functions', std: 'NC.8.F.1–5 · NC.8.EE.8', std0: F1,
     lessons: [
-      { id: '6a', title: 'What is a function?', std: F1, anim: machineAnim(),
+      { id: '6a', prac: ['u6p1', 'u6p2'], title: 'What is a function?', std: F1, anim: machineAnim(),
         big: 'A <b>function</b> is a rule where <b>each input (x) has exactly one output (y)</b>. f(x) means "the output when the input is x." To find f(4), put 4 in for x.',
         words: [['Input (x)', 'the number you put in'], ['Output (y or f(x))', 'the number that comes out'], ['Function', 'every input has exactly one output']],
         fig: mapping([1, 2, 3], [4, 5, 6], [[0, 0], [1, 1], [2, 2]]),
@@ -124,7 +125,7 @@
         can: 'tell whether a relation is a function and find f(x) for a given x.',
         recap: ['Each input → exactly one output', 'f(a): put a in for x', 'Multiply before you add'] },
 
-      { id: '6b', title: 'Slope: rise over run', std: F4, anim: slopeAnim(),
+      { id: '6b', prac: ['u6p3', 'u6p4', 'u6p8', 'u6p11'], title: 'Slope: rise over run', std: F4, anim: slopeAnim(),
         big: '<b>Slope</b> tells how steep a line is. <span class="m">slope = rise ÷ run = (change in y) ÷ (change in x)</span>. Uphill (left to right) is <b>positive</b>, downhill is <b>negative</b>, flat is <b>0</b>.',
         words: [['Rise', 'the up/down change: subtract the y-values'], ['Run', 'the across change: subtract the x-values'], ['Slope (m)', 'rise ÷ run']],
         fig: planeSvg({ min: -1, max: 7, size: 200, lines: [[1, 1, C.green], [-1, 6, C.red], [0, 2, C.gray]] }),
@@ -141,7 +142,7 @@
         can: 'find the slope from two points or a graph.',
         recap: ['Rise = change in y', 'Run = change in x', 'Slope = rise ÷ run'] },
 
-      { id: '6c', title: 'y = mx + b from a table or graph', std: F4, anim: mbAnim(),
+      { id: '6c', prac: ['u6p5'], title: 'y = mx + b from a table or graph', std: F4, anim: mbAnim(),
         big: 'A line can be written <span class="m">y = mx + b</span>. <b>m</b> is the slope (how much y changes when x goes up 1). <b>b</b> is the y-intercept (the y-value when x = 0, where the line crosses the y-axis).',
         words: [['Slope-intercept form', 'y = mx + b'], ['y-intercept (b)', 'where the line crosses the y-axis; the y-value when x = 0']],
         more: tbl([0, 1, 2, 3], [5, 8, 11, 14]) + 'y goes up 3 each time → m = 3. When x = 0, y = 5 → b = 5. So y = 3x + 5.',
@@ -158,7 +159,7 @@
         can: 'find m and b from a table, a graph or an equation, and write y = mx + b.',
         recap: ['m = change in y when x goes up 1', 'b = y when x = 0', 'Write y = mx + b'] },
 
-      { id: '6d', title: 'Rate and start value', std: F2, anim: rateAnim(),
+      { id: '6d', prac: ['u6p6', 'u6p7', 'u6p10'], title: 'Rate and start value', std: F2, anim: rateAnim(),
         big: 'In a real-world line, the <b>slope is the rate</b> (per hour, per mile, each day) and the <b>y-intercept is the start value</b> (the amount when x = 0, like a fee).',
         words: [['Rate of change', 'how much y changes for each 1 of x'], ['Initial (start) value', 'the amount at the start, when x = 0'], ['Increasing / decreasing', 'a graph going up / going down from left to right']],
         more: 'Phone plan: <span class="m">y = 15x + 40</span>. $40 to start, then $15 each month.',
@@ -175,7 +176,7 @@
         can: 'explain what the slope and y-intercept mean in a real situation.',
         recap: ['Number next to x = rate', 'Number alone = start value', 'Up = increasing, down = decreasing, flat = constant'] },
 
-      { id: '6e', title: 'Systems: where two lines cross', std: EE8, anim: systemAnim(),
+      { id: '6e', prac: ['u6p9'], title: 'Systems: where two lines cross', std: EE8, anim: systemAnim(),
         big: 'The <b>solution of a system</b> is the point <b>(x, y) where the two lines cross</b>. It makes <b>both</b> equations true.',
         words: [['System of equations', 'two equations used together'], ['Solution', 'the point that is on both lines']],
         watch: 'A point on only one line is not the solution. Check it in <b>both</b> equations.',

@@ -45,7 +45,7 @@ L = {
 LESSONS = {}
 for n in range(1, 9):
     s = open(os.path.join(ROOT, 'grade8', 'skills', f'u{n}.js'), encoding='utf-8').read()
-    for m in re.finditer(r"\{ id: '(\d[a-z])', title: '([^']+)'", s): LESSONS[m.group(1)] = (n, m.group(2).replace('’', "'"))
+    for m in re.finditer(r"\{ id: '(\d[a-z])',(?: prac: \[[^\]]*\],)? title: '([^']+)'", s): LESSONS[m.group(1)] = (n, m.group(2).replace('’', "'"))
 assert len(LESSONS) == 35, len(LESSONS)
 PRACTICE_STD = {}   # unit -> standards that have a practice problem
 for n in range(1, 9):
@@ -61,7 +61,7 @@ for t in T:
         n, title = LESSONS[lid]
         assert int(t['unit'][1]) == n, (code, lid)
         rec.update({'lesson_id': lid, 'lesson_title': title, 'lesson_num': f'{n}.{"abcde".index(lid[1]) + 1}',
-                    'video': f'{BASE}skill-builders-unit{n}.html#video-{lid}', 'lesson': f'{BASE}skill-builders-unit{n}.html#lesson-{lid}',
+                    'video': f'{BASE}skill-builders-unit{n}.html#video-{lid}', 'lesson': f'{BASE}skill-builders-unit{n}.html#lesson-{lid}', 'example': f'{BASE}skill-builders-unit{n}.html#example-{lid}',
                     'practice': f'{BASE}skill-builders-unit{n}-practice.html#std-{std}'})
     out[code] = rec
 json.dump(out, open(os.path.join(HERE, 'data', 'links.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
