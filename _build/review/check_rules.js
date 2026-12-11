@@ -333,7 +333,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (/glint > 0 \? C\.green|val === .*answer.*C\.green/.test(ni)) fail('I4', 'grade8/neon-integer-assault.html', 'right answers must look like every other target');
 }
 
-{ // M1: student tracker links only on the class website; 218 targets; Skill Builders deep links
+{ // M1: student tracker links only on the class website; 219 targets (218 + F.4-10, Dec 11, 2026); Skill Builders deep links
   const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
   const SITE = 'https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/';
   const td = rd('_build/student_work/TrackerData.gs'), m = /var TRACKER_DATA = (\{[\s\S]*\});\s*$/.exec(td);
@@ -349,7 +349,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
         if (!/^NC\.8\.G\.9$/.test(std) && !(t.video && t.lesson && t.practice)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Video / Lesson / Practice');
         if (!/^I (can|have|understand) /.test(t.ican)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': not an "I can" statement');
       }
-      if (n !== 218) fail('M1', 'TrackerData.gs', 'expected 218 targets, found ' + n);
+      if (n !== 219) fail('M1', 'TrackerData.gs', 'expected 219 targets, found ' + n);
       if (/youtube|albert\.io|khanacademy/i.test(td)) fail('M1', 'TrackerData.gs', 'outside site named');
     }
   }

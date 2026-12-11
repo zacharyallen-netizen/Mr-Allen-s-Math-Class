@@ -227,7 +227,7 @@ function markTargets_(body, std, ticks, checks) {
       if (row.getNumCells() < 2) continue;
       var cell = row.getCell(1), m = cell.getText().match(/Target (\d+)/);
       if (!m) continue;
-      var key = short + '-' + m[1], mark = ticks[key] ? MT.TEACHER_MARK : (checks[key] ? MT.STUDENT_MARK : '');
+      var key = codeOf_(std, m[1], cell), mark = ticks[key] ? MT.TEACHER_MARK : (checks[key] ? MT.STUDENT_MARK : '');   // by code (RebuildTrackers)
       if (!mark || cell.getText().indexOf('✔') >= 0) continue;
       var p = cell.appendParagraph(mark);
       p.editAsText().setBold(true).setItalic(false).setFontSize(9).setForegroundColor(MT.MARK_COLOR).setLinkUrl(null);

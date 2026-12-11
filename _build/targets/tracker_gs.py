@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 d = json.load(open(os.path.join(HERE, 'out', 'tracker_data.json'), encoding='utf-8'))
 by = {}
 for u in d['units']:
-    for s in u['standards']: by[s['std']] = {'title': s['title'], 'unit': u['name'], 'targets': s['targets']}
+    for s in u['standards']: by[s['std']] = {'title': s['title'], 'unit': u['name'], 'old': s['old'], 'targets': s['targets']}
 js = json.dumps(by, ensure_ascii=False, separators=(',', ':'))
 urls = re.findall(r'https?://[^"\s]+', js); bad = [u for u in urls if not u.startswith(d['site'])]
 assert not bad, bad[:3]

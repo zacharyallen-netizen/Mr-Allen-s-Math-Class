@@ -148,7 +148,7 @@ function rebuildOne_(doc, s, checks) {
   allTabs_(doc).forEach(function (tab) {
     var body = tab.asDocumentTab().getBody(), head = stdHeading_(body);
     if (!head) return;
-    n += rewriteTargets_(body, head.std);
+    n += rewriteTargets_(doc, body, head.std, !s);
   });
   mergeOne_(doc, s, checks || {});       // gold boxes, "How to use", focus list, ✔ marks
   return n;
@@ -176,27 +176,106 @@ function setKeyLine_(body) {
   }
 }
 
-// Every "Target n" row of the standard's tables: cell 1 is rewritten from TRACKER_DATA; cell 0 (the box) is left alone.
-function rewriteTargets_(body, std) {
+// Target n ↔ code. Numbering used to equal the code suffix; since Dec 11, 2026 a standard can have a target
+// inserted in the middle (F.4-10 is Target 5), so marks and ticks are keyed by CODE through TRACKER_DATA.
+// With the row's cell: a row this script rewrote names its code in its "Try a problem" link; a row that is still the
+// old kind (doc not rebuilt yet) is numbered the old way, so the code is just the number.
+function codeOf_(std, n, cell) {
+  if (cell) return codeInCell_(cell) || std.replace('NC.8.', '') + '-' + n;
+  var d = TRACKER_DATA[std], t = d && d.targets[Number(n) - 1];
+  return t ? t.code : std.replace('NC.8.', '') + '-' + n;
+}
+
+// Every "Target n" row of the standard's level tables: cell 1 is rewritten from TRACKER_DATA; cell 0 (the box) is
+// left alone. A target that is new since the doc was made gets a new row (a copy of a template row, so it has the
+// same box) at its place. Then the level headings, "Practice all N targets" and the unit tab's "N targets" are fixed.
+function rewriteTargets_(doc, body, std, isTemplate) {
   var data = TRACKER_DATA[std];
   if (!data) throw new Error('No tracker data for ' + std);
-  var byN = {}; data.targets.forEach(function (t) { byN[t.n] = t; });
-  var n = 0;
+  var levels = ['Approaching', 'Proficient', 'Mastery'].filter(function (lv) { return data.targets.some(function (t) { return t.level === lv; }); });
+  var tables = [];
   for (var i = 0; i < body.getNumChildren(); i++) {
     var el = body.getChild(i);
     if (el.getType() !== DocumentApp.ElementType.TABLE) continue;
-    var table = el.asTable();
-    if (table.getText().indexOf('My score:') === 0) continue;
+    var tb = el.asTable();
+    if (tb.getText().indexOf('My score:') === 0 || !/Target \d+/.test(tb.getText())) continue;
+    tables.push(tb);
+  }
+  if (tables.length !== levels.length) throw new Error(std + ': found ' + tables.length + ' target tables, expected ' + levels.length);
+  var n = 0;
+  levels.forEach(function (lv, li) {
+    var table = tables[li], want = data.targets.filter(function (t) { return t.level === lv; });
+    var have = [];                                         // codes of the rows now in this table
     for (var r = 0; r < table.getNumRows(); r++) {
       var row = table.getRow(r);
-      if (row.getNumCells() < 2) continue;
-      var cell = row.getCell(1), m = cell.getText().match(/Target (\d+)/);
-      if (!m || !byN[m[1]]) continue;
-      fillTargetCell_(cell, byN[m[1]]);
-      n++;
+      var m = row.getNumCells() > 1 && row.getCell(1).getText().match(/Target (\d+)/);
+      if (!m) continue;
+      // a row this script already rewrote carries its code in the "Try a problem" link; an older row is numbered the old way
+      have.push(codeInCell_(row.getCell(1)) || data.old[Number(m[1]) - 1] || ('?' + m[1]));
+    }
+    for (var k = 0; k < want.length; k++) {
+      if (have[k] === want[k].code) continue;
+      if (have.indexOf(want[k].code) >= 0) throw new Error(std + ': target order changed in a way this script cannot follow (' + want[k].code + ')');
+      var proto = isTemplate ? table.getRow(0).copy() : templateRow_(std, li);
+      table.insertTableRow(k, proto);
+      have.splice(k, 0, want[k].code);
+    }
+    if (have.length !== want.length) throw new Error(std + ' ' + lv + ': ' + have.length + ' rows for ' + want.length + ' targets');
+    for (var q = 0; q < want.length; q++) { fillTargetCell_(table.getRow(q).getCell(1), want[q]); n++; }
+    // level heading: "Approaching (3)   Targets 1–5"
+    var a = want[0].n, b = want[want.length - 1].n, range = 'Targets ' + (a === b ? a : a + '–' + b);
+    paragraphs_(body).forEach(function (p) { if (p.getText().indexOf(lv) === 0) p.replaceText('Targets? [0-9][0-9–\\-]*', range); });
+  });
+  paragraphs_(body).forEach(function (p) { if (p.getText().indexOf('Practice all') >= 0) p.replaceText('Practice all [0-9]+ targets', 'Practice all ' + data.targets.length + ' targets'); });
+  fixUnitCount_(doc, std, data.targets.length);
+  return n;
+}
+
+// "NC.8.F.4 · Model linear relationships   🔹 Supporting · 10 targets" on the unit tab.
+function fixUnitCount_(doc, std, count) {
+  allTabs_(doc).forEach(function (tab) {
+    var body = tab.asDocumentTab().getBody();
+    if (stdHeading_(body)) return;                        // a standard tab, not a unit tab
+    for (var i = 0; i < body.getNumChildren(); i++) {
+      var el = body.getChild(i), ty = el.getType();
+      if (ty !== DocumentApp.ElementType.PARAGRAPH && ty !== DocumentApp.ElementType.LIST_ITEM) continue;
+      var t = el.getText();
+      if (t.indexOf(std) >= 0 && /[0-9]+ targets/.test(t)) el.replaceText('[0-9]+ targets', count + ' targets');
+    }
+  });
+}
+
+// The code written into a rewritten row's "Try a problem →" link (…/targets/page.html#F.4-10), or null.
+function codeInCell_(cell) {
+  for (var i = 0; i < cell.getNumChildren(); i++) {
+    var el = cell.getChild(i);
+    if (el.getType() !== DocumentApp.ElementType.PARAGRAPH) continue;
+    var t = el.getText(), k = t.indexOf('Try a problem');
+    if (k < 0) continue;
+    var url = el.editAsText().getLinkUrl(k), m = url && url.match(/#([A-Z]+\.\d+-\d+)$/);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+// A fresh (unchecked) target row for a student's doc: the first row of the same level table in the template.
+function templateRow_(std, li) {
+  if (!RT._tpl) RT._tpl = DocumentApp.openById(SF.ICAN_DOC_ID);
+  var tabs = allTabs_(RT._tpl);
+  for (var i = 0; i < tabs.length; i++) {
+    var body = tabs[i].asDocumentTab().getBody(), h = stdHeading_(body);
+    if (!h || h.std !== std) continue;
+    var k = 0;
+    for (var j = 0; j < body.getNumChildren(); j++) {
+      var el = body.getChild(j);
+      if (el.getType() !== DocumentApp.ElementType.TABLE) continue;
+      var tb = el.asTable();
+      if (tb.getText().indexOf('My score:') === 0 || !/Target \d+/.test(tb.getText())) continue;
+      if (k === li) return tb.getRow(0).copy();
+      k++;
     }
   }
-  return n;
+  throw new Error('No template row for ' + std + ' level ' + li);
 }
 
 function fillTargetCell_(cell, t) {

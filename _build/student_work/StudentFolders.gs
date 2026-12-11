@@ -291,7 +291,7 @@ function tickTargets_(table, std, ticks) {
     var row = table.getRow(r);
     if (row.getNumCells() < 2) continue;
     var m = row.getCell(1).getText().match(/Target (\d+)/);
-    if (!m || !ticks[short + '-' + m[1]]) continue;
+    if (!m || !ticks[codeOf_(std, m[1], row.getCell(1))]) continue;   // by code (RebuildTrackers)
     row.getCell(0).replaceText('☐', '☒');
   }
 }

@@ -188,8 +188,8 @@ K4. Units taught together (Nov 19, 2026, Zach: "students are working on Unit 3 a
 ## M. Student tracker (Dec 11, 2026)
 M1. ONE student tracker, "My Math Standards and Targets Tracker" (Zach: consolidate the I Can Tracker and the Standards
     w/ Targets Tracker; keep the expandable tabs; "all notes, videos, etc... on this new document ONLY come from my
-    website"). The 218 targets, labels, examples and links live in `_build/targets/data/` (targets.json, labels_*.json,
-    links.json from links.py, approved wording edits in edits.json) → `node _build/targets/build_tracker.js data` +
+    website"). The 219 targets, labels, examples and links live in `_build/targets/data/` (targets.json, labels_*.json,
+    links.json from links.py; approved wording edits in edits.json, applied by apply_edits.py) → `node _build/targets/build_tracker.js data` +
     `python3 _build/targets/tracker_gs.py` → `_build/student_work/TrackerData.gs`, which `RebuildTrackers.gs` writes into
     every student's doc IN PLACE (same document, same link, check boxes untouched). Every link in TrackerData.gs is on
     https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/ (never YouTube, albert.io or any other site); every
@@ -198,4 +198,12 @@ M1. ONE student tracker, "My Math Standards and Targets Tracker" (Zach: consolid
     Skill Builders deep links the tracker needs: `skill-builders-unitN.html#lesson-<id>` opens that mini-lesson,
     `#video-<id>` its video, `skill-builders-unitN-practice.html#std-<standard>` the first practice problem for that
     standard (skills/sb.js). Target wording is instructional text: change it only with Zach's approval (edits.json).
+M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCDPI"): 17 targets reworded (A1–A12, B4,
+    B5, B7; B1, B2, B3, B6 kept as stretches) and ONE new target, F.4-10 "Graph a Line" (Approaching, Target 5 of
+    NC.8.F.4, so F.4-5…9 are now Targets 6–10). Target NUMBERS in a doc can change, so marks and ticks are keyed by
+    CODE: a rewritten row names its code in its "Try a problem" link (`codeInCell_`), an old row is numbered the old way
+    (`codeOf_` in RebuildTrackers.gs; `data.old` in TrackerData.gs = the old order). rewriteTargets_ inserts a missing
+    target's row (copy of the template's unchecked row) and fixes the level headings, "Practice all N targets" and the
+    unit tab's "N targets". A new target needs: targets.json + labels (apply_edits.py), links.py, a question in q_*.json,
+    `python3 _build/targets/build.py` (targets pages), and the mock test `/home/claude/shots/gs_mock_test.js`.
 

@@ -7,8 +7,8 @@
 """
 import json, glob, html, re, sys, os, math
 
-WORK = "/home/claude/work"
-SITE = "/home/claude/mr-allen-s-math-class/grade8/targets"
+WORK = os.environ.get("TARGETS_WORK", os.path.dirname(os.path.abspath(__file__)))          # data/ lives next to this file
+SITE = os.environ.get("TARGETS_SITE", os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "grade8", "targets")))
 BASE_URL = "https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/grade8/targets/"
 
 DOMAINS = [
@@ -502,10 +502,10 @@ def hub_page(targets):
     o.append('<main class="tg-wrap">')
     o.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">8th Grade</a><span>›</span><span>I Can Targets</span></nav>')
     allc = ",".join(t["code"] for t in targets)
-    o.append('<header class="dom-hdr"><span class="eyebrow">Scope &amp; sequence · 25 standards · 218 targets</span>'
+    o.append('<header class="dom-hdr"><span class="eyebrow">Scope &amp; sequence · 25 standards · ' + str(len(targets)) + ' targets</span>'
              "<h1>I Can Targets</h1><p>Every 8th grade standard is broken into small I can targets — the steps from "
              "<b>Approaching</b> to <b>Proficient</b> to <b>Mastery</b>. Each target has one practice question you can check right here. "
-             "Your I Can Tracker links straight to each one.</p>"
+             "Your Standards and Targets Tracker links straight to each one.</p>"
              f'<div class="prog" data-count="{allc}"><span>Solved on this device</span><div class="bar"><i></i></div><b>0 / {len(targets)}</b></div></header>')
     o.append('<div class="hub-grid">')
     for d in DOMAINS:
@@ -515,7 +515,7 @@ def hub_page(targets):
                  f'<div class="prog" data-count="{",".join(codes)}"><div class="bar"><i></i></div><b>0 / {len(codes)}</b></div></a>')
     o.append("</div>")
     o.append('<section class="how"><h2>How to use the targets</h2><ol>'
-             "<li>Find the standard we are working on (or click <b>Try it</b> in your I Can Tracker).</li>"
+             "<li>Find the standard we are working on (or tap <b>Try a problem</b> in your Standards and Targets Tracker).</li>"
              "<li>Work the problem on paper first, then pick an answer.</li>"
              "<li>If it's wrong, read the note — it tells you what mistake that answer comes from — and try again. Use <b>Hint</b> if you're stuck.</li>"
              "<li>When you get it, read <b>How to solve it</b>, then set that statement to <b>Got it ✓</b> in your tracker.</li>"

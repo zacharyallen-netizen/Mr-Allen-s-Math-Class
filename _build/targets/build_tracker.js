@@ -7,7 +7,7 @@
 //   node _build/targets/build_tracker.js data    → _build/targets/out/tracker_data.json (what the Apps Script writes into the tabs)
 //
 // Data: data/targets.json (218 targets), data/labels_*.json (short labels + examples), data/links.json (links.py),
-// data/edits.json (approved wording edits: { "NS.1-1": { "ican": "..." }, ... }; made after Zach approves the review).
+// data/edits.json (approved wording edits, Dec 11, 2026; applied by apply_edits.py, which also added target F.4-10).
 const fs = require('fs'), path = require('path');
 const D = require('docx');
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
@@ -18,8 +18,9 @@ const SITE = 'https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/';
 const J = f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 const targets = J('targets.json'), links = J('links.json');
 const LAB = Object.assign({}, J('labels_nse.json'), J('labels_fsp.json'), J('labels_geo.json'));
+// data/edits.json is applied INTO targets.json / labels_*.json by apply_edits.py; here we only check it was.
 const EDITS = fs.existsSync(path.join(DATA, 'edits.json')) ? J('edits.json') : {};
-targets.forEach(t => { const e = EDITS[t.code]; if (e) Object.assign(t, e); });
+targets.forEach(t => { const e = EDITS[t.code]; if (e && e.ican && t.ican !== e.ican) throw new Error('edits.json not applied: run python3 _build/targets/apply_edits.py (' + t.code + ')'); });
 
 const UNITS = [
   ['Unit 1: Real Numbers', ['NC.8.NS.1', 'NC.8.EE.2', 'NC.8.NS.2']],
@@ -162,7 +163,9 @@ if (mode === 'sample') {
   Packer.toBuffer(doc(kids)).then(b => { fs.writeFileSync(path.join(OUT, 'Tracker_Template_Preview.docx'), b); console.log('full preview written'); });
 } else if (mode === 'data') {
   // what the Apps Script writes: one record per target, plus the unit / standard structure
+  const suffix = c => Number(c.split('-')[1]);
   const out = { site: SITE, units: UNITS.map(([name, stds]) => ({ name, standards: stds.map(std => ({ std, title: meta[std].title, type: meta[std].type,
+    old: byStd[std].map(t => t.code).sort((a, b) => suffix(a) - suffix(b)),   // the order (= Target numbers) in the docs before Dec 11, 2026
     url: `${SITE}grade8/targets/${SLUG[std.split('.')[2]]}.html#${std}`,
     targets: byStd[std].map((t, i) => { const K = links[t.code], L = LAB[t.code];
       ['video', 'lesson', 'practice', 'notes', 'try'].forEach(f => { if (K[f]) site(K[f]); });

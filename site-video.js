@@ -204,7 +204,7 @@
   var I = function (n) { return ROOT + 'images/videos/' + n + '.jpg'; };
   var T = function (n) { return ROOT + 'images/trackers/' + n + '.jpg'; };
   var FOLDER = [
-    ['I Can Tracker', 'Your scores and every I can target', '#1E2D4F', 'DOC'],
+    ['My Math Standards and Targets Tracker', 'Your scores and every I can target', '#1E2D4F', 'DOC'],
     ['Fluency Results', 'Your Fluency Lab skill checks and Flashpoint', '#15803D', 'XLS'],
     ['Fluency Lab Tracker', 'A chart you can print to track your facts', '#B42318', 'PDF'],
     ['Self-Assessments', 'A copy of each self-check you turn in', '#8A6100', '▤']
@@ -239,24 +239,24 @@
       ]
     },
     trackers: {
-      title: 'Your Student Folder & I Can Tracker', kicker: 'Grading & Standards', line: 'With Digit · about 2 minutes',
+      title: 'Your Student Folder & Your Tracker', kicker: 'Grading & Standards', line: 'With Digit · about 2 minutes',
       beats: [
-        { chap: 'Hello', scene: 'title', pose: 'wave bounce', cap: 'Hi, it’s <b>Digit</b>! Let’s look at your <b>student folder</b> and your <b>I Can Tracker</b>. They show where you are, and how to grow.' },
+        { chap: 'Hello', scene: 'title', pose: 'wave bounce', cap: 'Hi, it’s <b>Digit</b>! Let’s look at your <b>student folder</b> and your <b>Standards and Targets Tracker</b>. They show where you are, and how to grow.' },
         { chap: 'Your folder', scene: 'folder', hl: -1, pose: 'point', cap: 'Your <b>student folder</b> is in Google Drive. Open it with your school account. It is just for you and Mr. Allen.' },
-        { scene: 'folder', hl: 0, pose: 'point', cap: 'Your <b>I Can Tracker</b> has your scores and every I can target. It is the most important one.' },
+        { scene: 'folder', hl: 0, pose: 'point', cap: 'Your <b>Standards and Targets Tracker</b> has your scores and every I can target. It is the most important one.' },
         { scene: 'folder', hl: 1, pose: 'point', cap: '<b>Fluency Results</b> shows your Fluency Lab skill checks and Flashpoint scores.' },
         { scene: 'folder', hl: 2, pose: 'point', cap: 'The <b>Fluency Lab Tracker</b> is a chart you can print to track your facts.' },
         { scene: 'folder', hl: 3, pose: 'point', cap: '<b>Self-Assessments</b> keeps a copy of each self-check you turn in.' },
         { chap: 'Scores', scene: 'scale', hl: -1, pose: 'think', cap: 'Every standard gets a score from <b>1 to 5</b>.' },
         { scene: 'scale', hl: 1, pose: 'point', cap: 'A <b>4</b> means you can do grade-level problems on your own. That is the goal for everyone.' },
         { scene: 'scale', hl: 0, pose: 'dance', cap: 'A <b>5</b> means you went beyond. And a 3 means you are close. Keep going!' },
-        { chap: 'Start Here', scene: 'shot', img: T('merged-1'), url: 'My I Can Tracker · Start Here', focus: [0, 0, 789, 520], pose: 'point', cap: 'Open your I Can Tracker. The <b>Start Here</b> tab shows you how to use it.' },
-        { scene: 'shot', img: T('merged-1'), url: 'My I Can Tracker · Start Here', focus: [0, 500, 789, 300], ring: [26, 532, 734, 70], pose: 'point', cap: '<b>My focus right now</b> lists any standard scored below a 4. That is where to start.' },
-        { scene: 'shot', img: T('merged-1'), url: 'My I Can Tracker · Start Here', focus: [0, 610, 789, 405], ring: [30, 716, 730, 270], pose: 'point', cap: '<b>My progress at a glance</b> shows your score for every standard. Tap a standard to open it.' },
-        { chap: 'A standard', scene: 'shot', img: T('merged-3'), url: 'My I Can Tracker · NC.8.NS.1', focus: [0, 0, 791, 420], ring: [32, 130, 728, 84], pose: 'point', cap: 'Each standard has a <b>gold box</b>. It shows your score and your next step.' },
-        { scene: 'shot', img: T('merged-3'), url: 'My I Can Tracker · NC.8.NS.1', focus: [0, 225, 791, 470], ring: [32, 232, 728, 450], pose: 'point', cap: 'Below it are the targets. <b>Approaching</b> targets are for a 3, <b>Proficient</b> for a 4, and <b>Mastery</b> for a 5.' },
-        { scene: 'shot', img: T('merged-3'), url: 'My I Can Tracker · NC.8.NS.1', focus: [0, 270, 791, 220], ring: [36, 278, 720, 104], pose: 'think', cap: 'Tap <b>Try a practice problem</b> to check yourself. When you can do a target on your own, check its box.' },
-        { scene: 'shot', img: T('merged-4'), url: 'My I Can Tracker · NC.8.NS.1', focus: [0, 120, 789, 372], ring: [30, 430, 190, 40], pose: 'point', cap: 'Then tap <b>Back to Start Here</b> to pick another standard.' },
+        { chap: 'Start Here', scene: 'shot', img: T('merged-1'), url: 'My Math Standards and Targets Tracker · Start Here', focus: [0, 0, 789, 520], pose: 'point', cap: 'Open your tracker. The <b>Start Here</b> tab shows you how to use it.' },
+        { scene: 'shot', img: T('merged-1'), url: 'My Math Standards and Targets Tracker · Start Here', focus: [0, 500, 789, 300], ring: [26, 532, 734, 70], pose: 'point', cap: '<b>My focus right now</b> lists any standard scored below a 4. That is where to start.' },
+        { scene: 'shot', img: T('merged-1'), url: 'My Math Standards and Targets Tracker · Start Here', focus: [0, 610, 789, 405], ring: [30, 716, 730, 270], pose: 'point', cap: '<b>My progress at a glance</b> shows your score for every standard. Tap a standard to open it.' },
+        { chap: 'A standard', scene: 'shot', img: T('merged-3'), url: 'My Math Standards and Targets Tracker · NC.8.NS.1', focus: [0, 0, 791, 420], ring: [32, 130, 728, 84], pose: 'point', cap: 'Each standard has a <b>gold box</b>. It shows your score and your next step.' },
+        { scene: 'shot', img: T('merged-3'), url: 'My Math Standards and Targets Tracker · NC.8.NS.1', focus: [0, 225, 791, 470], ring: [32, 232, 728, 450], pose: 'point', cap: 'Below it are the targets. <b>Approaching</b> targets are for a 3, <b>Proficient</b> for a 4, and <b>Mastery</b> for a 5.' },
+        { scene: 'shot', img: T('merged-3'), url: 'My Math Standards and Targets Tracker · NC.8.NS.1', focus: [0, 270, 791, 220], ring: [36, 278, 720, 104], pose: 'think', cap: 'Every target has a <b>video</b>, <b>practice</b> and <b>Try a problem</b>, all on this website. Tap one to check yourself. When you can do a target on your own, check its box.' },
+        { scene: 'shot', img: T('merged-4'), url: 'My Math Standards and Targets Tracker · NC.8.NS.1', focus: [0, 120, 789, 372], ring: [30, 430, 190, 40], pose: 'point', cap: 'Then tap <b>Back to Start Here</b> to pick another standard.' },
         { chap: 'Grow', scene: 'bars', pose: 'think', cap: 'Your <b>newest</b> score counts the most. Older scores fade. So when you learn more, your grade goes up to show it.' },
         { scene: 'board', k: 'Raise your score', h: 'Four steps', items: ['Read your gold box.', 'Practice those targets on our website.', 'Check off what you can do on your own.', 'Ask Mr. Allen about a retest.'], upto: 0, pose: 'point', cap: 'Here is how to raise a score. First, read your <b>gold box</b>.' },
         { scene: 'board', upto: 1, pose: 'point', cap: 'Next, practice those targets. Every target has a practice problem on our website.' },
