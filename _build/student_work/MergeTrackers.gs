@@ -57,8 +57,8 @@ var MT = {
   HOWTO: [
     'Pick a standard. Tap it in "My focus right now" or in the table below. You can also click ☰ at the top left and choose it from the menu.',
     'Read the gold box. It shows your score and which targets to work on next.',
-    'Work on those targets. Tap "Try a practice problem →" to check yourself. When you can do a target on your own, click its box.',
-    'Go back. Tap "← Back to Start Here" to pick another standard.'
+    'Work on those targets. Each target has a short video and practice. Then tap "Try a problem →" to check yourself.',
+    'Check it off. When you can do a target on your own, click its box. Tap "← Back to Start Here" to pick another standard.'
   ]
 };
 
@@ -73,7 +73,7 @@ function testMergedTracker() {
   var s = data.students.slice().sort(function (a, b) { return Object.keys(b.scores).length - Object.keys(a.scores).length; })[0];
   var log = logSheet_(), row = logRow_(log, s), id = folderIdFromLink_(log.getRange(row, 4).getValue());
   if (!id) throw new Error('No folder found for ' + s.name + ' on the Student Folders tab.');
-  var folder = DriveApp.getFolderById(id), file = firstFile_(folder, 'I Can Tracker — ' + s.name);
+  var folder = DriveApp.getFolderById(id), file = trackerFile_(folder, s.name);   // (RebuildTrackers: new or old name)
   if (!file) throw new Error('No I Can Tracker in ' + s.name + "'s folder.");
   var old = firstFile_(folder, 'Standards Tracker — ' + s.name);
   var checks = old ? readChecks_(DocumentApp.openById(old.getId()).getBody()) : {};
@@ -118,9 +118,9 @@ function runMerge_(archive) {
     try {
       var id = folderIdFromLink_(log.getRange(row, 4).getValue());
       var folder = id ? DriveApp.getFolderById(id) : null;
-      var file = folder ? firstFile_(folder, 'I Can Tracker — ' + s.name) : null;
+      var file = folder ? trackerFile_(folder, s.name) : null;   // (RebuildTrackers: new or old name)
       if (!file) {
-        log.getRange(row, MT.LOG_COL).setValue(folder ? 'No I Can Tracker in folder' : 'No folder');
+        log.getRange(row, MT.LOG_COL).setValue(folder ? 'No tracker in folder' : 'No folder');
       } else {
         var old = firstFile_(folder, 'Standards Tracker — ' + s.name);
         var checks = old ? readChecks_(DocumentApp.openById(old.getId()).getBody()) : {};
@@ -244,8 +244,12 @@ function setHowTo_(body) {
   if (!head) return;
   var i = body.getChildIndex(head) + 1;
   var nextEl = i < body.getNumChildren() ? body.getChild(i) : null;
-  if (nextEl && nextEl.getType() === DocumentApp.ElementType.LIST_ITEM &&
-      nextEl.asListItem().getText().indexOf(MT.HOWTO[0].slice(0, 20)) === 0) {        // already done: just fix bold
+  var same = !!nextEl && nextEl.getType() === DocumentApp.ElementType.LIST_ITEM;      // already done = every step matches word for word
+  for (var q = 0; same && q < MT.HOWTO.length; q++) {
+    var el = i + q < body.getNumChildren() ? body.getChild(i + q) : null;
+    same = !!el && el.getType() === DocumentApp.ElementType.LIST_ITEM && el.asListItem().getText().trim() === MT.HOWTO[q];
+  }
+  if (same) {                                                                              // just fix bold
     for (var j = i; j < body.getNumChildren() && body.getChild(j).getType() === DocumentApp.ElementType.LIST_ITEM; j++) {
       var tt = body.getChild(j).asListItem().editAsText(), str = tt.getText(), d = str.indexOf('.');
       if (d > 0 && d < str.length - 1) { tt.setBold(0, d, true); tt.setBold(d + 1, str.length - 1, false); }

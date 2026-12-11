@@ -36,7 +36,7 @@ var SF = {
   FORMS_FOLDER_ID : '1CgqhfvH-Pzp2NReqTopZslD93bl4Xohi',  // 2627 Student Self Assessment Forms
   TRACKER_FOLDER  : '1_1rVzrfvl-qstStMR3kEgZ-Y13nDvA3b',  // 2627 Student Standards Data Tracker
   FLUENCY_PDF_ID  : '1gWWEIUsyXFhZKk5NNQlSr4PcLOHYyTd-',  // 2627 Fluency Lab Tracker .pdf (printable)
-  ICAN_DOC_ID     : '1gttB95Szivg3uf4ZKjtsdFFgG1TvaVuUFROZ1oD4peA',  // 2627 I Can Tracker (Tabbed): Student Template
+  ICAN_DOC_ID     : '1gttB95Szivg3uf4ZKjtsdFFgG1TvaVuUFROZ1oD4peA',  // the student tracker template (was "2627 I Can Tracker (Tabbed): Student Template"; renamed by RebuildTrackers.gs Dec 2026)
   ROOT_NAME       : '2627 Student Folders',
   FORMS_SUB       : 'Self-Assessments',
   DOMAIN          : 'icimagine.org',
@@ -133,9 +133,9 @@ function buildOne_(folder, s, forms, fl, alreadyFilled) {
     if (id) { var d = DocumentApp.openById(id); fillForm_(d.getBody(), s, f.std); d.saveAndClose(); }
     count++;
   });
-  // I Can Tracker (Tabbed) with name and period
-  var iName = 'I Can Tracker — ' + s.name;
-  if (!firstFile_(folder, iName)) {
+  // The student tracker ("My Math Standards and Targets Tracker — Name" since Dec 2026; RebuildTrackers.gs) with name and period
+  var iName = RT.PREFIX + s.name;
+  if (!trackerFile_(folder, s.name)) {
     var ic = DriveApp.getFileById(SF.ICAN_DOC_ID).makeCopy(iName, folder), idoc = DocumentApp.openById(ic.getId()), b = idoc.getBody();
     b.replaceText('Name: _+', 'Name: ' + s.name); b.replaceText('Period: _+', 'Period: ' + s.period.replace('Period ', ''));
     idoc.saveAndClose();

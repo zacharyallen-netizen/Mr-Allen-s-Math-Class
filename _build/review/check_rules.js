@@ -333,5 +333,31 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (/glint > 0 \? C\.green|val === .*answer.*C\.green/.test(ni)) fail('I4', 'grade8/neon-integer-assault.html', 'right answers must look like every other target');
 }
 
+{ // M1: student tracker links only on the class website; 218 targets; Skill Builders deep links
+  const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const SITE = 'https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/';
+  const td = rd('_build/student_work/TrackerData.gs'), m = /var TRACKER_DATA = (\{[\s\S]*\});\s*$/.exec(td);
+  if (!m) fail('M1', 'TrackerData.gs', 'missing TRACKER_DATA');
+  else {
+    let data = null; try { data = JSON.parse(m[1]); } catch (e) { fail('M1', 'TrackerData.gs', 'TRACKER_DATA is not JSON'); }
+    if (data) {
+      let n = 0;
+      for (const std of Object.keys(data)) for (const t of data[std].targets) {
+        n++;
+        for (const f of ['video', 'lesson', 'practice', 'notes', 'try']) if (t[f] && t[f].indexOf(SITE) !== 0) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': ' + f + ' link is not on the class website: ' + t[f]);
+        if (!t.notes || !t['try']) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Notes + Try a problem');
+        if (!/^NC\.8\.G\.9$/.test(std) && !(t.video && t.lesson && t.practice)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': needs Video / Lesson / Practice');
+        if (!/^I (can|have|understand) /.test(t.ican)) fail('M1', 'TrackerData.gs', std + ' target ' + t.n + ': not an "I can" statement');
+      }
+      if (n !== 218) fail('M1', 'TrackerData.gs', 'expected 218 targets, found ' + n);
+      if (/youtube|albert\.io|khanacademy/i.test(td)) fail('M1', 'TrackerData.gs', 'outside site named');
+    }
+  }
+  const sb = rd('grade8/skills/sb.js');
+  if (!/#lesson-\(\[\\w\]\+\)\$/.test(sb) || !/\(problem\|std\)-/.test(sb)) fail('M1', 'grade8/skills/sb.js', 'deep links #lesson-<id> and #problem-/#std- must open that lesson / problem');
+  const rt = rd('_build/student_work/RebuildTrackers.gs');
+  if (!/indexOf\(RT\.SITE\) !== 0\) throw/.test(rt)) fail('M1', 'RebuildTrackers.gs', 'must refuse any link that is not on the class website');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');

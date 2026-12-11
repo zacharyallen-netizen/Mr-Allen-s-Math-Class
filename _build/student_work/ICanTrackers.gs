@@ -84,7 +84,7 @@ function updateICanTrackers() {
     var row = logRow_(log, s);
     try {
       var id = folderIdFromLink_(log.getRange(row, 4).getValue());
-      var file = id ? firstFile_(DriveApp.getFolderById(id), 'I Can Tracker — ' + s.name) : null;
+      var file = id ? trackerFile_(DriveApp.getFolderById(id), s.name) : null;   // (RebuildTrackers: new or old name)
       if (!file) {
         log.getRange(row, ICAN.LOG_COL).setValue(id ? 'No I Can Tracker in folder' : 'No folder');
       } else {

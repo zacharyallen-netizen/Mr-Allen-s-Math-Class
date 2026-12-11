@@ -184,3 +184,18 @@ K4. Units taught together (Nov 19, 2026, Zach: "students are working on Unit 3 a
     in the learn menu"): site-config.js `together: [3, 4]`; while thisUnit is one of them the side menu's Learn section and the
     8th Grade home (gold bar + Learn intro) say so, and "This unit" opens units3-4.html. On units3-4.html the other activities
     come AFTER the Pre-Test & Tutorial, in "More for Units 3–4", grouped, each group with a "Best use" line (_build/unit_extras.py).
+
+## M. Student tracker (Dec 11, 2026)
+M1. ONE student tracker, "My Math Standards and Targets Tracker" (Zach: consolidate the I Can Tracker and the Standards
+    w/ Targets Tracker; keep the expandable tabs; "all notes, videos, etc... on this new document ONLY come from my
+    website"). The 218 targets, labels, examples and links live in `_build/targets/data/` (targets.json, labels_*.json,
+    links.json from links.py, approved wording edits in edits.json) → `node _build/targets/build_tracker.js data` +
+    `python3 _build/targets/tracker_gs.py` → `_build/student_work/TrackerData.gs`, which `RebuildTrackers.gs` writes into
+    every student's doc IN PLACE (same document, same link, check boxes untouched). Every link in TrackerData.gs is on
+    https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/ (never YouTube, albert.io or any other site); every
+    target has Try a problem; Units 1–8 targets have ▶ Video + Practice from Skill Builders, Unit 9 targets Notes
+    (Zach, Dec 11, 2026: fewer links per target). The data still carries lesson + notes links for later use.
+    Skill Builders deep links the tracker needs: `skill-builders-unitN.html#lesson-<id>` opens that mini-lesson,
+    `#video-<id>` its video, `skill-builders-unitN-practice.html#std-<standard>` the first practice problem for that
+    standard (skills/sb.js). Target wording is instructional text: change it only with Zach's approval (edits.json).
+

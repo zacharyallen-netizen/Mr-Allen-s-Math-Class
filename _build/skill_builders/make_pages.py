@@ -4,7 +4,7 @@ Run from the repo root:  python3 _build/skill_builders/make_pages.py
 Bump V after changing sb.js / sbfig.js / sb.css / uN.js (browsers keep .js files for 10 minutes)."""
 import pathlib
 
-V = '20261118a'
+V = '20261211a'
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 G8 = ROOT / 'grade8'
 UNITS = [

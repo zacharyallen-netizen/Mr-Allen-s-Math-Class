@@ -343,6 +343,11 @@
   function lessonsPage(root, U) {
     var KEYL = 'sb-u' + U.n + '-at', at = (store(KEYL) || '0:0').split(':').map(Number);
     var li = Math.min(at[0] || 0, U.lessons.length - 1), si = at[1] || 0;
+    /* Dec 11, 2026 (the student tracker links straight to a lesson): #lesson-<id> opens that lesson at its first screen. */
+    function fromHash() { var m = /^#lesson-([\w]+)$/.exec(location.hash); if (!m) return false;
+      var k = U.lessons.findIndex(function (L) { return L.id === m[1]; }); if (k < 0) return false; li = k; si = 0; return true; }
+    fromHash();
+    addEventListener('hashchange', function () { if (fromHash()) { render(); try { card.scrollIntoView({ block: 'start' }); } catch (e) {} } });
     var chooser = el('div', 'sb-lessons'); root.appendChild(chooser);
     var card = el('div', 'sb-card'); root.appendChild(card);
     var cards = {};            // check cards stay alive across screens (answers are kept)
@@ -455,6 +460,13 @@
     }
     bk.addEventListener('click', function () { if (at > 0) { at--; show(); } });
     nx.addEventListener('click', function () { at++; show(); try { root.scrollIntoView({ block: 'nearest' }); } catch (e) {} });
+    /* Dec 11, 2026 (the student tracker links straight to practice): #problem-<id> opens that problem;
+       #std-NC.8.NS.1 opens the first problem for that standard. */
+    function fromHash() { var m = /^#(problem|std)-(.+)$/.exec(decodeURIComponent(location.hash || '')); if (!m) return false;
+      var k = P.findIndex(function (q) { return m[1] === 'problem' ? q.id === m[2] : String(q.std || '').indexOf(m[2]) === 0; });
+      if (k < 0) return false; at = k; return true; }
+    fromHash();
+    addEventListener('hashchange', function () { if (fromHash()) show(); });
     show();
   }
 
