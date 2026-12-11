@@ -6,12 +6,13 @@ On unit1-9.html it:
   1. puts a "Quick Check" section (link to unitN-screener.html, built by _build/screener/make.py) before the first section;
   2. gives every section label an id and an icon (data-ic, drawn by CSS) and adds a plain meaning in parentheses to the
      class terms (Targeted Practice (homework), Pre-Test (practice test ...), EOG Practice (...), Tutorial (...));
-  3. writes an "In this unit" row of numbered jump links, in page order, right after "What you will learn"
-     (Dec 11, 2026: the "More for Unit N" chips moved to the end of the page, so the row now follows the goals block).
-Nothing is locked or reordered. units3-4.html gets the plain meanings and icons only.
-Safe to rerun; run it LAST, after unit_start_here.py, unit_extras.py and build_units34.py:   python3 _build/unit_path.py
+  3. (OFF since Dec 11, 2026, Zach: "remove this section completely") the "In this unit" row of numbered jump links;
+     PATH_ROW = True puts it back. The section ORDER is set by unit_start_here.py (rank()).
+Nothing is locked. units3-4.html gets the plain meanings and icons only.
+Safe to rerun; run it LAST (order: unit_start_here.py → build_units34.py → unit_extras.py → unit_path.py):   python3 _build/unit_path.py
 """
 import os, re, html
+PATH_ROW = False      # Dec 11, 2026: Zach removed the numbered "In this unit" jump row from the unit pages.
 QUICK_CHECK = False   # Nov 19, 2026: Zach removed the Quick Checks from the unit pages ("lets remove them ... come back to the idea of a pre-diagnostic later"). True puts them back.
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 G8 = os.path.join(ROOT, 'grade8')
@@ -22,12 +23,12 @@ PLAIN = [  # (label regex, plain meaning, icon, short name for the path row)
     (r'^(Unit \d )?Pre-Tests?$', 'practice test to get ready for the unit test', 'pretest', 'Pre-Test'),
     (r'^Units 3–4 Review &amp; Pre-Test$', 'practice test for the Units 3–4 test', 'pretest', 'Units 3–4 Review'),
     (r'^Units 3–4 Pre-Test &amp; Tutorial$', 'practice test and step-by-step review for the Units 3–4 test', 'pretest', None),
-    (r'^Tutorial$', 'step-by-step review', 'tutorial', 'Tutorial'),
+    (r'^Tutorials?$', 'videos and step-by-step review', 'tutorial', 'Tutorials'),
     (r'^Interactive Review$', None, 'review', 'Review'),
     (r'^Notes$', None, 'notes', 'Notes'),
     (r'^Part 1 — Exponent Rules$', None, 'notes', 'Exponent Rules'),
     (r'^Part 2 — Scientific Notation$', None, 'notes', 'Scientific Notation'),
-    (r'^Practice( \d)?$', None, 'practice', None),
+    (r'^(Unit Practice Problems|Practice)( \d)?$', None, 'practice', None),
     (r'^Printable Project$', None, 'project', 'Project'),
     (r'^Games &amp; Extras$', None, 'games', 'Games'),
     (r'^More for Units? [\d–]+$', 'extra help and review', 'more', 'More'),
@@ -102,7 +103,7 @@ def process(fn, unit):
         if plain: out += f' <span class="plain">({plain})</span>'
         return out + '</div>'
     s = re.sub(r'<div class="section-label"([^>]*)>(.*?)</div>', lab, s)
-    if unit:
+    if unit and PATH_ROW:
         row = '<nav class="unit-path" aria-label="In this unit"><b>In this unit:</b>' + ''.join(
             f'<a href="#{sid}"{" class=qc" if sid == "screener" else ""}><span class="n">{i + 1}</span>{t}</a>' for i, (sid, t) in enumerate(path)) + '</nav>'
         anchor = '<!--/unit-goals-->'

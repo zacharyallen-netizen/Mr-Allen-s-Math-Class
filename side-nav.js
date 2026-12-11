@@ -32,7 +32,7 @@
     ['unit4.html', 'Unit 4', 'Angles & Geometry'], ['units3-4.html', 'Units 3–4', 'Pre-Test & Tutorial'], ['unit5.html', 'Unit 5', 'Pythagorean Theorem'],
     ['unit6.html', 'Unit 6', 'Functions, Slope & Systems'], ['unit7.html', 'Unit 7', 'Data Analysis'], ['unit8.html', 'Unit 8', 'Transformations'], ['unit9.html', 'Unit 9', 'Volume']];
   /* Nov 18, 2026 site rebuild (Zach: students knowing what is available and where to find it): the same FOUR groups
-     as the 8th Grade home page (Learn · Practice & Review · My Progress · Arcade, Music & Extras [was "Take a Break" until Dec 11, 2026]), then Math 1, Calculators and
+     as the 8th Grade home page (Learn · Practice & Review · My Progress · Arcade, Music & Reset Room [was "Take a Break", then "Arcade, Music & Extras", until Dec 11, 2026]), then Math 1, Calculators and
      Class Info. "This unit" comes from site-config.js (thisUnit). A search box at the top of the drawer searches
      search-index.js (built by _build/search_index.py). */
   var X = function (t, h, n) { return { t: t, h: h, n: n }; };
@@ -53,7 +53,7 @@
     { id: 'gr', icon: 'star', label: 'Progress', title: 'My Progress', desc: 'How grades work: the 1–5 scale, your Standards and Targets Tracker, the I Can targets, and how to raise a score.',
       links: [{ t: 'Ask Digit', dg: 1 }, X('Grading & Standards', 'grade8/grading.html'), X('Video: your folder and your tracker', 'grade8/grading.html#video-trackers', '2 minutes with Digit'),
         X('Durable Skills', 'grade8/durable-skills.html', 'good work habits')], sec: ['grade8/grading', 'grade8/targets/', 'grade8/durable'] },
-    { id: 'ar', icon: 'game', label: 'Arcade', title: 'Arcade, Music & Extras', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
+    { id: 'ar', icon: 'game', label: 'Arcade, Music & Reset Room', title: 'Arcade, Music & Reset Room', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
       links: [X('Math Arcade', 'grade8/arcade.html', 'every math game'), X('Reset Room', 'grade8/reset-room.html', 'calm-down activities'), { t: 'Chill Math Music', n: 'small player that keeps playing', music: true }],
       sec: ['grade8/arcade', 'grade8/reset-room', 'grade8/ripples', 'grade8/drift'] },
     { id: 'm1', icon: 'm1', label: 'Math 1', title: 'NC Math 1', desc: 'For students in NC Math 1. Your teacher gives you the password.', links: [X('NC Math 1 home', 'math1/index.html'), X('Math 1 Arcade', 'math1/arcade.html', 'a game for every Math 1 unit')], sec: ['math1/'] },
@@ -84,7 +84,7 @@
         sec: ['grade7/skill'] },
       { id: 'gr', icon: 'star', label: 'Progress', title: 'My Progress', desc: 'Good work habits and class information.',
         links: [X('Durable Skills', 'grade8/durable-skills.html', 'good work habits'), X('Class Information', 'class-information.html')], sec: [] },
-      { id: 'ar', icon: 'game', label: 'Arcade', title: 'Arcade, Music & Extras', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
+      { id: 'ar', icon: 'game', label: 'Arcade, Music & Reset Room', title: 'Arcade, Music & Reset Room', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
         links: [X('7th Grade Arcade', 'grade7/arcade.html', 'every 7th grade math game'), X('Reset Room', 'grade8/reset-room.html', 'calm-down activities'), { t: 'Chill Math Music', n: 'small player that keeps playing', music: true }],
         sec: ['grade7/arcade', 'grade7/market', 'grade7/canyon', 'grade7/lantern'] });
     /* Zach (Nov 20, 2026): 7th grade can open the 8th grade site, but the 7th grade menu does not show Math 1. */
@@ -107,7 +107,7 @@
     ':host{all:initial}*{box-sizing:border-box}' +
     '.rail{position:fixed;left:0;top:0;bottom:0;width:' + W + 'px;background:#1E2D4F;color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:stretch;z-index:2147483000;padding:8px 0;box-shadow:1px 0 0 rgba(0,0,0,.08)}' +
     '.rail button{background:none;border:0;color:#D9DEE8;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;cursor:pointer;position:relative;width:100%}' +
-    '.rail button:hover{color:#fff;background:rgba(255,255,255,.06)}.rail button.cur{color:#fff}.rail button.cur::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#FFC107}' +
+    '.rail button span{text-align:center;line-height:1.15;max-width:72px}.rail button:hover{color:#fff;background:rgba(255,255,255,.06)}.rail button.cur{color:#fff}.rail button.cur::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#FFC107}' +
     /* Dec 11, 2026 (Zach: the "MA MENU" button was confusing; the top left should take the visitor back to the home page):
        a Home link (house icon) at the very top, then a Menu button that opens the drawer. */
     '.rail a.home{color:#FFC107;text-decoration:none;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 9px;width:100%}' +

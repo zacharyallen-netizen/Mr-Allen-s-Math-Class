@@ -154,7 +154,7 @@ L2. Less to wade through (Dec 11, 2026, Zach: "Students and parents get overwhel
     (b) Side menu, Learn: Materials Index is the LAST link, after Math in Financial Literacy (same on the 8th Grade home).
     (c) EOG Prep (grade8/8th_grade_eog_hub.html) is MATH ONLY: the English and Science tabs, panes and flashcard decks were
     removed (they are in git history). Math in Science / Math in Financial Literacy live under Learn and were not touched.
-    (d) The group "Take a Break" is now "Arcade, Music & Extras" (side menu title, rail label Arcade, 8th and 7th grade home doors).
+    (d) The group "Take a Break" is now "Arcade, Music & Reset Room" (side menu title, rail label Arcade, 8th and 7th grade home doors).
     (e) The top left of the side rail is a HOME link (house icon, "Home" → the main home page index.html), then a "Menu" button
         that opens the drawer; the drawer title is a Home link too (phones). The old "MA MENU" button (which only opened the
         menu) is gone.
@@ -162,7 +162,7 @@ L2. Less to wade through (Dec 11, 2026, Zach: "Students and parents get overwhel
 ## K. Finding things (Nov 18, 2026 site rebuild)
 K1. Students can find everything: the 8th Grade home starts with "Start here today" (This unit from site-config.js, Get help
     with a skill, Take a break) and "What's new", then the same FOUR groups as the side menu (Learn · Practice & Review ·
-    My Progress · Arcade, Music & Extras [named "Take a Break" until Dec 11, 2026]); the side menu has a Search box
+    My Progress · Arcade, Music & Reset Room [named "Take a Break" until Dec 11, 2026]); the side menu has a Search box
     (search-index.js); every unit page has a "More for Unit N" section (anchor chart, Skill Builders, vocab; see L2); PDFs and answer keys sit in a Print it bar right under the
     page title (never folded away at the bottom); new cards carry data-new and get a NEW badge for 14 days. No old card or
     page link is removed from the home page.
@@ -172,7 +172,7 @@ K2. Ask Digit (_build/student_work/Digit.gs, Nov 18, 2026): a student sees ONLY 
     page writes nothing. The website button stays hidden until site-config.js digitUrl is a script.google.com address.
 K3. Doors and unit paths (Nov 19, 2026; Zach approved the plan "four big doors ... a picture or icon for each door and section",
     "keep things in sequence but allow students to move through different parts", plain meanings in parentheses, one way to get around):
-    the 8th Grade home is the gold "This unit" bar + FOUR picture doors (Learn · Practice & Review · My Progress · Arcade, Music & Extras);
+    the 8th Grade home is the gold "This unit" bar + FOUR picture doors (Learn · Practice & Review · My Progress · Arcade, Music & Reset Room);
     a door opens its group below (#learn etc. open it too, so menu links work); the old jump-chip row is gone; What's new is one line.
     Every card is still on the home page (inside its group). Every unit page has an "In this unit" row of numbered jump links in page order (_build/unit_path.py); nothing is
     locked or reordered. Section labels carry an icon; class terms get a plain meaning in parentheses: Targeted Practice
@@ -184,6 +184,16 @@ K4. Units taught together (Nov 19, 2026, Zach: "students are working on Unit 3 a
     in the learn menu"): site-config.js `together: [3, 4]`; while thisUnit is one of them the side menu's Learn section and the
     8th Grade home (gold bar + Learn intro) say so, and "This unit" opens units3-4.html. On units3-4.html the other activities
     come AFTER the Pre-Test & Tutorial, in "More for Units 3–4", grouped, each group with a "Best use" line (_build/unit_extras.py).
+
+## N. Unit page order (Dec 11, 2026)
+N1. Zach (Dec 11, 2026): no numbered "In this unit" jump row on the unit pages (`PATH_ROW = False` in unit_path.py), and
+    sections in THIS order on unit1–9.html: What you will learn → Notes (Unit 2: Part 1 / Part 2) → Tutorials (the
+    unit's Skill Builders videos card first, then interactive tutorials; Unit 1's Interactive Review sits here) →
+    Targeted Practice → Unit Practice Problems 1 / 2 (was "Practice 1 / 2"; card titles match) → Pre-Test(s) →
+    EOG Practice → Games & Extras, Printable Project and other links → More for Unit N. Order and labels are set by
+    `rank()` / `RENAME` in `_build/unit_start_here.py`; the builders are rerun-safe and must give identical output on
+    a second run. The group "Arcade, Music & Extras" is now "Arcade, Music & Reset Room" (rail label, drawer title,
+    home-page doors, 7th grade too).
 
 ## M. Student tracker (Dec 11, 2026)
 M1. ONE student tracker, "My Math Standards and Targets Tracker" (Zach: consolidate the I Can Tracker and the Standards

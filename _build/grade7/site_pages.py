@@ -103,7 +103,7 @@ def home_page(US):
     doors = [('learn', 'd-learn', 'Learn', 'Your units: guided notes and practice for each unit, plus vocabulary and formulas.'),
              ('practice-review', 'd-practice', 'Practice &amp; Review', 'Stuck on a skill? Short lessons and videos with Digit, and math facts practice.'),
              ('my-progress', 'd-progress', 'My Progress', 'How your grade works, good work habits and class information.'),
-             ('take-a-break', 'd-break', 'Arcade, Music &amp; Extras', 'Done with your work? The 7th Grade Arcade, the Reset Room and chill music.')]
+             ('take-a-break', 'd-break', 'Arcade, Music &amp; Reset Room', 'Done with your work? The 7th Grade Arcade, the Reset Room and chill music.')]
     h = [head('7th Grade Math — Mr. Allen\'s Math Class', '<link rel="stylesheet" href="../site.css">\n' + HOME_CSS)]
     h.append('<body>\n<script src="../site-config.js"></script>\n<script src="../site-bar.js"></script>\n\n<div class="page-wrap wide">\n')
     h.append('<div class="hero"><h1>7th Grade Math</h1><p>Pick a door to get started. The gold button always takes you to the unit we are on.</p></div>\n')
@@ -137,7 +137,7 @@ def home_page(US):
     h.append(fcard('../class-information.html', '📋', 'Class Information', 'Syllabus, Google Classroom links, and family resources'))
     h.append('</section>\n')
     # BREAK
-    h.append('<section class="door-panel" id="take-a-break" aria-label="Arcade, Music &amp; Extras">\n<div class="section-label big"><span class="pn-art">%s</span>Take a Break</div>\n' % DOOR_ART['take-a-break'])
+    h.append('<section class="door-panel" id="take-a-break" aria-label="Arcade, Music &amp; Reset Room">\n<div class="section-label big"><span class="pn-art">%s</span>Take a Break</div>\n' % DOOR_ART['take-a-break'])
     h.append('<p class="group-intro">Finished your work? These still build your math skills.</p>\n')
     h.append(fcard('arcade.html', '🎮', 'Enter the 7th Grade Arcade <span class="plain">(math games)</span>', 'Integer and fact games, plus new games for ratios, percents, geometry and probability.'))
     h.append(fcard('../grade8/reset-room.html', '🌊', 'Reset Room <span class="plain">(a calm-down space)</span>', 'Calm-down activities: tap the water, breathe, and reset before you get back to work.'))

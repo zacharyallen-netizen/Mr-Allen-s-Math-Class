@@ -98,13 +98,40 @@ def is_pretest(sec):
     return bool(re.match(r'<div class="section-label"[^>]*>[^<]*Pre-Test', sec))
 
 
+# Dec 11, 2026 (Zach): sections in this order on every unit page: What you will learn → Notes → Tutorials (video +
+# interactive) → Targeted Practice → Unit Practice Problems 1 / 2 → Pre-Test(s) → EOG Practice → Games, projects, other
+# links → More for Unit N (added later by unit_extras.py). Unit 2 keeps its Part 1 / Part 2 (notes + practice inside),
+# the rest follows. Unit 1's Interactive Review sits with the tutorials.
+RENAME = {'Practice 1': 'Unit Practice Problems 1', 'Practice 2': 'Unit Practice Problems 2', 'Practice': 'Unit Practice Problems',
+          'Tutorial': 'Tutorials'}
+def rank(label):
+    l = label.lower()
+    if l == 'notes' or l.startswith('part '): return 0
+    if l.startswith('tutorial') or l == 'interactive review': return 1
+    if l in ('homework', 'targeted practice'): return 2
+    if l.startswith('practice') or l.startswith('unit practice problems'): return 3
+    if 'pre-test' in l: return 4
+    if l.startswith('eog'): return 5
+    if l.startswith('games'): return 6
+    return 7   # projects and anything else
+
+
+def sb_card(u):   # the unit's Skill Builders videos + mini-lessons (Units 1–8)
+    if not 1 <= u <= 8: return ''
+    return (f'<a href="skill-builders-unit{u}.html" class="feature-card"><div class="fi">▶️</div><div>'
+            f'<div class="ft">Skill Builders videos &amp; mini-lessons — Unit {u}</div>'
+            '<div class="fd">Short animated videos with Digit, one for each skill in this unit, then a quick check.</div></div>'
+            '<span class="kind">Videos</span></a>\n')
+
+
 def anchor_for(label, u):
     l = label.lower()
     if 'pre-test' in l: return 'pretest'
     if u == 2 and l.startswith('part 1'): return 'part1'
     if u == 2 and l.startswith('part 2'): return 'part2'
     if l == 'notes': return 'notes'
-    if l.startswith('practice'): return 'practice'
+    if l.startswith('practice') or l.startswith('unit practice problems'): return 'practice'
+    if l.startswith('tutorial'): return 'tutorial'
     if l in ('homework', 'targeted practice'): return 'homework'
     return None
 
@@ -116,21 +143,37 @@ def do(u):
     s = re.sub(r'<style id="start-here-css">.*?</style>\n?', '', s, flags=re.S)
     s = re.sub(r'<style id="unit-goals-css">.*?</style>\n?', '', s, flags=re.S)
     s = s.replace('</head>', CSS + '\n</head>', 1)
+    # what the later builders add is removed here and put back by them (unit_extras.py, unit_path.py run after this)
+    s = re.sub(r'<!--unit-extras-->.*?<!--/unit-extras-->\n?', '', s, flags=re.S)
+    s = re.sub(r'<!--unit-path-->.*?<!--/unit-path-->\n?', '', s, flags=re.S)
+    s = re.sub(r' ?<span class="plain">\(.*?\)</span>', '', s)
     start = s.index('<div class="section-label"')
     end = s.rindex('</div>', 0, s.index('<div class="site-footer">'))
     body = s[start:end]
     secs = [p for p in re.split(r'(?=<div class="section-label")', body) if p.strip()]
     assert ''.join(secs) == body
-    order = [x for x in secs if not is_pretest(x)] + [x for x in secs if is_pretest(x)]
+    # rerun-safe: remove the Skill Builders card this script adds, then any Tutorials section left empty by that
+    secs = [re.sub(r'<a href="skill-builders-unit\d\.html" class="feature-card" data-sb>.*?</a>\n?', '', x, flags=re.S) for x in secs]
+    secs = [x for x in secs if not (re.match(r'<div class="section-label"[^>]*>Tutorials?</div>\s*$', x))]
+    labels = [re.match(r'<div class="section-label"[^>]*>([^<]*)', x).group(1).replace('&amp;', '&').strip() for x in secs]
+    labels = [RENAME.get(l, l) for l in labels]
+    card = sb_card(u).replace('class="feature-card">', 'class="feature-card" data-sb>', 1)
+    if card and not any(l == 'Tutorials' for l in labels):
+        secs.append('<div class="section-label">Tutorials</div>\n' + card + '\n'); labels.append('Tutorials')
+    order = sorted(range(len(secs)), key=lambda i: rank(labels[i]))   # stable: ties keep page order
     used, out = set(), []
-    for x in order:
+    for i in order:
+        x, label = secs[i], labels[i]
         m = re.match(r'<div class="section-label"([^>]*)>([^<]*)', x)
-        attrs, label = m.group(1), m.group(2).replace('&amp;', '&').strip()
+        attrs = m.group(1)
         attrs = re.sub(r'\s*id="[^"]*"', '', attrs)
+        if label == 'Tutorials' and card and 'data-sb' not in x:          # an existing Tutorial section: the videos card goes first
+            x = x[:m.end()] + '</div>\n' + card + x[m.end():].split('</div>', 1)[1]
         a = anchor_for(label, u)
         if a and a not in used:
             used.add(a); attrs = f' id="{a}"' + attrs
-        x = f'<div class="section-label"{attrs}>' + x[m.end(1) + 1:]
+        x = f'<div class="section-label"{attrs}>' + label.replace('&', '&amp;') + x[m.end():]
+        x = re.sub(r'\n{3,}', '\n\n', x)
         if not x.endswith('\n\n'): x = x.rstrip('\n') + '\n\n'
         out.append(x)
     s = s[:start] + goals(u) + ''.join(out) + s[end:]

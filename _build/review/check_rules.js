@@ -265,7 +265,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (!/fx-print/.test(fx) || /'Printables ▾'/.test(fx)) fail('K1', 'student-fx.js', 'PDF / answer key buttons in a Print it bar at the TOP, not folded at the bottom');
     for (const id of ['today', 'learn', 'practice-review', 'my-progress', 'take-a-break']) if (!new RegExp('id="' + id + '"').test(home)) fail('K1', 'grade8/index.html', 'Start here today + the four groups (' + id + ')');
     if (!/site-config\.js/.test(home) || !/thisUnit:\s*\d/.test(cfg)) fail('K1', 'site-config.js', 'thisUnit drives the This unit button');
-    for (const t of ["title: 'Learn'", "title: 'Practice & Review'", "title: 'My Progress'", "title: 'Arcade, Music & Extras'", 'class="srch"']) if (sn.indexOf(t) < 0) fail('K1', 'side-nav.js', 'same four groups + search (' + t + ')');
+    for (const t of ["title: 'Learn'", "title: 'Practice & Review'", "title: 'My Progress'", "title: 'Arcade, Music & Reset Room'", 'class="srch"']) if (sn.indexOf(t) < 0) fail('K1', 'side-nav.js', 'same four groups + search (' + t + ')');
     { const dg = rd('_build/student_work/Digit.gs'), sw = rd('_build/student_work/StudentWork.gs');
       if (!/getActiveUser\(\)/.test(dg) || !/teacher = owner && email === owner/.test(dg) || !/if \(teacher\) \{\s*if \(!p\.student\)/.test(dg)) fail('K2', 'Digit.gs', 'student only from the signed-in account; &student= only for the owner');
       if (!/digitEsc_/.test(dg) || /appendRow|setValue|insertSheet/.test(dg)) fail('K2', 'Digit.gs', 'escape sheet values; never write');
@@ -277,7 +277,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
       const rest = u.replace(m[0], '');
       if (m.index < u.lastIndexOf('id="pretest"') || !/More for Unit \d/.test(m[1])) fail('L2', 'grade8/unit' + n + '.html', '"More for Unit N" must come after the Pre-Tests');
       for (const h of m[1].match(/href="[^"]+"/g) || []) if (rest.indexOf(h) >= 0) fail('L2', 'grade8/unit' + n + '.html', 'link repeated in More for Unit N: ' + h);
-      if (u.indexOf('<!--/unit-goals--><!--unit-path-->') < 0) fail('L2', 'grade8/unit' + n + '.html', 'the In this unit row must follow What you will learn (python3 _build/unit_path.py)');
+      // (the In this unit row was removed Dec 11, 2026: rule N1)
       if (/section-label"[^>]*>Games[\s\S]*section-label"[^>]*>Games/.test(u)) fail('L2', 'grade8/unit' + n + '.html', 'two Games & Extras sections');
     }
     { const li = sn.indexOf("X('Materials Index'"), fl = sn.indexOf("X('Math in Financial Literacy'");   // L2(b)
@@ -286,7 +286,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
       if (hm < hf) fail('L2', 'grade8/index.html', 'Materials Index card after Math in Financial Literacy');
       const eog = rd('grade8/8th_grade_eog_hub.html');   // L2(c)
       if (/show\('ela'|show\('sci'|id="ela"|id="sci"|ELA Q\d|Sci Q\d/.test(eog)) fail('L2', 'grade8/8th_grade_eog_hub.html', 'EOG Prep is math only (no English / Science tabs)');
-      for (const f of ['grade8/index.html', 'grade7/index.html']) if (/door-t">Take a Break</.test(rd(f))) fail('L2', f, 'group is "Arcade, Music & Extras" now');   // L2(d)
+      for (const f of ['grade8/index.html', 'grade7/index.html']) if (/door-t">Take a Break</.test(rd(f))) fail('L2', f, 'group is "Arcade, Music & Reset Room" now');   // L2(d)
       if (!/class="home" href="' \+ root \+ 'index\.html"/.test(sn) || !/class="menu" data-open=""/.test(sn) || /class="logo"/.test(sn) || !/class="dhome"/.test(sn)) fail('L2', 'side-nav.js', 'rail: Home link to index.html, then a Menu button; drawer title is a Home link');   // L2(e)
     }
     if (!/window\.SITE_SEARCH = /.test(si) || si.indexOf('vocab-flashcards.html') < 0) fail('K1', 'search-index.js', 'rebuild with python3 _build/search_index.py');
@@ -295,7 +295,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if ((home.match(/class="door [^"]*" href="#[^"]+" data-door=/g) || []).length !== 4 || !/id="this-unit"/.test(home) || /class="jump"/.test(home)) fail('K3', 'grade8/index.html', 'gold This unit bar + four picture doors, no jump chips');
     for (const id of ['learn', 'practice-review', 'my-progress', 'take-a-break']) if (!new RegExp('<section class="door-panel" id="' + id + '"').test(home)) fail('K3', 'grade8/index.html', 'door panel ' + id);
     for (let n = 1; n <= 9; n++) { const u = rd('grade8/unit' + n + '.html');
-      if (!/<!--unit-path--><nav class="unit-path"/.test(u)) fail('K3', 'grade8/unit' + n + '.html', 'In this unit row (python3 _build/unit_path.py)');
+      // (the In this unit row was removed Dec 11, 2026: rule N1)
       if (/-screener\.html/.test(u)) fail('K3', 'grade8/unit' + n + '.html', 'Quick Checks were removed (Nov 19, 2026); keep them off unless Zach asks');
       if (!/Targeted Practice <span class="plain">\(homework\)<\/span>/.test(u)) fail('K3', 'grade8/unit' + n + '.html', 'plain meaning for Targeted Practice');
       const sc = rd('grade8/unit' + n + '-screener.html'); const m = sc.match(/window\.SCREENER = (\{.*\});<\/script>/);
@@ -333,6 +333,24 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (/glint > 0 \? C\.green|val === .*answer.*C\.green/.test(ni)) fail('I4', 'grade8/neon-integer-assault.html', 'right answers must look like every other target');
 }
 
+{ // N1: unit page order, no jump row, renamed practice sections, group name (Dec 11, 2026)
+  const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+  const RANK = l => { l = l.toLowerCase(); if (l === 'notes' || l.startsWith('part ')) return 0; if (l.startsWith('tutorial') || l === 'interactive review') return 1;
+    if (l.startsWith('targeted practice')) return 2; if (l.startsWith('unit practice problems')) return 3; if (l.includes('pre-test')) return 4;
+    if (l.startsWith('eog')) return 5; if (l.startsWith('games')) return 6; if (l.startsWith('more for')) return 8; return 7; };
+  for (let n = 1; n <= 9; n++) {
+    const s = rd('grade8/unit' + n + '.html');
+    if (/class="unit-path"/.test(s)) fail('N1', 'grade8/unit' + n + '.html', 'the "In this unit" jump row must be gone');
+    const labels = [...s.matchAll(/<div class="section-label"[^>]*>([^<]*)/g)].map(m => m[1].replace(/&amp;/g, '&').trim());
+    const ranks = labels.map(RANK);
+    for (let i = 1; i < ranks.length; i++) if (ranks[i] < ranks[i - 1]) fail('N1', 'grade8/unit' + n + '.html', 'section out of order: ' + labels[i - 1] + ' → ' + labels[i]);
+    if (/>Practice( \d)?<\/div>/.test(s) || /<div class="ft">Practice( \d)?( —|\s\()/.test(s)) fail('N1', 'grade8/unit' + n + '.html', 'practice sections are "Unit Practice Problems"');
+    if (n !== 9 && !new RegExp('skill-builders-unit' + n + '\\.html" class="feature-card" data-sb').test(s)) fail('N1', 'grade8/unit' + n + '.html', 'Tutorials section needs the Skill Builders videos card');
+  }
+  const sn = rd('side-nav.js');
+  if (!/label: 'Arcade, Music & Reset Room', title: 'Arcade, Music & Reset Room'/.test(sn)) fail('N1', 'side-nav.js', 'group is "Arcade, Music & Reset Room" (rail label + title)');
+  for (const f of ['grade8/index.html', 'grade7/index.html']) if (!/door-t">Arcade, Music &amp; Reset Room</.test(rd(f))) fail('N1', f, 'door is "Arcade, Music & Reset Room"');
+}
 { // M1: student tracker links only on the class website; 219 targets (218 + F.4-10, Dec 11, 2026); Skill Builders deep links
   const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
   const SITE = 'https://zacharyallen-netizen.github.io/Mr-Allen-s-Math-Class/';

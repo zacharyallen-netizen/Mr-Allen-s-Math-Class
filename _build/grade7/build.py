@@ -6,7 +6,7 @@ import html, importlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from lib import np_q, pr_prob, plain, F, num
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); OUT = os.path.join(ROOT, 'grade7')
-V = '20261120a'                       # bump after changing a grade7 page script/style
+V = '20261123a'                       # bump after changing a grade7 page script/style
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">'
 
 def units():
