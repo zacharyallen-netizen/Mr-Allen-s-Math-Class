@@ -4,7 +4,7 @@ Run from the repo root:  python3 _build/skill_builders/make_pages.py
 Bump V after changing sb.js / sbfig.js / sb.css / uN.js (browsers keep .js files for 10 minutes)."""
 import pathlib
 
-V = '20261211a'
+V = '20261211b'
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 G8 = ROOT / 'grade8'
 UNITS = [
@@ -24,13 +24,15 @@ def pdf(n, kind, key=False):
     return f'SkillBuilders_Unit{n}_{kind}{"_AnswerKey" if key else ""}.pdf'
 
 
-def shell(n, title, mode):
+def shell(n, title, mode, preview=False):
     is_p = mode == 'practice'
     what = 'Practice Set' if is_p else 'Mini-Lessons'
     intro = ('One problem at a time. If a problem is tricky, the page helps you find the mistake and walks you through the steps.'
              if is_p else 'Short lessons on the core skills of this unit. Each lesson: watch a short animation, learn the big idea, '
              'walk through an example one step at a time, and check your understanding as you go.')
-    how = '' if is_p else ('<ol class="sb-how"><li><span class="n">1</span><b>Watch</b>a short video and animation</li><li><span class="n">2</span><b>Learn</b>the big idea and key words</li>'
+    if preview:   # Dec 11, 2026: PATH mode preview (one straight path per lesson; approved for every unit = make it the default)
+        intro = 'Each lesson is one short path: watch, walk through an example, check, then practice. About 10 minutes.'
+    how = '' if is_p or preview else ('<ol class="sb-how"><li><span class="n">1</span><b>Watch</b>a short video and animation</li><li><span class="n">2</span><b>Learn</b>the big idea and key words</li>'
                            '<li><span class="n">3</span><b>Walk through</b>an example, one step at a time</li><li><span class="n">4</span><b>Check</b>your understanding</li></ol>')
     other = (f'<a href="skill-builders-unit{n}.html">Mini-Lessons<span>Go back to the lessons for Unit {n}.</span></a>' if is_p else
              f'<a href="skill-builders-unit{n}-practice.html">Practice Set →<span>Practice the Unit {n} skills, one problem at a time.</span></a>')
@@ -46,7 +48,7 @@ def shell(n, title, mode):
 <script src="../tracker-config.js"></script>
 <script src="../score-send.js?v=20261117a"></script>
 <script src="step-work.js?v=20261123a"></script>
-<script src="skills/sb.js?v={V}"></script>
+{'<script>window.SB_PATH = 1;</script>' + chr(10) if preview else ''}<script src="skills/sb.js?v={V}"></script>
 <script src="skills/sbfig.js?v={V}"></script>
 <script src="skills/u{n}.js?v={V}"></script>
 <script src="skills/sbcalc.js?v={V}"></script>{'' if is_p else chr(10) + '<script src="skills/sbvideo.js?v=' + V + '"></script>'}
@@ -56,7 +58,7 @@ def shell(n, title, mode):
 <!-- SITE-BAR -->
 <script src="../site-bar.js"></script>
 <div class="sb-wrap">
-<div class="noprint"><a class="sb-back" href="skill-builders.html">← All Skill Builders</a></div>
+<div class="noprint"><a class="sb-back" href="skill-builders{'-preview' if preview else ''}.html">← All Skill Builders</a></div>
 <header class="sb-head noprint"><div class="k">Skill Builders · Unit {n} · <span class="sb-pill">Score 3</span></div><h1>{title}: {what}</h1><p>{intro}</p></header>
 <div class="noprint">{how}</div>
 <div id="sb" data-unit="{n}" data-mode="{mode}"></div>
@@ -72,7 +74,8 @@ def shell(n, title, mode):
 '''
 
 
-def hub():
+def hub(preview=False):
+    if preview: return hub_preview()
     cards = ''.join(f'''<div class="hub-card"><div class="u">UNIT {n}</div><h2>{t}</h2><p>{d}</p><div class="sb-std">{s}</div>
 <div class="acts"><a class="p" href="skill-builders-unit{n}.html">Mini-Lessons</a><a href="skill-builders-unit{n}-practice.html">Practice Set</a><a href="skill-builders-unit{n}.html#video">▶ Videos</a></div>
 <div class="pdfs">PDF: <a href="skills/pdf/{pdf(n, 'Lessons')}">lessons</a> · <a href="skills/pdf/{pdf(n, 'Practice')}">practice</a> · keys: <a href="skills/pdf/{pdf(n, 'Lessons', True)}">lessons</a>, <a href="skills/pdf/{pdf(n, 'Practice', True)}">practice</a></div></div>''' for n, t, d, s in UNITS)
@@ -104,8 +107,69 @@ def hub():
 '''
 
 
+def lesson_titles():
+    """[(unit, id, title)] from grade8/skills/uN.js, for the 'Find a skill' box."""
+    import re
+    out = []
+    for n, *_ in UNITS:
+        f = G8 / 'skills' / f'u{n}.js'
+        if f.exists():
+            for m in re.finditer(r"\{ id: '(\d[a-z])',(?: prac: \[[^\]]*\],)? title: '([^']*)'", f.read_text()):
+                out.append((n, m.group(1), m.group(2).replace("\\'", "'")))
+    return out
+
+
+def hub_preview():
+    """Dec 11, 2026 (Zach: "so many choices I think it causes confusion"): one door per unit, a Find-a-skill box,
+    the PDFs folded into one Print line, no four-step strip. Unit 3 opens the PATH-mode preview page."""
+    import json
+    cards = ''.join(f'''<div class="hub-card"><div class="u">UNIT {n}</div><h2>{t}</h2><p>{d}</p>
+<a class="start" href="skill-builders-unit{n}{'-preview' if n == 3 else ''}.html">Start Unit {n} →</a><div class="n">{len([x for x in lesson_titles() if x[0] == n])} short lessons · {s}</div></div>''' for n, t, d, s in UNITS)
+    data = json.dumps([[n, i, t] for n, i, t in lesson_titles()], ensure_ascii=False)
+    pdfs = ''.join(f'<li>Unit {n}: <a href="skills/pdf/{pdf(n, "Lessons")}">lessons</a> · <a href="skills/pdf/{pdf(n, "Practice")}">practice</a> · keys: <a href="skills/pdf/{pdf(n, "Lessons", True)}">lessons</a>, <a href="skills/pdf/{pdf(n, "Practice", True)}">practice</a></li>' for n, *_ in UNITS)
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Builders — Mr. Allen's Math Class</title>
+{FONTS}
+<link rel="stylesheet" href="skills/sb.css?v={V}">
+<script src="../brand.js"></script>
+</head>
+<body>
+<!-- SITE-BAR -->
+<script src="../site-bar.js"></script>
+<div class="sb-wrap">
+<a class="sb-back" href="index.html">← 8th Grade Math</a>
+<header class="sb-head"><div class="k">Skill Builders · <span class="sb-pill">Score 3</span></div><h1>Skill Builders</h1>
+<p>Short lessons on the core skill of each unit, with Digit. Each lesson is one path: <b>Watch → Walk through → Check → Practice</b>. About 10 minutes each.</p></header>
+<div class="sb-find"><label for="find">Looking for one skill? Type it here.</label><input id="find" type="search" placeholder="e.g. slope, distribute, square root, scatter plot" autocomplete="off"><ul id="found" hidden></ul></div>
+<div class="hub-grid">{cards}</div>
+<details class="sb-print"><summary>🖨️ Print it: lessons and practice sets as PDFs</summary><ul><li>All units: <a href="skills/pdf/SkillBuilders_All_Units.pdf">every lesson and practice set</a> · <a href="skills/pdf/SkillBuilders_All_Units_AnswerKey.pdf">answer key</a></li>{pdfs}</ul></details>
+<p class="sb-std" style="margin-top:14px">Score 3 = the core skills of each standard on the 1–5 scale. When these feel solid, move on to the unit's practice pages for Score 4 and 5.</p>
+</div>
+<script>
+(function () {{
+  var L = {data}, inp = document.getElementById('find'), out = document.getElementById('found');
+  function page(n) {{ return 'skill-builders-unit' + n + (n === 3 ? '-preview' : '') + '.html'; }}
+  inp.addEventListener('input', function () {{
+    var q = inp.value.trim().toLowerCase(); out.innerHTML = ''; out.hidden = !q; if (!q) return;
+    var hits = L.filter(function (x) {{ return x[2].toLowerCase().indexOf(q) >= 0; }}).slice(0, 8);
+    if (!hits.length) {{ out.innerHTML = '<li><a href="vocabulary.html">No lesson with that name. Try another word, or look it up in the glossary →</a></li>'; return; }}
+    hits.forEach(function (x) {{ var li = document.createElement('li'); li.innerHTML = '<a href="' + page(x[0]) + '#lesson-' + x[1] + '"><span class="u">Unit ' + x[0] + '</span>' + x[2] + '</a>'; out.appendChild(li); }});
+  }});
+}})();
+</script>
+</body>
+</html>
+'''
+
+
 if __name__ == '__main__':
     (G8 / 'skill-builders.html').write_text(hub())
+    (G8 / 'skill-builders-preview.html').write_text(hub_preview())
+    (G8 / 'skill-builders-unit3-preview.html').write_text(shell(3, UNITS[2][1], 'lessons', preview=True))
     for n, t, d, s in UNITS:
         if not (G8 / 'skills' / f'u{n}.js').exists():
             continue

@@ -95,7 +95,7 @@
   /* words of a sentence (numbers and math symbols count) — two sentences that share most words are a repeat */
   function words(t) { return (strip(t).toLowerCase().match(/[a-z]+|[0-9.]+|[²³⁰¹⁴⁵⁶⁷⁸⁹⁻√∛°=<>≤≥+−×÷]/g) || []).filter(function (w) { return !/^(the|a|an|and|is|are|to|of|it|its|so|that|this|you|in|on)$/.test(w); }); }
   function same(a, b) { if (a.length < 4 || b.length < 4) return false; var A = {}, n = 0, u = {}; a.forEach(function (w) { A[w] = 1; u[w] = 1; }); b.forEach(function (w) { if (A[w] && !u['@' + w]) { n++; u['@' + w] = 1; } u[w] = 1; }); return n / Object.keys(u).filter(function (k) { return k[0] !== '@'; }).length >= 0.7; }
-  var CHAP = { intro: 'Intro', idea: 'Big idea', anim: 'Watch', walk: 'Example', warn: 'Watch out', turn: 'Your turn', wrap: 'Wrap up' };
+  var CHAP = { intro: 'Intro', idea: 'Big idea', anim: 'Watch', walk: 'Example', oops: 'Oops', warn: 'Watch out', turn: 'Your turn', wrap: 'Wrap up' };
 
   /* ---------- reading math out loud ---------- */
   var SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
@@ -183,17 +183,47 @@
     '.sbv-toward{font:700 calc(var(--u)*1.7) Inter,sans-serif;color:#8A6100;margin-top:auto}' +
     '.sbv-conf{position:absolute;width:calc(var(--u)*1.1);height:calc(var(--u)*1.6);top:-5%;animation:sbvfall linear forwards}' +
     '@keyframes sbvfall{to{transform:translateY(calc(var(--u)*65)) rotate(720deg)}}' +
-    /* Digit (the host) */
+    /* Digit (the host). Dec 11, 2026 (Zach: movements "should have some kind of deliberate meaning"): no more zoom
+       in / zoom out. Every gesture is tied to what the beat is doing: enter = walks in when a new board opens;
+       idea = raises a finger + a light bulb for the big idea; point1/2/3 = points at the line being worked (height
+       follows the step) + a nod when it lands; think = chin-hand with ?s; stop / careful / lookout / oops = four
+       kinds of "watch out" (stop hand, finger wag, flashing antenna + lean in, hands to face + sweat drop);
+       wait = chin-hand, eyes up, foot tapping; thumbs = thumbs up when the answer shows; bow = wrap-up bow. */
     '.dg-arm{transform-box:fill-box;transform-origin:10% 50%;transition:transform .5s}' +
-    '.dg-l{transform-origin:90% 50%}' +
+    '.dg-l{transform-origin:90% 50%;transform:rotate(30deg)}' +
+    '.dg-body{transform-box:fill-box;transform-origin:50% 100%;animation:dgbreathe 3.4s ease-in-out infinite}@keyframes dgbreathe{50%{transform:scaleY(1.014)}}' +
+    '.dg-head{transform-box:fill-box;transform-origin:50% 100%;transition:transform .4s}' +
+    '.dg-pupil{transform-box:fill-box;transform-origin:center;transition:transform .35s;animation:dgglance 9s infinite}@keyframes dgglance{0%,55%,70%,100%{transform:none}60%,65%{transform:translateX(3px)}}' +
+    '.dg-leg{transform-box:fill-box;transform-origin:50% 0}.dg-foot{transform-box:fill-box;transform-origin:15% 50%}' +
+    '.dg-bulb,.dg-sweat,.dg-sign,.dg-q,.dg-thumb{opacity:0;transition:opacity .35s}' +
+    '.sbv-host.enter{animation:dgenter .9s cubic-bezier(.2,.7,.3,1)}@keyframes dgenter{from{transform:translateX(-45%)}to{transform:none}}' +
+    '.sbv-host.enter .dg-leg-l{animation:dgstep .3s ease-in-out 3 alternate}.sbv-host.enter .dg-leg-r{animation:dgstep .3s ease-in-out 3 alternate-reverse}@keyframes dgstep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}' +
     '.sbv-host.wave .dg-r{animation:dgwave .7s ease-in-out infinite alternate}@keyframes dgwave{from{transform:rotate(-70deg)}to{transform:rotate(-120deg)}}' +
-    '.sbv-host.point .dg-r{transform:rotate(-25deg)}.sbv-host.think .dg-r{transform:rotate(-140deg)}' +
+    '.sbv-host.idea .dg-l{transform:rotate(150deg)}.sbv-host.idea .dg-bulb{opacity:1;animation:dgbulb 1.2s ease-in-out 2}@keyframes dgbulb{50%{filter:drop-shadow(0 0 10px #FFC107)}}' +
+    '.sbv-host.idea .dg-ant circle{fill:#FFC107}' +
+    '.sbv-host.point .dg-r,.sbv-host.point2 .dg-r{transform:rotate(-25deg)}.sbv-host.point1 .dg-r{transform:rotate(-55deg)}.sbv-host.point3 .dg-r{transform:rotate(-2deg)}' +
+    '.sbv-host.point1,.sbv-host.point2,.sbv-host.point3{transform:rotate(3deg)}' +
+    '.sbv-host.nod .dg-head,.sbv-host.nod.talk .dg-head{animation:dgnod .7s ease-in-out 1}@keyframes dgnod{30%{transform:translateY(6%) rotate(2deg)}60%{transform:none}80%{transform:translateY(4%)}}' +
+    '.sbv-host.think .dg-r{transform:rotate(-140deg)}.sbv-host.think .dg-q{opacity:1}' +
+    '.sbv-host.wait .dg-l{transform:rotate(122deg)}.sbv-host.wait .dg-pupil{transform:translateY(-4px);animation:none}' +
+    '.sbv-host.wait .dg-foot-r{animation:dgtap .5s ease-in-out infinite alternate}@keyframes dgtap{to{transform:rotate(-14deg)}}' +
+    '.sbv-host.stop .dg-r{transform:rotate(-20deg)}.sbv-host.stop .dg-r circle{transform-box:fill-box;transform-origin:center;transform:scale(1.5)}' +
+    '.sbv-host.stop{transform:rotate(-5deg) translateX(-3%)}.sbv-host.stop .dg-sign{opacity:1}' +
+    '.sbv-host.careful .dg-l{animation:dgwag .45s ease-in-out infinite alternate}@keyframes dgwag{from{transform:rotate(145deg)}to{transform:rotate(170deg)}}' +
+    '.sbv-host.careful .dg-eye{transform:scaleY(.65);animation:none}' +
+    '.sbv-host.lookout{transform:rotate(5deg) translateX(4%)}.sbv-host.lookout .dg-ant circle{animation:dgflash .35s steps(2) infinite}@keyframes dgflash{to{fill:#ffd0d8}}' +
+    '.sbv-host.lookout .dg-pupil{transform:translateX(4px);animation:none}.sbv-host.lookout .dg-r{transform:rotate(-30deg)}' +
+    '.sbv-host.oops .dg-r{transform:rotate(-150deg)}.sbv-host.oops .dg-l{transform:rotate(150deg)}.sbv-host.oops .dg-eye{transform:scale(1.25);animation:none}' +
+    '.sbv-host.oops .dg-mouth{transform:scale(.55)!important;animation:none!important}.sbv-host.oops .dg-sweat{opacity:1;animation:dgsweat 1.2s ease-in 2}@keyframes dgsweat{from{transform:translateY(-6px)}to{transform:translateY(10px)}}' +
+    '.sbv-host.thumbs .dg-r{transform:rotate(-75deg)}.sbv-host.thumbs .dg-thumb{opacity:1}.sbv-host.thumbs{animation:dghop .5s ease-out 1}@keyframes dghop{40%{transform:translateY(-6%)}}' +
+    '.sbv-host.bow{animation:dgbow 2.2s ease-in-out 1 forwards}@keyframes dgbow{0%{transform:none}35%,75%{transform:rotate(14deg) translateY(5%)}100%{transform:none}}' +
+    '.sbv-host.bow .dg-l{transform:rotate(60deg)}.sbv-host.bow .dg-r{transform:rotate(-60deg)}' +
     '.sbv-host.bounce{animation:dgbounce 1.1s ease-in-out infinite}@keyframes dgbounce{50%{transform:translateY(-5%)}}' +
     '.sbv-host.dance{animation:dgdance .55s ease-in-out infinite alternate}@keyframes dgdance{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-6%)}}' +
     '.sbv-host.dance .dg-r,.sbv-host.dance .dg-l{animation:dgwave .4s ease-in-out infinite alternate}' +
     '.dg-mouth{transform-box:fill-box;transform-origin:center}.sbv-host.talk .dg-mouth{animation:dgtalk .18s ease-in-out infinite alternate}@keyframes dgtalk{from{transform:scaleY(.3)}to{transform:scaleY(1.2)}}' +
-    '.dg-eye{transform-box:fill-box;transform-origin:center;animation:dgblink 4s infinite}@keyframes dgblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}' +
-    '.dg-sign,.dg-q{opacity:0;transition:opacity .4s}.sbv-host.warn .dg-sign{opacity:1}.sbv-host.think .dg-q{opacity:1}' +
+    '.sbv-host.talk .dg-head{animation:dgtalkhead 1.1s ease-in-out infinite alternate}@keyframes dgtalkhead{to{transform:translateY(2%) rotate(-1.5deg)}}' +
+    '.dg-eye{transform-box:fill-box;transform-origin:center;transition:transform .3s;animation:dgblink 4s infinite}@keyframes dgblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}' +
     '.dg-ant{transform-box:fill-box;transform-origin:50% 100%;animation:dgant 2s ease-in-out infinite alternate}@keyframes dgant{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}' +
     '@media (prefers-reduced-motion:reduce){.sbv-sym,.sbv-host,.sbv-host *,.sbv-board,.sbv-title h1 span,.sbv-conf{animation:none!important}}';
   var st = el('style'); st.textContent = css; document.head.appendChild(st);
@@ -201,19 +231,27 @@
   /* Digit: an original robot host (gold body, navy screen face, antenna) */
   var DIGIT = '<svg viewBox="0 0 200 300" aria-hidden="true">' +
     '<ellipse cx="100" cy="288" rx="62" ry="9" fill="rgba(0,0,0,.3)"/>' +
-    '<g class="dg-ant"><line x1="100" y1="58" x2="100" y2="22" stroke="#1E2D4F" stroke-width="5"/><circle cx="100" cy="18" r="10" fill="#ff4d6a"/></g>' +
-    '<rect x="70" y="232" width="20" height="46" rx="9" fill="#1E2D4F"/><rect x="110" y="232" width="20" height="46" rx="9" fill="#1E2D4F"/>' +
-    '<rect x="58" y="270" width="36" height="14" rx="7" fill="#E0A800"/><rect x="106" y="270" width="36" height="14" rx="7" fill="#E0A800"/>' +
-    '<rect class="dg-arm dg-l" x="10" y="160" width="46" height="16" rx="8" fill="#E0A800" transform="rotate(30 50 168)"/>' +
-    '<g class="dg-arm dg-r"><rect x="146" y="160" width="46" height="16" rx="8" fill="#E0A800"/><circle cx="194" cy="168" r="11" fill="#FFC107" stroke="#E0A800" stroke-width="3"/></g>' +
+    '<g class="dg-leg dg-leg-l"><rect x="70" y="232" width="20" height="46" rx="9" fill="#1E2D4F"/><rect class="dg-foot dg-foot-l" x="58" y="270" width="36" height="14" rx="7" fill="#E0A800"/></g>' +
+    '<g class="dg-leg dg-leg-r"><rect x="110" y="232" width="20" height="46" rx="9" fill="#1E2D4F"/><rect class="dg-foot dg-foot-r" x="106" y="270" width="36" height="14" rx="7" fill="#E0A800"/></g>' +
+    '<g class="dg-body">' +
+    '<g class="dg-arm dg-l"><rect x="10" y="160" width="46" height="16" rx="8" fill="#E0A800"/><circle cx="8" cy="168" r="11" fill="#FFC107" stroke="#E0A800" stroke-width="3"/></g>' +
+    '<g class="dg-arm dg-r"><rect x="146" y="160" width="46" height="16" rx="8" fill="#E0A800"/><circle cx="194" cy="168" r="11" fill="#FFC107" stroke="#E0A800" stroke-width="3"/>' +
+    '<rect class="dg-thumb" x="190" y="146" width="9" height="20" rx="4" fill="#FFC107" stroke="#E0A800" stroke-width="3"/></g>' +
     '<rect x="40" y="56" width="120" height="186" rx="34" fill="#FFC107" stroke="#E0A800" stroke-width="4"/>' +
+    '<g class="dg-head">' +
+    '<g class="dg-ant"><line x1="100" y1="58" x2="100" y2="22" stroke="#1E2D4F" stroke-width="5"/><circle cx="100" cy="18" r="10" fill="#ff4d6a"/></g>' +
     '<rect x="54" y="74" width="92" height="74" rx="18" fill="#1E2D4F"/>' +
-    '<g class="dg-eye"><ellipse cx="80" cy="104" rx="11" ry="13" fill="#fff"/><circle cx="82" cy="106" r="5.5" fill="#1E2D4F"/></g>' +
-    '<g class="dg-eye"><ellipse cx="120" cy="104" rx="11" ry="13" fill="#fff"/><circle cx="122" cy="106" r="5.5" fill="#1E2D4F"/></g>' +
+    '<g class="dg-eye"><ellipse cx="80" cy="104" rx="11" ry="13" fill="#fff"/><circle class="dg-pupil" cx="82" cy="106" r="5.5" fill="#1E2D4F"/></g>' +
+    '<g class="dg-eye"><ellipse cx="120" cy="104" rx="11" ry="13" fill="#fff"/><circle class="dg-pupil" cx="122" cy="106" r="5.5" fill="#1E2D4F"/></g>' +
     '<ellipse class="dg-mouth" cx="100" cy="130" rx="13" ry="6" fill="#9ef7ff"/>' +
     '<circle cx="64" cy="128" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="136" cy="128" r="6" fill="#ff8fa3" opacity=".7"/>' +
+    '<path class="dg-sweat" d="M150 70 q6 10 0 16 q-6-6 0-16z" fill="#9ef7ff" stroke="#1E2D4F" stroke-width="2"/>' +
+    '</g>' +
     '<rect x="66" y="166" width="68" height="44" rx="10" fill="#fff6d6" stroke="#E0A800" stroke-width="3"/>' +
     '<text x="100" y="197" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="24" font-weight="800" fill="#1E2D4F">+−×÷</text>' +
+    '</g>' +
+    '<g class="dg-bulb"><path d="M40 10 a16 16 0 1 1 20 15 v6 h-20 v-6 a16 16 0 0 1 0-15z" fill="#FFF3C4" stroke="#E0A800" stroke-width="3"/><rect x="40" y="33" width="20" height="6" rx="2" fill="#1E2D4F"/>' +
+    '<line x1="20" y1="4" x2="27" y2="10" stroke="#FFC107" stroke-width="3"/><line x1="80" y1="4" x2="73" y2="10" stroke="#FFC107" stroke-width="3"/><line x1="50" y1="-8" x2="50" y2="0" stroke="#FFC107" stroke-width="3"/></g>' +
     '<g class="dg-sign"><rect x="128" y="20" width="62" height="62" rx="12" fill="#B42318"/><text x="159" y="68" text-anchor="middle" font-size="48" font-weight="900" fill="#fff" font-family="Inter">!</text></g>' +
     '<g class="dg-q"><text x="160" y="50" font-size="40" font-weight="900" fill="#FFC107" font-family="Inter">?</text><text x="182" y="22" font-size="26" font-weight="900" fill="#9ef7ff" font-family="Inter">?</text></g>' +
     '</svg>';
@@ -283,28 +321,32 @@
     function fresh(html) {
       return sentencesHtml(html).filter(function (p) { var w = words(p); if (said.some(function (x) { return same(w, x); })) return false; said.push(w); return true; }).join(' ');
     }
-    add('intro', GREET[li % GREET.length] + ' ' + ((HOOK[L.id] || L.hook) || 'Today we learn ' + L.title + '.'), { pose: 'wave bounce' });
+    add('intro', GREET[li % GREET.length] + ' ' + ((HOOK[L.id] || L.hook) || 'Today we learn ' + L.title + '.'), { pose: 'wave' });
     said.push(words((HOOK[L.id] || L.hook) || ''));
     var big = vt(L, 'big'), vanim = (VTXT[L.id] || L.vtxt || {}).anim || {};
-    if (sentences(plain(big)).length) sentencesHtml(big).forEach(function (p, i) { var f = fresh(p); if (f) add('idea', f, { pose: i ? 'point' : 'point bounce' }); });
-    if (L.anim && L.anim.frames) L.anim.frames.forEach(function (f, i) { var c = vanim[i] != null ? vanim[i] : (f.cap || ''); add('anim', fresh(c), { frame: i, pose: 'point', board: c }); });
+    if (sentences(plain(big)).length) sentencesHtml(big).forEach(function (p, i) { var f = fresh(p); if (f) add('idea', f, { pose: i ? 'point2' : 'idea' }); });
+    if (L.anim && L.anim.frames) L.anim.frames.forEach(function (f, i, arr) { var c = vanim[i] != null ? vanim[i] : (f.cap || ''); add('anim', fresh(c), { frame: i, pose: 'point' + (i % 3 + 1) + (i === arr.length - 1 ? ' nod' : ''), board: c }); });
     if (L.walk) {
       var pr = String(L.walk.prob);
       add('walk', 'Let’s try one together. <b>' + pr + '</b>' + (/[.!?]\s*$/.test(strip(pr)) ? '' : '.'), { step: -1, pose: 'think' });
       L.walk.steps.forEach(function (s, i) {
         var right = s.ch && s.ch[0]; right = typeof right === 'string' ? right : (right && right[0]) || '';
-        add('walk', s.q + ' ' + right + (/[.!?]$/.test(strip(right)) ? '' : '.'), { step: i, pose: i % 2 ? 'point' : 'think' });
+        add('walk', s.q + ' ' + right + (/[.!?]$/.test(strip(right)) ? '' : '.'), { step: i, pose: 'point' + (i % 3 + 1) + ' nod' });
       });
+      // a common slip (Dec 11, 2026, Zach: an "oops" when reviewing mistakes): the walk-through's own wrong choice + its note
+      var slip = null;
+      L.walk.steps.some(function (s, i) { return (s.ch || []).slice(1).some(function (c) { if (c && c[1]) { slip = { i: i, wrong: c[0], why: c[1] }; return true; } }); });
+      if (slip) add('oops', '<b>A common slip:</b> ' + slip.wrong + '. ' + slip.why, { pose: 'oops', slip: slip });
     }
-    if (L.watch) { var wt = fresh(L.watch); add('warn', '<b>Be careful!</b> ' + (wt || L.watch), { pose: 'warn' }); }
+    if (L.watch) { var wt = fresh(L.watch); add('warn', '<b>Be careful!</b> ' + (wt || L.watch), { pose: ['stop', 'careful', 'lookout'][li % 3] }); }
     var q = (L.checks || [])[0];
     if (q) {
-      add('turn', 'Your turn! ' + q.q + (q.ch ? ' Pick an answer.' : ''), { pose: 'think', q: q });
-      add('turn', 'Take your time. You can use the calculator. Tap “Show me” when you are ready.', { pose: 'think', q: q, wait: true });
+      add('turn', 'Your turn! ' + q.q + (q.ch ? ' Pick an answer.' : ''), { pose: 'point3', q: q });
+      add('turn', 'Take your time. You can use the calculator. Tap “Show me” when you are ready.', { pose: 'wait', q: q, wait: true });
       var ans = q.ch ? (typeof q.ch[0] === 'string' ? q.ch[0] : q.ch[0][0]) : String(q.show || q.ans) + (q.unit || '');
-      add('turn', 'The answer is: <b>' + ans + '</b>. ' + (q.ok || ''), { pose: 'dance', q: q, reveal: true });
+      add('turn', 'The answer is: <b>' + ans + '</b>. ' + (q.ok || ''), { pose: 'thumbs', q: q, reveal: true });
     }
-    add('wrap', OUTRO[li % OUTRO.length] + ' Now you can ' + (vt(L, 'can') || 'use this skill.') + ' ' + NEXTUP[li % NEXTUP.length], { pose: 'dance', conf: true });
+    add('wrap', OUTRO[li % OUTRO.length] + ' Now you can ' + (vt(L, 'can') || 'use this skill.') + ' ' + NEXTUP[li % NEXTUP.length], { pose: 'bow', conf: true });
     B.forEach(function (b) { b.lesson = L; b.U = U; b.li = li; b.num = n; });
     return B;
   }
@@ -423,10 +465,10 @@
   function render(i) {
     var b = B[i]; if (!b) return; var L = b.lesson;
     var sc = stage.querySelector('.sbv-scene');
-    host.className = 'sbv-host ' + (b.pose || '');
-    host.style.transform = b.scene === 'intro' || b.scene === 'wrap' ? 'translateX(8%) scale(1.15)' : 'none';
-    cap.innerHTML = '<span>' + (b.cap || b.board || '') + '</span>';
     var fresh = b.scene !== scene;
+    host.className = 'sbv-host ' + (b.pose || '') + (fresh && b.scene !== 'intro' ? ' enter' : '');   // walks in when a new board opens
+    host.style.transform = '';
+    cap.innerHTML = '<span>' + (b.cap || b.board || '') + '</span>';
     if (fresh) { scene = b.scene; sc.innerHTML = ''; blip('whoosh'); }
     if (b.scene === 'intro') {
       if (fresh) sc.innerHTML = '<div class="sbv-title"><div class="k">Skill Builders · Unit ' + b.U.n + '</div><h1>' + L.title.split(' ').map(function (w, j) { return '<span style="animation-delay:' + (0.15 + j * 0.09) + 's">' + w + '</span>'; }).join(' ') + '</h1><div class="l">Lesson ' + b.num + ' · with Digit</div></div>';
@@ -451,6 +493,11 @@
       sc.querySelector('.wk').innerHTML = lines.length && SB.workHtml ? SB.workHtml(lines) : '';
       var wk = sc.querySelector('.wk'), fs = stage.clientWidth / 100 * 1.9; wk.style.fontSize = '';
       for (var g = 0; g < 8 && wk.scrollHeight > wk.clientHeight + 2 && fs > 8; g++) { fs *= 0.88; wk.style.fontSize = fs + 'px'; }
+    } else if (b.scene === 'oops') {
+      var sl = b.slip, st = L.walk.steps[sl.i];
+      sc.innerHTML = '<div class="sbv-board pop"><div class="k" style="color:#B42318">Oops</div><h3>A common slip</h3><div class="prob">' + L.walk.prob + '</div>' +
+        '<div class="big" style="margin-top:calc(var(--u)*1.2)"><span style="text-decoration:line-through;color:#B42318">' + sl.wrong + '</span>' +
+        '<span style="display:block;margin-top:calc(var(--u)*.8)">' + sl.why + '</span><span style="display:block;margin-top:calc(var(--u)*.8);color:#1E2D4F"><b>Instead:</b> ' + (typeof st.ch[0] === 'string' ? st.ch[0] : st.ch[0][0]) + '</span></div></div>';
     } else if (b.scene === 'warn') {
       sc.innerHTML = '<div class="sbv-board pop"><div class="k" style="color:#B42318">Watch out</div><h3>Common mistake</h3><div class="warn">' + L.watch + '</div></div>';
     } else if (b.scene === 'turn') {

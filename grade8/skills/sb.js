@@ -324,7 +324,19 @@
   /* =====================================================================
      LESSONS PAGE
      ===================================================================== */
+  /* Dec 11, 2026 (Zach: Skill Builders are "a bit confusing ... so many choices"): PATH mode = one straight path per
+     lesson, Watch (video + animation, the big idea under it) → Walk through → Check (the checks one at a time) →
+     Practice (that lesson's practice problems, then the full set). On when the page sets window.SB_PATH (preview
+     pages first; every unit once Zach approves). */
+  SB.path = !!window.SB_PATH;
   function slidesOf(L) {
+    if (SB.path) {
+      var ps = [{ k: 'watch', t: 'Watch' }];
+      if (L.walk) ps.push({ k: 'walk', t: 'Walk through' });
+      if ((L.checks || []).length) ps.push({ k: 'checks', t: 'Quick check' });
+      ps.push({ k: 'practice', t: 'Practice' });
+      return ps;
+    }
     var s = [{ k: 'watch', t: 'Watch' }, { k: 'learn', t: 'Learn' }];
     var c = L.checks || [];
     if (c[0]) s.push({ k: 'check', i: 0, t: 'Check 1' });
@@ -357,14 +369,25 @@
       cards[L.id + ':' + i] = c; allChecks.push(c);
     }); });
     (window.__skipLists = window.__skipLists || []).push({ word: 'Check', items: function () { return allChecks; }, answered: function (c) { return c.answered(); } });
-    var player0 = null;
+    var player0 = null, ci = 0, pi = 0;          // path mode: which check / which practice problem is showing
+    // path mode: the practice problems that belong to a lesson (L.prac = ids; else the unit's set split in order)
+    var pcards = {};
+    function pracOf(L) {
+      var P = U.practice || [], a = U.lessons.indexOf(L), list;
+      if (L.prac) list = L.prac.map(function (id) { return P.findIndex(function (q) { return q.id === id; }); }).filter(function (i) { return i >= 0; });
+      else { var per = Math.ceil(P.length / U.lessons.length); list = []; for (var i = a * per; i < Math.min(P.length, (a + 1) * per); i++) list.push(i); }
+      return list.map(function (i) {
+        if (!pcards[i]) pcards[i] = qCard(P[i], { rid: 'P' + (i + 1), label: 'Problem ' + (i + 1) + ' (Unit ' + U.n + ' set)', onAnswer: function () { paintChooser(); } });
+        return pcards[i];
+      });
+    }
     function lessonDone(L) { return (L.checks || []).every(function (q, i) { return cards[L.id + ':' + i].solved(); }); }
     function paintChooser() {
       chooser.innerHTML = '';
       U.lessons.forEach(function (L, a) {
         var b = button('<span class="num">' + U.n + '.' + (a + 1) + '</span><span>' + L.title + '</span>', 'sb-lbtn' + (a === li ? ' on' : '') + (lessonDone(L) ? ' done' : ''));
         b.setAttribute('aria-current', a === li ? 'true' : 'false');
-        b.addEventListener('click', function () { li = a; si = 0; render(); try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} });
+        b.addEventListener('click', function () { li = a; si = 0; ci = 0; pi = 0; render(); try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} });
         chooser.appendChild(b);
       });
     }
@@ -387,8 +410,39 @@
       if (s.k === 'watch') {
         slide.appendChild(el('h3', '', 'Watch: ' + (L.anim.title || L.title)));
         if (SB.video) slide.appendChild(SB.video.button(U, li));
-        slide.appendChild(el('p', 'sb-std', 'Press Play. Use Back and Next to go at your own speed. Turn on Narrate to hear it.'));
+        slide.appendChild(el('p', 'sb-std', SB.path ? 'The video explains it. Below it: the same idea as a picture you can step through, and the big idea in words.' : 'Press Play. Use Back and Next to go at your own speed. Turn on Narrate to hear it.'));
         player0 = player(L.anim); slide.appendChild(player0);
+        if (SB.path) {
+          var idea = el('div', 'sb-idea', '<div class="k">The big idea</div><div class="big">' + L.big + '</div>' +
+            (L.words && L.words.length ? '<div class="words">' + L.words.map(function (w) { return '<div class="word"><b>' + w[0] + '</b><span>' + w[1] + '</span></div>'; }).join('') + '</div>' : '') +
+            (L.more || L.watch ? '<details class="sb-moreinfo"><summary>More about this</summary>' + (L.more ? '<div class="learn-more">' + L.more + '</div>' : '') + (L.watch ? '<div class="watch-out"><b>Watch out:</b> ' + L.watch + '</div>' : '') + '</details>' : ''));
+          slide.appendChild(idea);
+          if (L.fig) slide.appendChild(el('div', 'fig', L.fig));
+        }
+      } else if (s.k === 'checks') {
+        var qs = L.checks; ci = Math.max(0, Math.min(ci, qs.length - 1));
+        slide.appendChild(el('h3', '', 'Check your understanding <span class="sb-std">' + (ci + 1) + ' of ' + qs.length + '</span>'));
+        slide.appendChild(cards[L.id + ':' + ci]);
+        var cdots = el('div', 'pg-dots');
+        qs.forEach(function (q, j) { var c = cards[L.id + ':' + j], d = button(String(j + 1), (j === ci ? 'cur ' : '') + (c.solved() ? 'ok' : c.answered() ? 'tried' : '')); d.addEventListener('click', function () { ci = j; render(); }); cdots.appendChild(d); });
+        slide.appendChild(cdots);
+      } else if (s.k === 'practice') {
+        var pc = pracOf(L); pi = Math.max(0, Math.min(pi, Math.max(0, pc.length - 1)));
+        slide.appendChild(el('h3', '', 'Now practice' + (pc.length ? ' <span class="sb-std">' + (pi + 1) + ' of ' + pc.length + '</span>' : '')));
+        if (pc.length) {
+          slide.appendChild(pc[pi]);
+          var pdots = el('div', 'pg-dots');
+          pc.forEach(function (c, j) { var d = button(String(j + 1), (j === pi ? 'cur ' : '') + (c.solved() ? 'ok' : c.answered() ? 'tried' : '')); d.addEventListener('click', function () { pi = j; render(); }); pdots.appendChild(d); });
+          slide.appendChild(pdots);
+        }
+        if (!pc.length || pi === pc.length - 1) {   // the wrap-up shows with the last practice problem
+        var fin = el('div', 'sb-after', '<b>You can now:</b> ' + L.can + (L.recap ? '<div class="recap"><b>Remember the steps:</b>' + workHtml(L.recap) + '</div>' : ''));
+        var more = el('a', 'btn o', 'More practice: the whole Unit ' + U.n + ' set →'); more.href = 'skill-builders-unit' + U.n + '-practice.html';
+        var go = li + 1 < U.lessons.length ? button('Next lesson: ' + U.lessons[li + 1].title + ' →') : null;
+        if (go) go.addEventListener('click', function () { li++; si = 0; ci = 0; pi = 0; render(); try { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} });
+        var row = el('div', 'sb-after-row'); row.appendChild(more); if (go) row.appendChild(go); fin.appendChild(row);
+        slide.appendChild(fin);
+        }
       } else if (s.k === 'learn') {
         slide.appendChild(el('h3', '', 'Learn: the big idea'));
         slide.appendChild(el('div', '', learnHtml(L)));
@@ -415,8 +469,19 @@
       bk.disabled = si === 0 && li === 0;
       nav.appendChild(bk); nav.appendChild(el('span', 'mid', 'Lesson ' + U.n + '.' + (li + 1) + ' · ' + (si + 1) + ' of ' + S.length)); nav.appendChild(nx);
       if (si === S.length - 1 && li === U.lessons.length - 1) nx.style.visibility = 'hidden';
-      bk.addEventListener('click', function () { if (si > 0) si--; else if (li > 0) { li--; si = slidesOf(U.lessons[li]).length - 1; } render(); });
-      nx.addEventListener('click', function () { if (si < S.length - 1) si++; else if (li + 1 < U.lessons.length) { li++; si = 0; } render(); try { card.scrollIntoView({ block: 'nearest' }); } catch (e) {} });
+      var inner = s.k === 'checks' ? [ci, (L.checks || []).length] : s.k === 'practice' ? [pi, pracOf(L).length] : null;   // path mode pagers
+      bk.addEventListener('click', function () {
+        if (inner && inner[0] > 0) { if (s.k === 'checks') ci--; else pi--; }
+        else if (si > 0) { si--; ci = 1e9; pi = 1e9; }                      // land on the LAST item of the step before
+        else if (li > 0) { li--; si = slidesOf(U.lessons[li]).length - 1; ci = pi = 1e9; }
+        render();
+      });
+      nx.addEventListener('click', function () {
+        if (inner && inner[0] < inner[1] - 1) { if (s.k === 'checks') pi = 0, ci++; else pi++; }
+        else if (si < S.length - 1) { si++; ci = 0; pi = 0; }
+        else if (li + 1 < U.lessons.length) { li++; si = 0; ci = 0; pi = 0; }
+        render(); try { card.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      });
       card.appendChild(nav);
     }
     render();

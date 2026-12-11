@@ -182,10 +182,11 @@
     twoStep('u3p12', 2, 5, 17, { q: 'Five more than twice a number is 17. The equation is <span class="m">2x + 5 = 17</span>. What is the number?' })
   ];
 
+  // prac (Dec 11, 2026, PATH mode): the practice problems that belong to each lesson (ids from the practice list above)
   SB.unit({
     n: 3, title: 'Equations & Inequalities', std: 'NC.8.EE.7', std0: STD,
     lessons: [
-      { id: '3a', title: 'One- and two-step equations', std: STD, anim: balance(),
+      { id: '3a', prac: ['u3p1', 'u3p2', 'u3p3', 'u3p4', 'u3p12'], title: 'One- and two-step equations', std: STD, anim: balance(),
         big: 'To <b>solve</b> an equation, get <b>x alone</b>. Undo each move with its <b>opposite</b>, and do it to <b>both sides</b> so the equation stays balanced.',
         words: [['Variable', 'a letter, like x, that stands for a number'], ['Inverse (opposite) operation', 'the move that undoes another: + and − undo each other, × and ÷ undo each other'], ['Solution', 'the number that makes the equation true']],
         more: '<table class="tbl"><tr><th>To undo…</th><td>+ 5</td><td>− 4</td><td>× 3 (3x)</td><td>÷ 2</td></tr><tr><th>do this</th><td>− 5</td><td>+ 4</td><td>÷ 3</td><td>× 2</td></tr></table><b>Order:</b> undo + or − first, then × or ÷.',
@@ -203,7 +204,7 @@
         can: 'solve one- and two-step equations by undoing each move on both sides, then check the answer.',
         recap: ['Undo + or − (both sides)', 'Undo × or ÷ (both sides)', 'Check: put the answer back in'] },
 
-      { id: '3b', title: 'Distribute and combine like terms', std: STD, anim: distAnim(),
+      { id: '3b', prac: ['u3p5', 'u3p7', 'u3p11'], title: 'Distribute and combine like terms', std: STD, anim: distAnim(),
         big: 'The number outside the parentheses <b>multiplies every term inside</b>. <b>Like terms</b> (x-terms with x-terms, numbers with numbers) can be added together.',
         words: [['Distribute', 'multiply the outside number by each term inside the ( )'], ['Like terms', 'terms with the same variable part: 3x and 5x, or 4 and 9'], ['Coefficient', 'the number in front of a variable (in 3x, the 3)']],
         more: '<div class="m" style="font-size:18px;line-height:2">4(x − 2) = 4x − 8<br>3x + 5 + 2x = 5x + 5</div>',
@@ -226,7 +227,7 @@
         can: 'distribute a number to every term in parentheses and combine like terms before solving.',
         recap: ['Distribute (multiply EVERY term inside)', 'Combine like terms on each side', 'Undo + or −, then × or ÷'] },
 
-      { id: '3c', title: 'Variables on both sides', std: STD,
+      { id: '3c', prac: ['u3p6'], title: 'Variables on both sides', std: STD,
         anim: A.eq([
           { L: '5x + 2', R: '3x + 10', cap: 'x is on <b>both sides</b>. First, get the x-terms together.' },
           { L: '2x + 2', R: '10', lab: 'Subtract 3x', mv: { L: ['5x', '−3x'], R: ['3x', '−3x'] }, cancel: { R: ['3x'] }, mcap: 'Subtract <b>3x</b> from both sides. Each move sits under its like term.', cap: 'Now x is on one side: <b>2x + 2 = 10</b>.' },
@@ -255,7 +256,7 @@
         can: 'solve an equation with x on both sides by gathering the x-terms first.',
         recap: ['Gather x-terms (subtract the smaller one, both sides)', 'Move the numbers (both sides)', 'Divide to get x alone'] },
 
-      { id: '3d', title: 'One, none, or infinitely many solutions', std: 'NC.8.EE.7a', anim: endings(),
+      { id: '3d', prac: ['u3p8'], title: 'One, none, or infinitely many solutions', std: 'NC.8.EE.7a', anim: endings(),
         big: 'Solve as usual. If the x’s cancel, look at what is left. <b>False</b> (like 4 = 9) means <b>no solution</b>. <b>True</b> (like 6 = 6) means <b>infinitely many solutions</b>. If you get x = a number, there is <b>one solution</b>.',
         words: [['No solution', 'no number makes the equation true'], ['Infinitely many solutions', 'every number makes the equation true'], ['One solution', 'exactly one number works, like x = 3']],
         more: '<div class="m" style="line-height:2">2x + 4 = 2x + 9 → 4 = 9 (false) → no solution<br>3(x + 2) = 3x + 6 → 6 = 6 (true) → infinitely many</div>',
@@ -272,7 +273,7 @@
         can: 'tell whether an equation has one solution, no solution, or infinitely many solutions.',
         recap: ['x = a number → one solution', 'False line (4 = 9) → no solution', 'True line (6 = 6) → infinitely many'] },
 
-      { id: '3e', title: 'Inequalities: solve and graph', std: STD, anim: ineqAnim(),
+      { id: '3e', prac: ['u3p9', 'u3p10'], title: 'Inequalities: solve and graph', std: STD, anim: ineqAnim(),
         big: 'Solve an inequality like an equation, with <b>one special rule</b>: when you <b>multiply or divide by a negative number, flip the sign</b>. Then graph it on a number line.',
         words: [['< and >', 'less than, greater than: open circle (the number is not included)'], ['≤ and ≥', 'at most, at least: closed circle (the number is included)'], ['Flip', 'turn the sign around: < becomes >, ≤ becomes ≥']],
         more: '<div class="fig">' + nlFig(2, 1, false, -2, 6) + '</div><p style="text-align:center;margin:0">x > 2: open circle at 2, shade right</p>',
