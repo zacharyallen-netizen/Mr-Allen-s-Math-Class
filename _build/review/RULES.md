@@ -234,3 +234,7 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **O3. Stacked fractions on screen.** No typed `3/4` or `5 1/2` in a tap choice, an answer line or a feedback note: choices and notes are
   drawn with `TapAnswers.fill/fmt` (tap-answers.js; homework, practice-engine, notes-practice, notes-flow use it) and the Read button says
   "a over b" / "5 and 1 over 2". Typed answer boxes still accept `3/4` as input. Check: `check_rules.js` O3.
+- **O4. Readable on screen and on paper.** Small text that students read is at least 4.5:1 against its background: the NC code chips
+  (`.fx-std` #5F687A) and the pre-test question numbers (`--gold-text` #8A6100; bright gold stays for rules, bands and focus).
+  Figure labels in pre-test charts are 11 px or more (`pretest_svg.py`); study-guide links are tap-sized (38 px+). Every
+  `target="_blank"` link carries `rel="noopener"`; every page has `<html lang>`. Check: `check_rules.js` O4.

@@ -413,5 +413,20 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/\(sf\|ta-fr\)/.test(rd('student-fx.js')) || !/ta-btn\|mcbtn/.test(rd('student-fx.js'))) fail('O3', 'student-fx.js', 'Read must say stacked fractions and read tap choices');
 }
 
+{ // O4 (Dec 13, 2026): contrast + small text + noopener + lang
+  const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  if (/\.fx-std\{[^}]*color:#8A93A3/.test(rd('student-fx.js'))) fail('O4', 'student-fx.js', '.fx-std gray must be #5F687A (4.5:1)');
+  const pc = rd('_build/pretest_style.css');
+  if (!/--gold-text:#8A6100/.test(pc) || !/\.q \.n\{[^}]*var\(--gold-text\)/.test(pc)) fail('O4', 'pretest_style.css', 'question numbers use --gold-text');
+  if (/font-size="(9|9\.5|10|10\.5)"/.test(rd('_build/pretest_svg.py'))) fail('O4', 'pretest_svg.py', 'chart labels under 11 px');
+  const walk = d => fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.html')).map(f => d + '/' + f);
+  for (const f of [...walk('grade8'), ...walk('math1'), ...fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))]) {
+    const s = rd(f);
+    if (!/<html[^>]*\slang=/.test(s)) fail('O4', f, 'no lang attribute');
+    const m = s.match(/<a\s[^>]*target="_blank"[^>]*>/g) || [];
+    for (const a of m) if (!/rel="[^"]*noopener/.test(a)) { fail('O4', f, 'target=_blank without rel=noopener: ' + a.slice(0, 60)); break; }
+  }
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');

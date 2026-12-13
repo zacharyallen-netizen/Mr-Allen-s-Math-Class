@@ -527,7 +527,7 @@ def scatter_eq(m, b, xmax, ymax, seed, xlab='x', ylab='y', fit=True, outlier=Non
     o.append(line(L, Tp, L, Tp + ph, NAVY, 1.8)); o.append(line(L, Tp + ph, L + pw, Tp + ph, NAVY, 1.8))
     o.append(T(L + pw / 2, Tp + ph + 25, xlab, NAVY, 'middle', 9.5, 'bold', 'italic'))
     o.append('<text x="10" y="%.1f" transform="rotate(-90 10 %.1f)" text-anchor="middle" font-family="Arvo,serif" '
-             'font-size="9.5" font-weight="bold" font-style="italic" fill="%s">%s</text>' % (Tp + ph / 2, Tp + ph / 2, NAVY, ylab))
+             'font-size="11" font-weight="bold" font-style="italic" fill="%s">%s</text>' % (Tp + ph / 2, Tp + ph / 2, NAVY, ylab))
     if fit:
         x0 = 0.0; x1 = float(xmax)
         # clip the line to the box
