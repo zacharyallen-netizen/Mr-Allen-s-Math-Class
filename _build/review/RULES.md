@@ -223,3 +223,8 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
     unit tab's "N targets". A new target needs: targets.json + labels (apply_edits.py), links.py, a question in q_*.json,
     `python3 _build/targets/build.py` (targets pages), and the mock test `/home/claude/shots/gs_mock_test.js`.
 
+
+## O. Site review (Dec 12–13, 2026)
+
+- **O1. No formula injection through typed text.** Every Apps Script receiver strips `=`, `+`, `-`, `@` from the start of a student-typed name
+  (`tidyName_` / `cleanName_`) and passes every other typed string through `clip_` (which prefixes a `'`). Check: `check_rules.js` O1.

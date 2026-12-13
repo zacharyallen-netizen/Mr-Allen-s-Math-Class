@@ -385,5 +385,16 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/indexOf\(RT\.SITE\) !== 0\) throw/.test(rt)) fail('M1', 'RebuildTrackers.gs', 'must refuse any link that is not on the class website');
 }
 
+{ // O1 (Dec 13, 2026 site review S1): every Apps Script name cleaner strips a leading = + - @ so a typed name can never become a formula
+  const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  for (const f of ['_build/student_work/StudentWork.gs', '_build/student_work/teacher-kit/MathClassTracker.gs', '_build/FluencyLab_ScoreTracker.gs', '_build/benchmark/BenchmarkTracker.gs']) {
+    const s = rd(f), m = /function (tidyName_?|cleanName_)\(s\) \{([\s\S]{0,400}?)\n\}/.exec(s);
+    if (!m) { fail('O1', f, 'no tidyName_/cleanName_ function found'); continue; }
+    if (!/\[\^?[^\]]*=[^\]]*\+[^\]]*@/.test(m[2]) && !/\[<>=\+@"\]/.test(m[2])) fail('O1', f, m[1] + ' must strip = + - @ at the start of a name');
+  }
+  const sw = rd('_build/student_work/StudentWork.gs');
+  if (/String\(d\.page \|\| ''\)\.slice/.test(sw)) fail('O1', 'StudentWork.gs', 'the saved-work page name must go through clip_');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');

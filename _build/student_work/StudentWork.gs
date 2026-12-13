@@ -186,7 +186,8 @@ function periodFor_(ss, name) {
 }
 function norm_(s) { return String(s || '').toLowerCase().replace(/[^a-z]/g, ''); }
 function tidyName_(s) {
-  s = String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  // Dec 13, 2026: a name that starts with = + - or @ would become a formula in the Sheet (site review S1), so drop those.
+  s = String(s || '').replace(/^[\s=+\-@']+/, '').replace(/\s+/g, ' ').trim().slice(0, 60);
   return s.length >= 3 ? s.replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : '';
 }
 function clip_(s, n) { return String(s == null ? '' : s).replace(/^[=+\-@]/, "'$&").slice(0, n); }
@@ -210,7 +211,7 @@ function savedRow_(sh, name, page) {
   return 0;
 }
 function saveWork_(d, name) {
-  var page = String(d.page || '').slice(0, 200), data = String(d.data || '');
+  var page = clip_(d.page, 200), data = String(d.data || '');
   if (!page) return json_({ ok: false, error: 'no page' });
   if (data.length > SAVE_CHUNK * 8) return json_({ ok: false, error: 'too big' });
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
@@ -225,7 +226,7 @@ function saveWork_(d, name) {
   return json_({ ok: true, name: name });
 }
 function loadWork_(d, name) {
-  var page = String(d.page || '').slice(0, 200), sh = savedSheet_(), r = savedRow_(sh, name, page);
+  var page = clip_(d.page, 200), sh = savedSheet_(), r = savedRow_(sh, name, page);
   if (!r) return json_({ ok: true, name: name, data: '' });
   var w = sh.getLastColumn(), v = sh.getRange(r, 5, 1, Math.max(w - 4, 1)).getValues()[0];
   return json_({ ok: true, name: name, data: v.join('') });

@@ -195,7 +195,8 @@ function rebuildSummary() {
 //  helpers
 // ════════════════════════════════════════════════════════════════════
 function tidyName(s) {
-  s = String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  // Dec 13, 2026: a name that starts with = + - or @ would become a formula in the Sheet (site review S1), so drop those.
+  s = String(s || '').replace(/^[\s=+\-@']+/, '').replace(/\s+/g, ' ').trim().slice(0, 60);
   return s.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
 }
 function json(o) {
