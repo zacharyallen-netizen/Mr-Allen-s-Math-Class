@@ -286,7 +286,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
       if (hm < hf) fail('L2', 'grade8/index.html', 'Materials Index card after Math in Financial Literacy');
       const eog = rd('grade8/8th_grade_eog_hub.html');   // L2(c)
       if (/show\('ela'|show\('sci'|id="ela"|id="sci"|ELA Q\d|Sci Q\d/.test(eog)) fail('L2', 'grade8/8th_grade_eog_hub.html', 'EOG Prep is math only (no English / Science tabs)');
-      for (const f of ['grade8/index.html', 'grade7/index.html']) if (/door-t">Take a Break</.test(rd(f))) fail('L2', f, 'group is "Arcade, Music & Reset Room" now');   // L2(d)
+      for (const f of ['grade8/index.html']) if (/door-t">Take a Break</.test(rd(f))) fail('L2', f, 'group is "Arcade, Music & Reset Room" now');   // L2(d)
       if (!/class="home" href="' \+ root \+ 'index\.html"/.test(sn) || !/class="menu" data-open=""/.test(sn) || /class="logo"/.test(sn) || !/class="dhome"/.test(sn)) fail('L2', 'side-nav.js', 'rail: Home link to index.html, then a Menu button; drawer title is a Home link');   // L2(e)
     }
     if (!/window\.SITE_SEARCH = /.test(si) || si.indexOf('vocab-flashcards.html') < 0) fail('K1', 'search-index.js', 'rebuild with python3 _build/search_index.py');
@@ -356,7 +356,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   }
   const sn = rd('side-nav.js');
   if (!/label: 'Arcade, Music & Reset Room', title: 'Arcade, Music & Reset Room'/.test(sn)) fail('N1', 'side-nav.js', 'group is "Arcade, Music & Reset Room" (rail label + title)');
-  for (const f of ['grade8/index.html', 'grade7/index.html']) if (!/door-t">Arcade, Music &amp; Reset Room</.test(rd(f))) fail('N1', f, 'door is "Arcade, Music & Reset Room"');
+  for (const f of ['grade8/index.html']) if (!/door-t">Arcade, Music &amp; Reset Room</.test(rd(f))) fail('N1', f, 'door is "Arcade, Music & Reset Room"');
 }
 { // M1: student tracker links only on the class website; 219 targets (218 + F.4-10, Dec 11, 2026); Skill Builders deep links
   const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -394,6 +394,13 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   }
   const sw = rd('_build/student_work/StudentWork.gs');
   if (/String\(d\.page \|\| ''\)\.slice/.test(sw)) fail('O1', 'StudentWork.gs', 'the saved-work page name must go through clip_');
+}
+
+{ // O2 (Dec 13, 2026): nothing 5th or 7th grade on this site, and no switch for them in the shared code
+  const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  for (const d of ['grade7', 'grade5', '_build/grade7']) if (fs.existsSync(path.join(ROOT, d))) fail('O2', d, 'must not exist on the 8th grade / Math 1 site');
+  for (const f of ['side-nav.js', 'tracker-config.js', 'site-config.js', 'search-index.js', 'index.html', 'grade8/index.html', 'grade8/arcade.html'])
+    if (/grade7\/|grade5\/|SITE_G7|TRACKER_CONFIG_7|thisUnit7|[?&]g=7\b/.test(rd(f))) fail('O2', f, 'still refers to the 7th or 5th grade site');
 }
 
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }

@@ -228,3 +228,6 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 
 - **O1. No formula injection through typed text.** Every Apps Script receiver strips `=`, `+`, `-`, `@` from the start of a student-typed name
   (`tidyName_` / `cleanName_`) and passes every other typed string through `clip_` (which prefixes a `'`). Check: `check_rules.js` O1.
+- **O2. 8th grade / Math 1 only.** No 5th or 7th grade pages, builders or switches on this site (Zach, Dec 13, 2026). The 7th grade
+  draft lives in its own repo `zacharyallen-netizen/7th-Grade-Math`; the 5th grade Class Cup lives only in Ms. Tesnar's repo.
+  Check: `check_rules.js` O2.
