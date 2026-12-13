@@ -262,6 +262,7 @@
     h = h.replace(/(^|[^\w.\/])(−|-)?(\d+) (\d+)\/(\d+)(?![\w\/])/g, function (m, pre, sg, w, a, b) { return pre + (sg ? '−' : '') + w + '<span class="ta-mx"></span>' + stack('', a, b); });
     h = h.replace(/\((−|-)?(\d+)\/(\d+)\)(?=[a-zπ√(])/g, function (m, sg, a, b) { return stack(sg, a, b); });
     h = h.replace(/(^|[^\w.\/)²³⁴])(−|-)?(√\d+|π|\d+|[a-z][²³⁴]?)\s?\/\s?(\(?(?:\d+[a-zπ]?[²³⁴]?|[a-zπ][²³⁴]?)\)?)(?![\w\/])/g, function (m, pre, sg, a, b) { return pre + stack(sg, a, b.replace(/^\(|\)$/g, '')); });
+    h = h.replace(/([\w)\]])\^(\([^)]*\)|-?\w+)/g, function (m, a, e) { return a + '<sup>' + e.replace(/^\((.*)\)$/, '$1').replace(/-/g, '−') + '</sup>'; });   // x^8, 2(3)^(n-1) (Math 1)
     return h;
   }
   function fill(el, text) { css(); el.innerHTML = fmt(text); return el; }

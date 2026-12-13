@@ -244,3 +244,10 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **O6. Fonts are served from this site.** `fonts/fonts.css` (+ woff2 files, OFL/Apache licensed) replaces every Google Fonts link,
   so no page sends a student's request to Google. Builders write `../fonts/fonts.css`; `brand.css` imports it; `site-bar.js` adds it.
   Check: `check_rules.js` O6 (no `fonts.googleapis.com` / `fonts.gstatic.com` in any page, script, style or builder).
+- **O7. Math 1 answers are a number or a tap, with the 8th grade supports.** Every Math 1 notes/practice page loads
+  `math1/m1-student.js` after its own engine (adapters for the four Math 1 engines): typed expression / inequality / point /
+  set / word answers become tap choices built from the page's own common-mistake list (+ `EXTRA_ALL` where a page lists
+  fewer than two), a Hint on every problem, "Show full solution" after the 3rd miss, carets drawn as superscripts, one
+  problem at a time (practice) / one section at a time (notes), student-fx, Save + Send my work. Math 1 pre-tests carry
+  `choices` + `why` in `QS` for every non-number item and load `tap-answers.js` + `pretest-tap.js`. Typing tips
+  ("Use ^ for a power…") are stripped from tap items. Check: `check_rules.js` O7 (Unit 4 so far; the list grows per unit).

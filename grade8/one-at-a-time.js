@@ -18,7 +18,8 @@
     { root: '.container', items: '#cards > .card', need: '#cards' },                    // Unit 6 slope-intercept practice
     { root: '.tab-pane.active', items: '.qc', tabs: '.tab-btn' },                       // Unit 7/8 practice 1 and 2 (tabs)
     { root: '.wrap', items: '.part .q', need: '.part' },                                // EOG practice
-    { root: '.wrap', items: '.q-card' }                                                 // Unit 7/8/9 practice
+    { root: '.wrap', items: '.q-card' },                                                // Unit 7/8/9 practice
+    { root: '.page-wrap', items: '.chk[id]', need: '.chk[id]' }                              // Math 1 practice (Dec 13, 2026, m1-student.js)
   ];
   var WORD = /pretest/.test(location.pathname) ? 'Question' : /homework_turn_in/.test(location.pathname) && !document.querySelector('section.pg.prob') ? 'Page' : 'Problem';
   var KEY = 'oat-mode';
