@@ -4,6 +4,7 @@
    Version 2 keeps its "Read this first" box and three choices. Every wrong choice says what went wrong.
    These are NOT from the "EOG Unit Practice" PDFs or their answer key (node _build/eog_units/test_key.js checks them). */
 (function () {
+  var H = EOGU.h, I = H.I, r = I("r"), h = I("h");   // figure helpers (Dec 13, 2026: pictures on the geometry Score 5 items)
   var S5 = {
     1: { std: "NC.8.NS.1–2",
       v1: [
@@ -84,7 +85,7 @@
                  { h: "A triangle is half of a circle, and half of 360° is 180°.", why: "A triangle is not half of a circle. Use parallel lines and alternate interior angles." },
                  { h: "Every triangle has one 90° angle and two 45° angles.", why: "Most triangles have no right angle at all. Their angles still add to 180°." }],
           ok: "The two outside angles on that line equal the base angles (alternate interior angles). A straight line is 180°.", mist: "Giving one example instead of a reason that works for every triangle." },
-        { id: "u4s2", text: "Lines m and n are parallel. Two same-side interior angles are (2x + 30)° and (3x − 10)°. What is the <b>larger</b> angle?", hint: "Same-side interior angles add to 180°. Solve for x, then find both angles.",
+        { id: "u4s2", fig: function () { return H.transversal({ "1lr": "(2x + 30)°", "2ur": "(3x − 10)°" }, { label: "Parallel lines m and n cut by transversal t. Same-side interior angles (2x + 30) degrees and (3x − 10) degrees." }); }, text: "Lines m and n are parallel. Two same-side interior angles are (2x + 30)° and (3x − 10)°. What is the <b>larger</b> angle?", hint: "Same-side interior angles add to 180°. Solve for x, then find both angles.",
           opts: [{ h: "32°", why: "That is x. Put x back into each angle." },
                  { h: "86°", why: "That is the smaller angle. The other one is 2(32) + 30." },
                  { h: "94°", ok: 1 },
@@ -92,10 +93,10 @@
           ok: "(2x + 30) + (3x − 10) = 180 → 5x + 20 = 180 → x = 32. The angles are 94° and 86°.", steps: ["Add the angles: 5x + 20 = 180.", "Solve: 5x = 160, so x = 32.", "2(32) + 30 = 94 and 3(32) − 10 = 86. The larger is 94°."], mist: "Stopping at x = 32." }
       ],
       v2: [
-        { id: "u4t1", box: "An exterior angle of a triangle equals the two far (remote) inside angles <b>added together</b>.", text: "The remote angles are 50° and 65°. Kay says the exterior angle is 65°, because 180 − 50 − 65 = 65. What is the right answer?",
+        { id: "u4t1", fig: function () { return H.tri(50, 65, { left: "50°", top: "65°" }, "?", "Triangle with angles 50 degrees at the left and 65 degrees at the top. The outside angle at the right is unknown."); }, box: "An exterior angle of a triangle equals the two far (remote) inside angles <b>added together</b>.", text: "The remote angles are 50° and 65°. Kay says the exterior angle is 65°, because 180 − 50 − 65 = 65. What is the right answer?",
           opts: [{ h: "65°", why: "That is the THIRD inside angle. The exterior angle is the two remote angles added." }, { h: "15°", why: "Add the remote angles. Do not subtract them." }, { h: "115°", ok: 1 }],
           ok: "50° + 65° = 115°." },
-        { id: "u4t2", box: "Vertical angles are equal. Angles on a straight line add to 180°.", text: "Two lines cross. One angle is 70°. What are the other three angles?",
+        { id: "u4t2", fig: function () { return H.xlines(0, 70, { up: "70°" }, "Two lines that cross. The top angle is 70 degrees."); }, box: "Vertical angles are equal. Angles on a straight line add to 180°.", text: "Two lines cross. One angle is 70°. What are the other three angles?",
           opts: [{ h: "70°, 110°, 110°", ok: 1 }, { h: "70°, 70°, 70°", why: "Only the angle across (vertical) is 70°. The neighbors are 180 − 70 = 110°." }, { h: "110°, 110°, 110°", why: "The angle across from 70° is also 70° (vertical angles)." }],
           ok: "The vertical angle is 70°. Each neighbor is 180° − 70° = 110°." }
       ] },
@@ -107,7 +108,7 @@
                  { h: "No. 8² + 15² = 289, but 18² = 324.", ok: 1 },
                  { h: "No. 8² + 18² is not equal to 15².", why: "The answer is right, but the check is not. The LONGEST side is c." }],
           ok: "64 + 225 = 289. 18² = 324. They are not equal, so it is not a right triangle.", mist: "Putting the longest side in the wrong place." },
-        { id: "u5s2", text: "A box is 6 in long, 8 in wide and 24 in tall. What is the longest diagonal inside the box?", hint: "Find the diagonal of the bottom first. Then use it with the height.",
+        { id: "u5s2", fig: function () { return H.box("6 in", "8 in", "24 in", 6, 8, 24, "A box 6 inches long, 8 inches wide and 24 inches tall."); }, text: "A box is 6 in long, 8 in wide and 24 in tall. What is the longest diagonal inside the box?", hint: "Find the diagonal of the bottom first. Then use it with the height.",
           opts: [{ h: "10 in", why: "That is the diagonal of the bottom. Use it with the height: 10² + 24²." },
                  { h: "26 in", ok: 1 },
                  { h: "38 in", why: "Do not add the sides. Use the Pythagorean Theorem twice." },
@@ -115,10 +116,10 @@
           ok: "Bottom: 6² + 8² = 100, so 10. Then 10² + 24² = 676, and √676 = 26 in.", steps: ["Bottom diagonal: √(36 + 64) = 10.", "Box diagonal: √(10² + 24²) = √676.", "√676 = 26 in."], mist: "Stopping after the first triangle." }
       ],
       v2: [
-        { id: "u5t1", box: "In a² + b² = c², c is always the LONGEST side (the hypotenuse). To find a leg, subtract.", text: "A right triangle has a leg of 9 and a hypotenuse of 15. Ty adds: 9² + 15² = 306. What should he do?",
+        { id: "u5t1", fig: function () { return H.rtri(9, 12, "9", "?", "15", "Right triangle with a leg of 9, an unknown leg and a hypotenuse of 15."); }, box: "In a² + b² = c², c is always the LONGEST side (the hypotenuse). To find a leg, subtract.", text: "A right triangle has a leg of 9 and a hypotenuse of 15. Ty adds: 9² + 15² = 306. What should he do?",
           opts: [{ h: "Nothing. The other leg is √306.", why: "15 is the hypotenuse, so it goes alone as c². Subtract to find a leg." }, { h: "Subtract: 15² − 9² = 144, so the leg is 12.", ok: 1 }, { h: "Add the sides: 9 + 15 = 24.", why: "Use the squares, and subtract because you are finding a leg." }],
           ok: "225 − 81 = 144 and √144 = 12." },
-        { id: "u5t2", box: "The distance between two points is the hypotenuse of a right triangle. Count across and up to get the legs.", text: "From (1, 2) to (4, 6) is 3 across and 4 up. What is the distance?",
+        { id: "u5t2", fig: function () { return (function () { var g = new H.Grid(0, 6, 0, 7, { step: 1 }); return g.svg(g.dot([1, 2]) + g.dot([4, 6]) + g.poly([[1, 2], [4, 2], [4, 6]], H.C.gold, false, true) + g.poly([[1, 2], [4, 6]], H.C.navy, false) + g.lab([1, 2], "(1, 2)", 0, 18) + g.lab([4, 6], "(4, 6)", 0, -10) + g.lab([2.5, 2], "3", 0, 16) + g.lab([4, 4], "4", 12, 4), "Points (1, 2) and (4, 6): 3 across and 4 up, joined by a segment"); })(); }, box: "The distance between two points is the hypotenuse of a right triangle. Count across and up to get the legs.", text: "From (1, 2) to (4, 6) is 3 across and 4 up. What is the distance?",
           opts: [{ h: "7", why: "Do not add the legs. Use 3² + 4²." }, { h: "25", why: "25 is c². Take the square root." }, { h: "5", ok: 1 }],
           ok: "3² + 4² = 25 and √25 = 5." }
       ] },
@@ -187,13 +188,13 @@
         { id: "u8t1", box: "Rigid moves (slide, flip, turn) keep the size. A dilation changes the size but keeps the shape.", text: "A square is reflected and then dilated by a scale factor of 2. The image and the square are…",
           opts: [{ h: "congruent", why: "The dilation doubled every side, so the size changed." }, { h: "similar, but not congruent", ok: 1 }, { h: "neither similar nor congruent", why: "A dilation keeps the shape, so they are similar." }],
           ok: "Same shape, different size: similar but not congruent." },
-        { id: "u8t2", box: "To dilate, MULTIPLY both coordinates by the scale factor.", text: "Ray dilated (4, 6) by a scale factor of ½ and got (4.5, 6.5). What is the right image?",
+        { id: "u8t2", fig: function () { return (function () { var g = new H.Grid(0, 8, 0, 8, { step: 1 }); return g.svg(g.dot([4, 6]) + g.lab([4, 6], "(4, 6)", 0, -10), "Point (4, 6) on a coordinate grid"); })(); }, box: "To dilate, MULTIPLY both coordinates by the scale factor.", text: "Ray dilated (4, 6) by a scale factor of ½ and got (4.5, 6.5). What is the right image?",
           opts: [{ h: "(4.5, 6.5)", why: "Ray added ½. Multiply instead." }, { h: "(8, 12)", why: "That multiplies by 2. A scale factor of ½ makes the figure smaller." }, { h: "(2, 3)", ok: 1 }],
           ok: "4 × ½ = 2 and 6 × ½ = 3." }
       ] },
     9: { std: "NC.8.G.9",
       v1: [
-        { id: "u9s1", text: "A cylinder and a cone have the same radius and the same height. The cylinder holds 90π cm³. How much does the cone hold?", hint: "Compare the formulas: πr²h and ⅓πr²h.",
+        { id: "u9s1", fig: function () { return H.cyl(r, h, { label: "A cylinder with radius r and height h" }) + H.cone(r, h, { label: "A cone with the same radius and height" }); }, text: "A cylinder and a cone have the same radius and the same height. The cylinder holds 90π cm³. How much does the cone hold?", hint: "Compare the formulas: πr²h and ⅓πr²h.",
           opts: [{ h: "30π cm³", ok: 1 },
                  { h: "45π cm³", why: "A cone is one THIRD of the cylinder, not one half." },
                  { h: "90π cm³", why: "The cone comes to a point, so it holds less: one third as much." },
@@ -207,10 +208,10 @@
           ok: "(2r)³ = 8r³, so the volume is 8 times as large.", mist: "Doubling the volume because the radius doubled." }
       ],
       v2: [
-        { id: "u9t1", box: "Cylinder: V = πr²h. The radius is squared, so doubling the radius makes the volume 2 × 2 = 4 times as large.", text: "A cylinder has r = 3 and h = 5, so V = 45π. What is the volume if the radius is doubled to 6?",
+        { id: "u9t1", fig: function () { return H.cyl("3", "5", { label: "A cylinder with radius 3 and height 5" }); }, box: "Cylinder: V = πr²h. The radius is squared, so doubling the radius makes the volume 2 × 2 = 4 times as large.", text: "A cylinder has r = 3 and h = 5, so V = 45π. What is the volume if the radius is doubled to 6?",
           opts: [{ h: "90π", why: "The radius is squared, so the volume is 4 times as large, not 2." }, { h: "180π", ok: 1 }, { h: "360π", why: "Only the radius doubled. The height is still 5." }],
           ok: "π(6)²(5) = 180π. That is 4 × 45π." },
-        { id: "u9t2", box: "The radius is HALF of the diameter. Sphere: V = ⁴⁄₃πr³.", text: "A ball has a diameter of 6 cm. Lee used r = 6 and got 288π. What is the right volume?",
+        { id: "u9t2", fig: function () { return H.sphere("d = 6 cm", { label: "A ball with a diameter of 6 centimeters" }); }, box: "The radius is HALF of the diameter. Sphere: V = ⁴⁄₃πr³.", text: "A ball has a diameter of 6 cm. Lee used r = 6 and got 288π. What is the right volume?",
           opts: [{ h: "288π cm³", why: "That uses the diameter as the radius. The radius is 3." }, { h: "12π cm³", why: "Cube the radius: 3 × 3 × 3 = 27, not 3 × 3 = 9." }, { h: "36π cm³", ok: 1 }],
           ok: "r = 3, so V = ⁴⁄₃π(27) = 36π cm³." }
       ] }

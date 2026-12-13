@@ -428,5 +428,13 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   }
 }
 
+{ // O5 (Dec 13, 2026): figures on the geometry EOG items
+  const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const need = { 'grade8/eog/u4.js': ['u4a3', 'u4a5', 'u4a7', 'u4a10', 'u4b9'], 'grade8/eog/u5.js': ['u5a5', 'u5a9', 'u5a10'],
+    'grade8/eog/u8.js': ['u8a1', 'u8a3', 'u8a7', 'u8a8', 'u8a9', 'u8a10', 'u8b1', 'u8b2', 'u8b8', 'u8b9'], 'grade8/eog/u9.js': ['u9a2', 'u9a3', 'u9a7', 'u9a9', 'u9a10', 'u9b3', 'u9b4'],
+    'grade8/eog/s5.js': ['u4s2', 'u4t1', 'u4t2', 'u5s2', 'u5t1', 'u5t2', 'u8t2', 'u9s1', 'u9t1', 'u9t2'] };
+  for (const f of Object.keys(need)) { const s = rd(f); for (const id of need[f]) if (!new RegExp('\\{ id: "' + id + '", fig: function').test(s)) fail('O5', f, id + ' needs a fig'); }
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');

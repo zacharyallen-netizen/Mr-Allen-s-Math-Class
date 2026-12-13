@@ -42,7 +42,7 @@ v1: { parts: [
     ok: "h<sup>2</sup> + 6<sup>2</sup> = 20<sup>2</sup> → h<sup>2</sup> = 364 → h ≈ 19.1 ≈ 19 ft.",
     steps: ["The ladder (20 ft) is the hypotenuse.", "h<sup>2</sup> + 36 = 400.", "h<sup>2</sup> = 364.", "h = " + RT(364) + " ≈ 19.1, which rounds to 19 feet."],
     mist: "Adding the squares when the hypotenuse is given." },
-  { id: "u5a5", std: "NC.8.G.8", text: "What is the approximate distance between the points (−3, 5) and (6, −1)?",
+  { id: "u5a5", fig: function () { return (function () { var g = new H.Grid(-4, 7, -2, 6, { step: 1 }); return g.svg(g.dot([-3, 5]) + g.dot([6, -1]) + g.poly([[-3, 5], [6, -1]], H.C.gold, false) + g.lab([-3, 5], "(−3, 5)", 0, -10) + g.lab([6, -1], "(6, −1)", 0, 18), "Points (−3, 5) and (6, −1) on a grid, joined by a segment"); })(); }, std: "NC.8.G.8", text: "What is the approximate distance between the points (−3, 5) and (6, −1)?",
     hint: "Find how far apart the x-values are (the run) and the y-values (the rise). Those are the legs.",
     opts: [{ h: "5.0 units", why: "Find both legs first. Run: 6 − (−3) = 9. Rise: 5 − (−1) = 6." },
            { h: "6.7 units", why: "Check the run: 6 − (−3) = 9, not 3." },
@@ -81,7 +81,7 @@ v1: { parts: [
     ok: "Bottom diagonal: " + RT("3<sup>2</sup> + 4<sup>2</sup>") + " = 5. Then " + RT("5<sup>2</sup> + 12<sup>2</sup>") + " = " + RT(169) + " = 13 inches.",
     steps: ["Bottom diagonal: 3<sup>2</sup> + 4<sup>2</sup> = 9 + 16 = 25. " + RT(25) + " = 5 in.", "The rod is the hypotenuse of a triangle with legs 5 and 12.", "5<sup>2</sup> + 12<sup>2</sup> = 25 + 144 = 169. " + RT(169) + " = 13 in."],
     mist: "Stopping after the first step (5 inches)." },
-  { id: "u5a9", std: "NC.8.G.8", type: "num", text: "What is the distance, in units, between (−2, −3) and (10, 2)?",
+  { id: "u5a9", fig: function () { return (function () { var g = new H.Grid(-3, 11, -4, 3, { step: 1 }); return g.svg(g.dot([-2, -3]) + g.dot([10, 2]) + g.poly([[-2, -3], [10, 2]], H.C.gold, false) + g.lab([-2, -3], "(−2, −3)", 0, 18) + g.lab([10, 2], "(10, 2)", 0, -10), "Points (−2, −3) and (10, 2) on a grid, joined by a segment"); })(); }, std: "NC.8.G.8", type: "num", text: "What is the distance, in units, between (−2, −3) and (10, 2)?",
     hint: "Run: how far from x = −2 to x = 10? Rise: how far from y = −3 to y = 2?",
     ans: 13, post: "units",
     wrong: function (v) { if (v === 17) return "You added the legs (12 + 5). Use a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>.";
@@ -90,7 +90,7 @@ v1: { parts: [
     ok: "Run = 12, rise = 5. " + RT("144 + 25") + " = " + RT(169) + " = 13.",
     steps: ["Run: 10 − (−2) = 12.", "Rise: 2 − (−3) = 5.", "d<sup>2</sup> = 144 + 25 = 169.", "d = 13 units."],
     mist: "Subtracting a negative wrong: 10 − (−2) is 12, not 8." },
-  { id: "u5a10", std: "NC.8.G.7", type: "num", text: "The hypotenuse of a right triangle is 25 centimeters long. One leg is 7 centimeters long. What is the length, in centimeters, of the other leg?",
+  { id: "u5a10", fig: function () { return H.rtri(7, 24, "7 cm", "?", "25 cm", "Right triangle with a 7 centimeter leg, an unknown leg and a 25 centimeter hypotenuse."); }, std: "NC.8.G.7", type: "num", text: "The hypotenuse of a right triangle is 25 centimeters long. One leg is 7 centimeters long. What is the length, in centimeters, of the other leg?",
     hint: "You know the hypotenuse, so subtract: 25<sup>2</sup> − 7<sup>2</sup>.",
     ans: 24, post: "cm",
     wrong: function (v) { if (v === 18) return "Don't subtract the sides. Square them first: 625 − 49.";

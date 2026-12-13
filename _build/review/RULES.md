@@ -238,3 +238,6 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   (`.fx-std` #5F687A) and the pre-test question numbers (`--gold-text` #8A6100; bright gold stays for rules, bands and focus).
   Figure labels in pre-test charts are 11 px or more (`pretest_svg.py`); study-guide links are tap-sized (38 px+). Every
   `target="_blank"` link carries `rel="noopener"`; every page has `<html lang>`. Check: `check_rules.js` O4.
+- **O5. A picture on every geometry item.** Unit EOG Practice items about angles, triangles, distance on a grid, transformations of a
+  point or figure, and solids carry a `fig` drawn from the item's own numbers (never labeling the value asked for). Conceptual items
+  (definitions, "which transformation keeps the size") stay text-only so the sets are not overwhelming. Check: `check_rules.js` O5.

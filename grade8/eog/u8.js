@@ -3,7 +3,7 @@
 EOGU.add(8, { title: "Unit 8: Transformations", std: "NC.8.G.2–4", back: "unit8.html",
 v1: { parts: [
  { title: "No calculator", std: "NC.8.G.2–4", calc: false, qs: [
-  { id: "u8a1", std: "NC.8.G.3", text: "Point (3, −5) is reflected across the " + I("y") + "-axis. What are the coordinates of its image?",
+  { id: "u8a1", fig: function () { return (function () { var g = new H.Grid(-6, 6, -6, 6, { step: 2 }); return g.svg(g.dot([3, -5]) + g.lab([3, -5], "(3, −5)", 0, 18), "Point (3, −5) on a coordinate grid"); })(); }, std: "NC.8.G.3", text: "Point (3, −5) is reflected across the " + I("y") + "-axis. What are the coordinates of its image?",
     hint: "Across the y-axis, the point flips left and right. Which number changes sign?",
     opts: [{ h: "(−3, −5)", ok: 1 },
            { h: "(−5, 3)", why: "A reflection does not swap x and y. Across the y-axis, only x changes sign." },
@@ -21,7 +21,7 @@ v1: { parts: [
     ok: "P is (2, 3). 90° clockwise: (x, y) → (y, −x). P′ = (3, −2).",
     steps: ["Read P from the graph: (2, 3).", "90° clockwise rule: (x, y) → (y, −x).", "(2, 3) → (3, −2)."],
     mist: "Using the counterclockwise rule (−y, x)." },
-  { id: "u8a3", std: "NC.8.G.3", text: "Point (8, −6) is dilated with respect to the origin by a scale factor of " + SF(1, 2) + ". What are the coordinates of the image?",
+  { id: "u8a3", fig: function () { return (function () { var g = new H.Grid(-8, 8, -8, 8, { step: 2 }); return g.svg(g.dot([8, -6]) + g.lab([8, -6], "(8, −6)", -8, 18), "Point (8, −6) on a coordinate grid"); })(); }, std: "NC.8.G.3", text: "Point (8, −6) is dilated with respect to the origin by a scale factor of " + SF(1, 2) + ". What are the coordinates of the image?",
     hint: "Multiply both coordinates by the scale factor.",
     opts: [{ h: "(16, −12)", why: "You multiplied by 2. The scale factor is " + SF(1, 2) + ", so the point moves closer." },
            { h: "(6, −8)", why: "You switched the numbers. Multiply each one by " + SF(1, 2) + "." },
@@ -52,7 +52,7 @@ v1: { parts: [
     ok: "Move A″ up 3 to (−1, 2). (1, 2) → (−1, 2) is a reflection across the y-axis. Check B and C too.",
     steps: ["Undo the second move: A″(−1, −1) up 3 is (−1, 2).", "So the first move took A(1, 2) to (−1, 2): only x changed sign.", "That is a reflection across the y-axis.", "Check B: (4, 2) → (−4, 2) → (−4, −1) ✓. C: (1, 5) → (−1, 5) → (−1, 2) ✓"],
     mist: "Testing only one point. Check every vertex." },
-  { id: "u8a7", std: "NC.8.G.3", type: "num", text: "Point (−4, 7) is translated 6 units to the right and 9 units down. What is the " + I("y") + "-coordinate of the image?",
+  { id: "u8a7", fig: function () { return (function () { var g = new H.Grid(-6, 6, -6, 8, { step: 2 }); return g.svg(g.dot([-4, 7]) + g.lab([-4, 7], "(−4, 7)", 0, -10), "Point (−4, 7) on a coordinate grid"); })(); }, std: "NC.8.G.3", type: "num", text: "Point (−4, 7) is translated 6 units to the right and 9 units down. What is the " + I("y") + "-coordinate of the image?",
     hint: "Right and left change x. Up and down change y. What is 7 − 9?",
     ans: -2, pre: I("y") + " =",
     wrong: function (v) { if (v === 2) return "2 is the new x-coordinate (−4 + 6). The question asks for y."; if (v === 16) return "Down means subtract: 7 − 9.";
@@ -60,20 +60,20 @@ v1: { parts: [
     ok: "7 − 9 = −2. (The image is (2, −2).)" }
  ] },
  { title: "Calculator allowed", std: "NC.8.G.4", calc: true, qs: [
-  { id: "u8a8", std: "NC.8.G.4", text: "A rectangle is 4 inches wide and 6 inches long. It is dilated by a scale factor of 2.5. What are the dimensions of the image?",
+  { id: "u8a8", fig: function () { return (function () { var g = new H.Grid(0, 7, 0, 5, { step: 1 }); return g.svg(g.poly([[0, 0], [6, 0], [6, 4], [0, 4]], H.C.navy, true) + g.lab([3, 0], "6 in", 0, 18) + g.lab([6, 2], "4 in", 24, 4), "A rectangle 6 inches long and 4 inches wide"); })(); }, std: "NC.8.G.4", text: "A rectangle is 4 inches wide and 6 inches long. It is dilated by a scale factor of 2.5. What are the dimensions of the image?",
     hint: "Multiply each side length by the scale factor.",
     opts: [{ h: "1.6 inches by 2.4 inches", why: "You divided by 2.5. A scale factor more than 1 makes it bigger: multiply." },
            { h: "6.5 inches by 8.5 inches", why: "You added 2.5. Multiply by it instead." },
            { h: "10 inches by 15 inches", ok: 1 },
            { h: "16 inches by 36 inches", why: "You squared each side. Multiply each side by 2.5." }],
     ok: "4 × 2.5 = 10 and 6 × 2.5 = 15. The image is 10 inches by 15 inches." },
-  { id: "u8a9", std: "NC.8.G.4", type: "num", text: "A triangle has side lengths of 6, 8 and 10 centimeters. It is dilated to form a similar triangle whose longest side is 25 centimeters. What is the scale factor of the dilation?",
+  { id: "u8a9", fig: function () { return H.rtri(6, 8, "6 cm", "8 cm", "10 cm", "Right triangle with sides 6, 8 and 10 centimeters."); }, std: "NC.8.G.4", type: "num", text: "A triangle has side lengths of 6, 8 and 10 centimeters. It is dilated to form a similar triangle whose longest side is 25 centimeters. What is the scale factor of the dilation?",
     hint: "Match the longest side to the longest side. New ÷ old.",
     ans: 2.5,
     wrong: function (v) { if (v === 15) return "15 is 25 − 10. A scale factor multiplies, so divide: 25 ÷ 10."; if (Math.abs(v - 0.4) < 1e-9) return "You divided old ÷ new. Use new ÷ old: 25 ÷ 10.";
       if (Math.abs(v - 25 / 6) < 0.01 || Math.abs(v - 25 / 8) < 0.01) return "Use the longest side of the first triangle (10) to match the 25."; return "Scale factor = new ÷ old = 25 ÷ 10."; },
     ok: "Longest side to longest side: 25 ÷ 10 = 2.5." },
-  { id: "u8a10", std: "NC.8.G.4", type: "num", text: "A square has vertices (1, 1), (3, 1), (3, 3) and (1, 3). It is dilated with respect to the origin by a scale factor of 3. What is the area, in square units, of the image?",
+  { id: "u8a10", fig: function () { return (function () { var g = new H.Grid(0, 10, 0, 10, { step: 2 }); return g.svg(g.poly([[1, 1], [3, 1], [3, 3], [1, 3]], H.C.navy, true) + g.lab([2, 3], "square", 0, -8), "A square with corners (1, 1), (3, 1), (3, 3) and (1, 3) on a grid from 0 to 10"); })(); }, std: "NC.8.G.4", type: "num", text: "A square has vertices (1, 1), (3, 1), (3, 3) and (1, 3). It is dilated with respect to the origin by a scale factor of 3. What is the area, in square units, of the image?",
     hint: "Multiply every coordinate by 3. How long is a side of the new square?",
     ans: 36, post: "square units",
     wrong: function (v) { if (v === 12) return "12 is 4 × 3. The area does not grow by 3. Find the new side length first."; if (v === 6) return "6 is the new side length. Area = side × side.";
@@ -85,10 +85,10 @@ v1: { parts: [
 ] },
 v2: { parts: [
  { title: "Read the box, then choose A, B or C", std: "NC.8.G.2–4", qs: [
-  { id: "u8b1", std: "NC.8.G.3", box: "A translation slides a figure.", text: "Point (2, 3) slides 4 units to the right. Where does it land?",
+  { id: "u8b1", fig: function () { return (function () { var g = new H.Grid(-1, 8, -1, 5, { step: 1 }); return g.svg(g.dot([2, 3]) + g.lab([2, 3], "(2, 3)", 0, -10), "Point (2, 3) on a coordinate grid"); })(); }, std: "NC.8.G.3", box: "A translation slides a figure.", text: "Point (2, 3) slides 4 units to the right. Where does it land?",
     opts: [{ h: "(−2, 3)", why: "That moved left. Right means add to x: 2 + 4." }, { h: "(6, 3)", ok: 1 }, { h: "(2, 7)", why: "That moved up. Right changes x, not y." }],
     ok: "Right 4: add 4 to x. (2 + 4, 3) = (6, 3)." },
-  { id: "u8b2", std: "NC.8.G.3", box: "A reflection flips a figure. Across the " + I("x") + "-axis, change the sign of " + I("y") + ".", text: "Reflect (4, 2) across the " + I("x") + "-axis.",
+  { id: "u8b2", fig: function () { return (function () { var g = new H.Grid(-1, 6, -4, 4, { step: 1 }); return g.svg(g.dot([4, 2]) + g.lab([4, 2], "(4, 2)", 0, -10), "Point (4, 2) on a coordinate grid"); })(); }, std: "NC.8.G.3", box: "A reflection flips a figure. Across the " + I("x") + "-axis, change the sign of " + I("y") + ".", text: "Reflect (4, 2) across the " + I("x") + "-axis.",
     opts: [{ h: "(4, −2)", ok: 1 }, { h: "(2, 4)", why: "Don't swap the numbers. Change the sign of y." }, { h: "(−4, 2)", why: "That changes x. Across the x-axis, change y." }],
     ok: "Change the sign of y: (4, 2) → (4, −2)." },
   { id: "u8b3", std: "NC.8.G.2", box: "There are three ways to move a figure: slide, flip and turn.", text: "Which transformation turns a figure around a point?",
@@ -107,10 +107,10 @@ v2: { parts: [
   { id: "u8b7", std: "NC.8.G.4", box: "Similar figures have the same shape. They can be different sizes.", text: "A dilation always makes a figure that is …",
     opts: [{ h: "a different shape", why: "A dilation keeps the shape. Only the size changes." }, { h: "similar", ok: 1 }, { h: "the same size", why: "A dilation usually changes the size." }],
     ok: "A dilation keeps the shape, so the image is always similar." },
-  { id: "u8b8", std: "NC.8.G.3", box: "Across the " + I("y") + "-axis, change the sign of " + I("x") + ".", text: "Reflect (−3, 5) across the " + I("y") + "-axis.",
+  { id: "u8b8", fig: function () { return (function () { var g = new H.Grid(-5, 5, -1, 6, { step: 1 }); return g.svg(g.dot([-3, 5]) + g.lab([-3, 5], "(−3, 5)", 0, -10), "Point (−3, 5) on a coordinate grid"); })(); }, std: "NC.8.G.3", box: "Across the " + I("y") + "-axis, change the sign of " + I("x") + ".", text: "Reflect (−3, 5) across the " + I("y") + "-axis.",
     opts: [{ h: "(−3, −5)", why: "That changes y. Across the y-axis, change x." }, { h: "(5, −3)", why: "Don't swap the numbers. Change the sign of x." }, { h: "(3, 5)", ok: 1 }],
     ok: "Change the sign of x: (−3, 5) → (3, 5)." },
-  { id: "u8b9", std: "NC.8.G.3", box: "A 180° rotation changes the sign of both numbers.", text: "Rotate (2, −6) by 180° about the origin.",
+  { id: "u8b9", fig: function () { return (function () { var g = new H.Grid(-7, 7, -7, 7, { step: 2 }); return g.svg(g.dot([2, -6]) + g.lab([2, -6], "(2, −6)", 0, 18), "Point (2, −6) on a coordinate grid"); })(); }, std: "NC.8.G.3", box: "A 180° rotation changes the sign of both numbers.", text: "Rotate (2, −6) by 180° about the origin.",
     opts: [{ h: "(−2, 6)", ok: 1 }, { h: "(−6, 2)", why: "Don't swap the numbers. Change both signs." }, { h: "(2, 6)", why: "That changes only y. A 180° turn changes both signs." }],
     ok: "Change both signs: (2, −6) → (−2, 6)." },
   { id: "u8b10", std: "NC.8.G.4", box: "A scale factor of " + SF(1, 2) + " makes a figure smaller.", text: "A side is 10 units long. The scale factor is " + SF(1, 2) + ". How long is the new side?",
