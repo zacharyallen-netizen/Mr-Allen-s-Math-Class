@@ -171,7 +171,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unit {n} Quick Check — Mr. Allen's Math Class</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="screener/screener.css?v={V}">
 <!-- Built by _build/screener/make.py (do not edit by hand). -->

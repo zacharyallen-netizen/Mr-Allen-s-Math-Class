@@ -52,7 +52,7 @@
   if (!document.querySelector('link[data-site-fonts]')) {
     var f = document.createElement("link");
     f.rel = "stylesheet"; f.setAttribute("data-site-fonts", "");
-    f.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap";
+    f.href = root + "fonts/fonts.css";   // self-hosted fonts (Dec 13, 2026)
     document.head.appendChild(f);
   }
 

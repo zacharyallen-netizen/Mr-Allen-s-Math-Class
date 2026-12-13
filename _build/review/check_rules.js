@@ -436,5 +436,12 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   for (const f of Object.keys(need)) { const s = rd(f); for (const id of need[f]) if (!new RegExp('\\{ id: "' + id + '", fig: function').test(s)) fail('O5', f, id + ' needs a fig'); }
 }
 
+{ // O6 (Dec 13, 2026): self-hosted fonts, no Google Fonts requests
+  const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const walk = (d, out) => { for (const f of fs.readdirSync(path.join(ROOT, d))) { const p = d ? d + '/' + f : f; if (/^(\.git|node_modules)$/.test(f)) continue; const st = fs.statSync(path.join(ROOT, p)); if (st.isDirectory()) walk(p, out); else if (/\.(html|js|css|py)$/.test(f)) out.push(p); } return out; };
+  for (const f of walk('', [])) { if (/_build\/review\/|check_page\.py|check_v2\.py/.test(f)) continue; if (/fonts\.g(oogleapis|static)\.com/.test(rd(f))) fail('O6', f, 'still loads Google Fonts'); }
+  if (!fs.existsSync(path.join(ROOT, 'fonts/fonts.css')) || !/font-family:"Inter"/.test(rd('fonts/fonts.css'))) fail('O6', 'fonts/fonts.css', 'missing');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');

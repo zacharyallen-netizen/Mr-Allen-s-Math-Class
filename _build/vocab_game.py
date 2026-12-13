@@ -33,7 +33,7 @@ PAGE = r'''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vocab Flashcards &amp; Blitz — 8th Grade Math</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="../site.css">
 <style>
 :root{--navy:#1E2D4F;--gold:#FFC107;--gold2:#E0A800;--off:#F7F7F4;--green:#15803D;--red:#B42318;--muted:#5B6475}

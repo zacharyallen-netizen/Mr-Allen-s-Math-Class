@@ -17,7 +17,7 @@ UNITS = [
     (7, 'Statistics', 'Scatter plots, lines of best fit, and two-way tables.', 'NC.8.SP.1–4'),
     (8, 'Transformations', 'Slides, flips, turns, and dilations on the coordinate plane.', 'NC.8.G.2–4'),
 ]
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">'
+FONTS = '<link href="../fonts/fonts.css" rel="stylesheet">'
 
 
 def pdf(n, kind, key=False):

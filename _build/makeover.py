@@ -4,8 +4,7 @@ headings/labels. Text, links and order of content are left exactly as they are.
 Usage: python3 makeover.py <site_root> <page> [<page> ...]   (pages relative to site_root)"""
 import io, re, os, sys
 EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍⃣]+')
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700'
-         '&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">')
+FONTS = ('<link href="../fonts/fonts.css" rel="stylesheet">')
 
 def strip_emoji_in(h, tag_re):
     def fix(m):

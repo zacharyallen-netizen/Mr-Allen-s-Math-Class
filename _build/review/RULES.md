@@ -241,3 +241,6 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **O5. A picture on every geometry item.** Unit EOG Practice items about angles, triangles, distance on a grid, transformations of a
   point or figure, and solids carry a `fig` drawn from the item's own numbers (never labeling the value asked for). Conceptual items
   (definitions, "which transformation keeps the size") stay text-only so the sets are not overwhelming. Check: `check_rules.js` O5.
+- **O6. Fonts are served from this site.** `fonts/fonts.css` (+ woff2 files, OFL/Apache licensed) replaces every Google Fonts link,
+  so no page sends a student's request to Google. Builders write `../fonts/fonts.css`; `brand.css` imports it; `site-bar.js` adds it.
+  Check: `check_rules.js` O6 (no `fonts.googleapis.com` / `fonts.gstatic.com` in any page, script, style or builder).
