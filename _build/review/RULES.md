@@ -231,3 +231,6 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **O2. 8th grade / Math 1 only.** No 5th or 7th grade pages, builders or switches on this site (Zach, Dec 13, 2026). The 7th grade
   draft lives in its own repo `zacharyallen-netizen/7th-Grade-Math`; the 5th grade Class Cup lives only in Ms. Tesnar's repo.
   Check: `check_rules.js` O2.
+- **O3. Stacked fractions on screen.** No typed `3/4` or `5 1/2` in a tap choice, an answer line or a feedback note: choices and notes are
+  drawn with `TapAnswers.fill/fmt` (tap-answers.js; homework, practice-engine, notes-practice, notes-flow use it) and the Read button says
+  "a over b" / "5 and 1 over 2". Typed answer boxes still accept `3/4` as input. Check: `check_rules.js` O3.

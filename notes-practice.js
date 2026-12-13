@@ -152,7 +152,7 @@
       }
       if (choices) {
         choices.split('|').forEach(function (c) {
-          var b = document.createElement('button'); b.type = 'button'; b.className = 'np-ch'; b.textContent = c;
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'np-ch'; if (window.TapAnswers && TapAnswers.fill) TapAnswers.fill(b, c); else b.textContent = c;
           b.onclick = function () {
             if (done) return;
             if (same(c, ans)) { b.classList.add('ok'); rec(true); solved(true, tries ? '✓ Yes, that\'s it.' : '✓ Correct!'); }

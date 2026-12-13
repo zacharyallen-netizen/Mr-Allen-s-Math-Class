@@ -68,7 +68,7 @@ def shell(n, title, mode, preview=True):   # Dec 11, 2026: PATH mode for every u
 <p class="pr-row pr-links">Printable copies: <a href="skills/pdf/{pdf(n, kind)}">{what} (PDF)</a><a href="skills/pdf/{pdf(n, kind, True)}">Answer key (PDF)</a></p>
 </div>
 </div>
-<script src="../student-fx.js?v=20261118a"></script>
+<script src="../student-fx.js?v=20261213a"></script>
 </body>
 </html>
 '''

@@ -123,6 +123,7 @@
 <script src="homework/crops.js?v=20261110a"></script>
 <script src="homework/check.js?v=20261111e"></script>
 <script src="homework/choices.js?v=20261112b"></script><script src="homework/help.js?v=20261112b"></script>
+<script src="tap-answers.js?v=20261213a"></script>
 <script src="homework-check.js?v=20261111d"></script>
 <script src="homework-graph.js?v=20261111d"></script>
 <script src="../tracker-config.js"></script>
@@ -197,7 +198,7 @@
     if (mc && mc.q) { var qs = document.createElement('span'); qs.className = 'mcq'; qs.textContent = mc.q; lab.insertBefore(qs, row); if (lab.firstChild.nodeType === 3 && perProb) lab.removeChild(lab.firstChild); }
     if (!has) { var nt = document.createElement('span'); nt.className = 'hwnote'; nt.textContent = 'Mr. Allen checks this one.'; lab.appendChild(nt); return; }
     var fb = document.createElement('div'); fb.className = 'hwfb'; fb.setAttribute('role', 'status'); fb.setAttribute('aria-live', 'polite'); lab.appendChild(fb);
-    function show(cls, t){ fb.className = 'hwfb ' + cls; fb.textContent = t; inp.classList.toggle('right', cls === 'ok'); }
+    function show(cls, t){ fb.className = 'hwfb ' + cls; if (window.TapAnswers && TapAnswers.fill) TapAnswers.fill(fb, t); else fb.textContent = t; inp.classList.toggle('right', cls === 'ok'); }
     var hintText = HWCheck.hint ? HWCheck.hint(h.id, num) : '', hbox = null;
     if (hintText) { var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'hinthw'; hb.textContent = '💡 Hint'; hb.setAttribute('aria-expanded', 'false');
       hbox = document.createElement('div'); hbox.className = 'hwhint'; hbox.hidden = true; hbox.textContent = 'Hint: ' + hintText; hbox.setAttribute('role', 'status');
@@ -228,7 +229,7 @@
       for (var ci = 0; ci < k; ci++) (function(L){
         var b = document.createElement('button'); b.type = 'button'; b.className = 'mcbtn'; b.setAttribute('data-v', L); var c0 = raw(L);
         if (c0 && c0.g && window.HWGraph) { b.innerHTML = '<span class="gl">' + L + '</span>' + HWGraph.svg(c0.g); if (c0.t) { var gt = document.createElement('span'); gt.className = 'gt'; gt.textContent = c0.t; b.appendChild(gt); } b.setAttribute('aria-label', 'Graph ' + L + (c0.t ? ': ' + c0.t : '')); }
-        else { b.textContent = one(L); b.setAttribute('aria-label', (list ? '' : 'Choice ') + one(L)); }
+        else { if (window.TapAnswers && TapAnswers.fill) TapAnswers.fill(b, one(L)); else b.textContent = one(L); b.setAttribute('aria-label', (list ? '' : 'Choice ') + one(L)); }
         b.addEventListener('click', function(e){ e.preventDefault(); inp.classList.remove('blank');
           if (multi) { var cur = inp.value.split('').filter(function(x){ return x !== L; }); if (cur.length === inp.value.length) cur.push(L); inp.value = cur.sort().join(''); fb.className = 'hwfb'; fb.textContent = ''; paint(); }
           else { inp.value = L; judge(false); }

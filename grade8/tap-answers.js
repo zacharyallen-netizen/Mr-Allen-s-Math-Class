@@ -251,9 +251,24 @@
     }
     return fallback || miss(ans, q);
   }
+
+  /* Stacked fractions on screen (Dec 13, 2026, site review N1: no typed "3/4" or "5 1/2" in a choice or a note).
+     fmt(text) → HTML: "5 1/2" → 5 ½ stacked, "11/2", "−7/3", "√2/2", "1/x³", "b²/(9a⁴)" stacked, "(3/4)x" → ¾x (no parentheses).
+     The text itself (data-t, rightOf, the sheet) never changes; only what is drawn. fill(el, text) draws it into an element. */
+  function escH(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function stack(sg, a, b) { return (sg ? '−' : '') + '<span class="ta-fr"><span>' + a + '</span><span>' + b + '</span></span>'; }
+  function fmt(text) {
+    var h = escH(text);
+    h = h.replace(/(^|[^\w.\/])(−|-)?(\d+) (\d+)\/(\d+)(?![\w\/])/g, function (m, pre, sg, w, a, b) { return pre + (sg ? '−' : '') + w + '<span class="ta-mx"></span>' + stack('', a, b); });
+    h = h.replace(/\((−|-)?(\d+)\/(\d+)\)(?=[a-zπ√(])/g, function (m, sg, a, b) { return stack(sg, a, b); });
+    h = h.replace(/(^|[^\w.\/)²³⁴])(−|-)?(√\d+|π|\d+|[a-z][²³⁴]?)\s?\/\s?(\(?(?:\d+[a-zπ]?[²³⁴]?|[a-zπ][²³⁴]?)\)?)(?![\w\/])/g, function (m, pre, sg, a, b) { return pre + stack(sg, a, b.replace(/^\(|\)$/g, '')); });
+    return h;
+  }
+  function fill(el, text) { css(); el.innerHTML = fmt(text); return el; }
   function css() { if (document.getElementById('ta-css')) return; var s = document.createElement('style'); s.id = 'ta-css';
     s.textContent = '.ta-hid{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;padding:0!important;border:0!important;margin:0!important;min-width:0!important}' +
       '.ta-row{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%;margin:2px 0}.ta-row.col{flex-direction:column}' +
+      '.ta-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.88em;margin:0 .12em;font-family:"JetBrains Mono",Inter,system-ui,sans-serif}.ta-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .18em .06em}.ta-fr>span:last-child{padding:.06em .18em 0}.ta-mx{display:inline-block;width:.12em}' +
       '.ta-btn{font:600 16px/1.35 Inter,system-ui,sans-serif;background:#fff;color:#1E2D4F;border:1.5px solid #B9C0D0;border-radius:9px;padding:9px 16px;min-height:46px;min-width:56px;cursor:pointer;text-align:center}.ta-row.col .ta-btn{text-align:left}' +
       '.ta-btn:hover{border-color:#1E2D4F}.ta-btn.sel{border-color:#1E2D4F;box-shadow:inset 0 0 0 1.5px #1E2D4F}.ta-btn.ok{border-color:#15803D;background:#F0FAF3;color:#14532D;box-shadow:inset 0 0 0 1.5px #15803D}.ta-btn.no{border-color:#E4A8A1;background:#FEF3F2;color:#8A2A1F;box-shadow:none}' +
       '.ta-btn[disabled]{cursor:default;opacity:.85}.ta-tip{flex:1 1 100%;font:600 14px Inter,system-ui,sans-serif;color:#8A5A00}' +
@@ -265,7 +280,7 @@
     o = o || {}; css(); if (inp.dataset.taMounted) return null; inp.dataset.taMounted = '1';
     var row = document.createElement('span'); row.className = 'ta-row' + (list.some(function (t) { return t.length > 18; }) ? ' col' : ''); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Answer choices');
     var btns = [], picked = '', locked = false, tip = document.createElement('span'); tip.className = 'ta-tip'; tip.hidden = true;
-    list.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ta-btn'; b.textContent = t; b.setAttribute('data-t', t);
+    list.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ta-btn'; fill(b, t); b.setAttribute('data-t', t);
       b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (locked) return; picked = t; tip.hidden = true; btns.forEach(function (x) { x.classList.toggle('sel', x === b); });
         inp.value = t; try { delete inp.dataset.swFilled; } catch (x) {} if (o.onPick) o.onPick(t, b); });
       row.appendChild(b); btns.push(b); });
@@ -279,9 +294,9 @@
   /* a small yellow note under a problem: the mistake that was made, or a hint. box = where to put it; kind = 'why' | 'hint' */
   function note(box, text, kind) { css(); if (!box) return null; var n = box.querySelector(':scope > .ta-why.' + kind); if (!text) { if (n) n.remove(); return null; }
     if (!n) { n = document.createElement('div'); n.className = 'ta-why ' + kind; n.setAttribute('role', 'status'); box.appendChild(n); }
-    n.innerHTML = ''; var b = document.createElement('b'); b.textContent = kind === 'hint' ? 'Hint: ' : 'Look closer: '; n.appendChild(b); n.appendChild(document.createTextNode(text)); return n; }
+    n.innerHTML = ''; var b = document.createElement('b'); b.textContent = kind === 'hint' ? 'Hint: ' : 'Look closer: '; n.appendChild(b); var sp = document.createElement('span'); fill(sp, text); n.appendChild(sp); return n; }
   /* a Hint button that shows its hint in a yellow note under the problem */
   function hintButton(box, text) { css(); var b = document.createElement('button'); b.type = 'button'; b.className = 'ta-hintbtn'; b.textContent = '💡 Hint';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var has = box.querySelector(':scope > .ta-why.hint'); note(box, has ? '' : text, 'hint'); }); return b; }
-  window.TapAnswers = { choices: choices, mount: mount, plain: plain, isNumber: isNumber, rightOf: rightOf, why: why, hint: hint, miss: miss, numWhy: numWhy, note: note, hintButton: hintButton };
+  window.TapAnswers = { choices: choices, mount: mount, plain: plain, isNumber: isNumber, rightOf: rightOf, why: why, hint: hint, miss: miss, numWhy: numWhy, note: note, hintButton: hintButton, fmt: fmt, fill: fill };
 })();

@@ -150,7 +150,7 @@
     var fb = card.querySelector('.pr-fb'), inp = card.querySelector('.pr-in');
     if (b.classList.contains('pr-hint')) { card.querySelector('.pr-hintbox').hidden = false; return; }
     if (b.classList.contains('pr-show')) {
-      fb.className = 'pr-fb show'; fb.innerHTML = 'Answer: <b>' + p.ans + '</b>';
+      fb.className = 'pr-fb show'; fb.innerHTML = 'Answer: <b>' + (window.TapAnswers && TapAnswers.fmt ? TapAnswers.fmt(p.ans) : p.ans) + '</b>';
       if (TAP[card.id] && TAP[card.id].ui) { TAP[card.id].ui.mark(TAP[card.id].right, true); TAP[card.id].ui.lock(); }
       card.classList.add('shown'); b.hidden = true; answered();
       try { if (window.ScoreSend) ScoreSend.revealed(); } catch (x) {}
@@ -175,7 +175,7 @@
       var hbx = card.querySelector('.pr-hintbox'), opened = false; if (tries >= 2 && hbx && hbx.hidden) { hbx.hidden = false; opened = true; }   // no loops: the 2nd miss opens the hint
       var swb = card.querySelector('.sw-open');
       fb.className = 'pr-fb no'; fb.textContent = (again ? 'You tried this same answer before. ' : '') + (tries === 1 ? 'Not yet. ' : 'Still not it. ') + (wy || 'Check your work and try again.') +
-        (tries === 1 ? '' : (opened ? ' The hint is open below. Read it, then try again.' : hbx ? ' Read the hint again.' : '') + (swb ? ' The step by step button walks you through it.' : '') + (tries >= 3 ? ' If you are stuck, press Show answer and study it.' : ' You have one more try.'));
+        (tries === 1 ? '' : (opened ? ' The hint is open below. Read it, then try again.' : hbx ? ' Read the hint again.' : '') + (swb ? ' The step by step button walks you through it.' : '') + (tries >= 3 ? ' If you are stuck, press Show answer and study it.' : ' You have one more try.')); if (window.TapAnswers && TapAnswers.fmt) fb.innerHTML = TapAnswers.fmt(fb.textContent);
       if (tries >= 3) card.querySelector('.pr-show').hidden = false;
       if (!tap) inp.select();
     }

@@ -161,7 +161,7 @@
   /* ---------- read aloud (Chromebook voice; says math in words) ---------- */
   var RSEL = '.pr-card,.q-card,div.qc,div.q,section.q,#cards > .card,div.np-q,div.chk,div.tw',
       RSKIP = '.fx-read,.fb,.pr-fb,.np-fb,.chk-fb,.qfb,.sw-host,.hint,.pr-hintbox,.pr-how,.np-sol,.xwrap,.reveal,.whyall,.talk,.tag,.stdtag,.np-lv,.pr-lv,.np-type,.badge,.fx-std,.btnrow,.sanote,.oat-top,.oat-bot,script,style,noscript,input,select,textarea',
-      CHOICE = /(^|\s)(opt|ob|np-ch|choice|sa-btn|mc-opt)(\s|$)/;
+      CHOICE = /(^|\s)(opt|ob|np-ch|choice|sa-btn|mc-opt|ta-btn|mcbtn)(\s|$)/;   // Dec 13, 2026: tap choices are read too (stacked fractions say "a over b")
   var SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−' };
   function pw(e) { e = String(e).trim().replace(/^[−-]\s*/, 'negative '); return e === '2' ? ' squared ' : e === '3' ? ' cubed ' : ' to the power of ' + e + ' '; }
   function walk(n, root) {
@@ -175,7 +175,8 @@
     if (tag === 'SUP') return pw(n.textContent);
     if (tag === 'SUB') return ' sub ' + n.textContent + ' ';
     if (tag === 'BR') return '. ';
-    if (/(^|\s)sf(\s|$)/.test(cls) && n.children.length === 2) { var nm = function (k) { return walk(n.children[k], n.children[k]).replace(/[.\s]+$/, '').trim(); }; return ' ' + nm(0) + ' over ' + nm(1) + ' '; }
+    if (/(^|\s)ta-mx(\s|$)/.test(cls)) return ' and ';   // mixed number: 5 and one half
+    if (/(^|\s)(sf|ta-fr)(\s|$)/.test(cls) && n.children.length === 2) { var nm = function (k) { return walk(n.children[k], n.children[k]).replace(/[.\s]+$/, '').trim(); }; return ' ' + nm(0) + ' over ' + nm(1) + ' '; }
     if (/(^|\s)let(\s|$)/.test(cls)) return ' ' + n.textContent.trim() + ': ';
     if (tag === 'TR') return [].map.call(n.children, function (c) { return walk(c, c).trim(); }).filter(Boolean).join(', ') + '. ';
     var out = ''; for (var c = n.firstChild; c; c = c.nextSibling) out += walk(c, root);

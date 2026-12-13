@@ -1,6 +1,6 @@
 /* loads student-fx.js (flash, sounds, matching buttons) once per page */
 (function () { try { if (window.FX || document.getElementById('fx-js')) return; var s = document.createElement('script'); s.id = 'fx-js';
-  s.src = new URL('student-fx.js?v=20261118a', document.currentScript.src).href; document.head.appendChild(s); } catch (e) {} })();
+  s.src = new URL('student-fx.js?v=20261213a', document.currentScript.src).href; document.head.appendChild(s); } catch (e) {} })();
 /* notes-flow.js — Interactive Notes, one section at a time + "try a similar one" (Nov 2026).
 
    1) ONE SECTION AT A TIME
@@ -183,7 +183,7 @@
     }
     if (tw.choices) {
       tw.choices.forEach(function (c) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'np-ch'; b.innerHTML = c;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'np-ch'; b.innerHTML = (window.TapAnswers && TapAnswers.fmt && !/</.test(c)) ? TapAnswers.fmt(c) : c;
         b.onclick = function () { if (done) return; var ok = same(b.textContent, answers[0]); b.classList.add(ok ? 'ok' : 'no'); finish(ok, b.textContent); };
         row.appendChild(b);
       });

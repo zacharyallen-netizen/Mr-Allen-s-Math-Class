@@ -403,5 +403,15 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (/grade7\/|grade5\/|SITE_G7|TRACKER_CONFIG_7|thisUnit7|[?&]g=7\b/.test(rd(f))) fail('O2', f, 'still refers to the 7th or 5th grade site');
 }
 
+{ // O3 (Dec 13, 2026): stacked fractions in tap choices and notes
+  const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const ta = rd('grade8/tap-answers.js');
+  if (!/function fmt\(text\)/.test(ta) || !/fill\(b, t\)/.test(ta) || !/fmt: fmt, fill: fill/.test(ta)) fail('O3', 'grade8/tap-answers.js', 'needs fmt/fill and must draw every choice with fill');
+  if (!/TapAnswers\.fill\(b, one\(L\)\)/.test(rd('grade8/homework_turn_in.html'))) fail('O3', 'homework_turn_in.html', 'choice buttons must be drawn with TapAnswers.fill');
+  if (!/TapAnswers\.fill\(b, c\)/.test(rd('notes-practice.js'))) fail('O3', 'notes-practice.js', 'np choices must be drawn with TapAnswers.fill');
+  if (!/TapAnswers\.fmt\(c\)/.test(rd('notes-flow.js'))) fail('O3', 'notes-flow.js', 'twin choices must be drawn with TapAnswers.fmt');
+  if (!/\(sf\|ta-fr\)/.test(rd('student-fx.js')) || !/ta-btn\|mcbtn/.test(rd('student-fx.js'))) fail('O3', 'student-fx.js', 'Read must say stacked fractions and read tap choices');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');
