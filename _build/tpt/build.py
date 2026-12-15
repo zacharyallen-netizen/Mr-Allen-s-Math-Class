@@ -23,27 +23,28 @@ GF = 'https://fonts.goo' + 'gleapis.com/css2?family=Inter:wght@400;500;600;700;8
 
 UNITS = {
     1: dict(title='Unit 1 — Real Numbers', pages=['unit1-notes', 'unit1-practice-1', 'unit1-practice-2', 'unit1-pretest', 'unit1-eog', 'unit1-eog-v2', 'skill-builders-unit1', 'skill-builders-unit1-practice'],
-            games=['root-rocket', 'nitro-numbers', 'integer-knockout'], pdf=['Unit1_*']),
+            games=['Casino_Irrationale', 'root-rocket', 'nitro-numbers', 'integer-knockout', 'neon-integer-assault'], pdf=['Unit1_*', 'anchor-charts/Unit1_*', 'homework/HW_1.*']),
     2: dict(title='Unit 2 — Exponents & Scientific Notation', pages=['unit2-notes-exponents', 'unit2-notes-sci-notation', 'unit2-practice-exponents-1', 'unit2-practice-exponents-2', 'unit2-practice-sci-notation-1', 'unit2-practice-sci-notation-2', 'unit2-pretest-exponents', 'unit2-pretest-sci-notation', 'unit2-eog', 'unit2-eog-v2', 'skill-builders-unit2', 'skill-builders-unit2-practice'],
-            games=['neon-integer-assault'], pdf=['Unit2_*']),
+            games=['specimen-19', 'orion-7', 'exponent-dash', 'exponent-solitaire'], pdf=['Unit2_*', 'anchor-charts/Unit2_*', 'homework/HW_2.*']),
     3: dict(title='Unit 3 — Linear Equations & Inequalities', pages=['unit3-notes', 'unit3-practice-1', 'unit3-practice-2', 'unit3-pretest', 'unit3-eog', 'unit3-eog-v2', 'skill-builders-unit3', 'skill-builders-unit3-practice'],
-            games=['equation_master', 'neon-integer-assault', 'zero-pair-run'], pdf=['Unit3_*', 'anchor-charts/Unit3_*', 'homework/HW_3.*']),
+            games=['equation_master', 'zero-pair-run'], pdf=['Unit3_*', 'anchor-charts/Unit3_*', 'homework/HW_3.*']),
     4: dict(title='Unit 4 — Angles & Geometry', pages=['unit4-notes', 'unit4-practice-1', 'unit4-practice-2', 'unit4-pretest', 'unit4-eog', 'unit4-eog-v2', 'skill-builders-unit4', 'skill-builders-unit4-practice'],
-            games=['laser-vault', 'museum-of-angles'], pdf=['Unit4_*', 'anchor-charts/Unit4_*', 'homework/HW_4.*']),
+            games=['laser-vault', 'angle-pulse', 'museum-of-angles'], pdf=['Unit4_*', 'anchor-charts/Unit4_*', 'homework/HW_4.*']),
     5: dict(title='Unit 5 — Pythagorean Theorem', pages=['unit5-notes', 'unit5-practice-1', 'unit5-practice-2', 'unit5-pretest', 'unit5-eog', 'unit5-eog-v2', 'skill-builders-unit5', 'skill-builders-unit5-practice'],
-            games=['root-rocket'], pdf=['Unit5_*', 'anchor-charts/Unit5_*', 'homework/HW_5.*']),
-    6: dict(title='Unit 6 — Functions, Slope & Systems', pages=['unit6-notes', 'unit6-notes-slope', 'unit6-notes-slope-intercept', 'unit6-notes-tables-systems', 'unit6-practice-1', 'unit6-practice-slope-intercept', 'unit6-pretest', 'unit6-eog', 'unit6-eog-v2', 'skill-builders-unit6', 'skill-builders-unit6-practice'],
-            games=['drone_shortcut'], pdf=['Unit6_*', 'anchor-charts/Unit6_*', 'homework/HW_6.*']),
-    7: dict(title='Unit 7 — Data Analysis', pages=['unit7-notes', 'unit7-practice-1', 'unit7-practice-2', 'unit7-pretest', 'unit7-eog', 'unit7-eog-v2', 'skill-builders-unit7', 'skill-builders-unit7-practice'],
-            games=[], pdf=['Unit7_*', 'anchor-charts/Unit7_*', 'homework/HW_7.*']),
-    8: dict(title='Unit 8 — Transformations', pages=['unit8-notes', 'unit8-practice-1', 'unit8-practice-2', 'unit8-pretest', 'unit8-eog', 'unit8-eog-v2', 'skill-builders-unit8', 'skill-builders-unit8-practice'],
+            games=['drone_shortcut'], pdf=['Unit5_*', 'anchor-charts/Unit5_*', 'homework/HW_5.*']),
+    6: dict(title='Unit 6 — Functions, Slope & Systems', pages=['unit6-notes', 'unit6-notes-slope', 'unit6-notes-slope-intercept', 'unit6-notes-tables-systems', 'unit6-practice', 'unit6-practice-slope-intercept', 'unit6-practice-tables', 'unit6-review', 'unit6-pretest', 'unit6-eog', 'unit6-eog-v2', 'skill-builders-unit6', 'skill-builders-unit6-practice'],
+            games=['ufo_blaster', 'line_detective', 'linear_equation_art_studio'], pdf=['Unit6_*', 'anchor-charts/Unit6_*', 'homework/HW_6.*']),
+    7: dict(title='Unit 7 — Data Analysis', pages=['unit7-notes', 'unit7-practice-1', 'unit7-practice-2', 'unit7-practice', 'unit7-pretest', 'unit7-eog', 'unit7-eog-v2', 'skill-builders-unit7', 'skill-builders-unit7-practice'],
+            games=['trendline_lab'], pdf=['Unit7_*', 'anchor-charts/Unit7_*', 'homework/HW_7.*']),
+    8: dict(title='Unit 8 — Transformations', pages=['unit8-notes', 'unit8-practice-1', 'unit8-practice-2', 'unit8-practice', 'unit8-pretest', 'unit8-eog', 'unit8-eog-v2', 'skill-builders-unit8', 'skill-builders-unit8-practice'],
             games=['transformation-quest', 'museum-of-angles'], pdf=['Unit8_*', 'anchor-charts/Unit8_*', 'homework/HW_8.*']),
-    9: dict(title='Unit 9 — Volume', pages=['volume', 'unit9-practice-1', 'unit9-practice-2', 'unit9-pretest', 'unit9-eog', 'unit9-eog-v2'],
-            games=[], pdf=['Unit9_*', 'Volume*', 'homework/HW_9.*']),
+    9: dict(title='Unit 9 — Volume', pages=['volume', 'unit9-practice', 'unit9-pretest', 'unit9-eog', 'unit9-eog-v2'],
+            games=[], pdf=['Unit9_*', 'volume_*', 'anchor-charts/Unit9_*', 'homework/HW_9.*']),
 }
 LABELS = [  # (regex on page name, card title, group)
     (r'notes', 'Interactive Notes', 'Learn'), (r'^volume$', 'Interactive Notes', 'Learn'),
-    (r'practice-1', 'Unit Practice Problems 1', 'Practice'), (r'practice-2', 'Unit Practice Problems 2', 'Practice'),
+    (r'^unit\d-practice$', 'Unit Practice Problems', 'Practice'), (r'practice-tables', 'Tables Practice', 'Practice'), (r'unit6-review', 'Unit 6 Review', 'Practice'),
+    (r'^unit[78]-practice$', 'Extra Practice', 'Practice'), (r'practice-1', 'Unit Practice Problems 1', 'Practice'), (r'practice-2', 'Unit Practice Problems 2', 'Practice'),
     (r'practice-exponents-1', 'Exponent Rules — Practice 1', 'Practice'), (r'practice-exponents-2', 'Exponent Rules — Practice 2', 'Practice'),
     (r'practice-sci-notation-1', 'Scientific Notation — Practice 1', 'Practice'), (r'practice-sci-notation-2', 'Scientific Notation — Practice 2', 'Practice'),
     (r'practice-slope-intercept', 'Slope-Intercept Practice', 'Practice'), (r'notes-exponents', 'Interactive Notes — Exponent Rules', 'Learn'), (r'notes-sci-notation', 'Interactive Notes — Scientific Notation', 'Learn'),
@@ -52,9 +53,29 @@ LABELS = [  # (regex on page name, card title, group)
     (r'pretest', 'Pre-Test', 'Check'), (r'eog-v2', 'EOG Practice — Version 2', 'Check'), (r'eog$', 'EOG Practice', 'Check'),
     (r'skill-builders-unit\d$', 'Skill Builders — Mini-Lessons + Videos', 'Extra help'), (r'skill-builders-unit\d-practice', 'Skill Builders — Practice', 'Extra help'),
 ]
-GAME_TITLES = {'equation_master': 'Equation Master', 'neon-integer-assault': 'Neon Integer Assault', 'zero-pair-run': 'Tiles for Miles', 'root-rocket': 'Root Rocket',
-               'nitro-numbers': 'Nitro Numbers', 'integer-knockout': 'Integer Knockout', 'laser-vault': 'Laser Vault', 'museum-of-angles': 'Museum of Angles',
-               'drone_shortcut': 'Drone Shortcut', 'transformation-quest': 'Transformation Quest'}
+GAMES = {  # name: (title, unit label, one-line blurb for the listing)
+    'Casino_Irrationale': ('Casino Irrationale', 'Unit 1 · Real Numbers', 'Rational vs. irrational numbers: place your bets and sort the numbers.'),
+    'root-rocket': ('Root Rocket', 'Unit 1 · Square roots', 'Land the rocket at a square root: trap it between two perfect squares, then estimate to the tenth.'),
+    'nitro-numbers': ('Nitro Numbers', 'Fact fluency', 'Neon hover racer: steer through the gate with the right answer (times tables, integers, squares and roots).'),
+    'integer-knockout': ('Integer Knockout', 'Integer fluency', 'Arcade boxing: every punch is an integer answer; a coach explains the rule you missed.'),
+    'neon-integer-assault': ('Neon Integer Assault', 'Integer equations', 'Invaders and a number centipede: shoot the target that solves the equation.'),
+    'specimen-19': ('Specimen-19', 'Unit 2 · Scientific notation', 'Scientific-notation RPG: convert and compute through the lab.'),
+    'orion-7': ('Orion-7: The Anomaly', 'Unit 2 · Scientific notation', 'Sci-fi adventure: operations with scientific notation in deep space.'),
+    'exponent-dash': ('Target Dash (Exponent Rules)', 'Unit 2 · Exponents', 'Quick-fire exponent properties: product, quotient, power, zero and negative.'),
+    'exponent-solitaire': ('Exponent Solitaire', 'Unit 2 · Exponents', 'A solitaire-style challenge built around exponent rules.'),
+    'equation_master': ('Equation Master', 'Unit 3 · Equations', 'Solve equations step by step: pick the right move at each stage and defeat the beast.'),
+    'zero-pair-run': ('Tiles for Miles', 'Unit 3 · Equations', 'Pick the next flowchart step, then undo it on both sides.'),
+    'laser-vault': ('Laser Vault', 'Unit 4 · Angles', 'Break into a maze of laser-locked doors by finding angles (vertical, parallel lines, triangles).'),
+    'angle-pulse': ('Angle Pulse', 'Unit 4 · Angles', 'Angle relationships, parallel lines and transversals, triangle angle sums.'),
+    'museum-of-angles': ('Museum of Angles', 'Units 4 & 8 · Angles and transformations', 'A treasure hunt through a gallery of original art: find the angles hidden in each room.'),
+    'drone_shortcut': ('Drone Shortcut', 'Unit 5 · Pythagorean Theorem', 'Fly a delivery drone across the city: use a² + b² = c² to find the shortcut.'),
+    'ufo_blaster': ('UFO Blaster', 'Unit 6 · Slope-intercept', 'Slope-Intercept Defense: shoot the equations that match each graphed line.'),
+    'line_detective': ('Line Detective', 'Unit 6 · Slope-intercept', 'Graph the suspects, investigate the clues, and crack every slope-intercept case.'),
+    'linear_equation_art_studio': ('Linear Equation Art Studio', 'Unit 6 · Linear equations', 'Build artwork by entering equations in slope-intercept form.'),
+    'trendline_lab': ('Trendline Lab', 'Unit 7 · Data', 'Sort scatter plots, spot outliers, drag a line of best fit, and use it to predict.'),
+    'transformation-quest': ('Transformation Quest', 'Unit 8 · Transformations', 'Translations, reflections, rotations and dilations on the coordinate plane.'),
+}
+GAME_TITLES = {k: v[0] for k, v in GAMES.items()}
 # scripts that are the site's own plumbing and must NOT go into a pack (menu, ownership line, ticker, settings, site config)
 DROP = {'site-bar.js', 'side-nav.js', 'brand.js', 'copyright.js', 'ticker.js', 'site-settings.js', 'digit-helper.js', 'site-config.js', 'search-index.js', 'tracker-config.js', 'benchmark-config.js', 'fluency-config.js'}
 SEARCH_DIRS = [ROOT, G8, G8 / 'practice', G8 / 'skills', G8 / 'eog', G8 / 'twins', G8 / 'homework', G8 / 'screener']
@@ -308,6 +329,70 @@ outside server, no ads. Works on Chromebooks, laptops and phones.
 Made with AI assistance (the problems, feedback notes and games were written and checked with an AI tool).
 """
 
+GAME_README = """HOW TO SET UP THIS GAME (about 5 minutes, no coding)
+
+The game runs from YOUR OWN Google account. Every round a student finishes (score, right/wrong, minutes) lands
+in a Google Sheet that only you can open. No student accounts, no outside server, no ads.
+
+ 1. In Google Drive make a new, empty Google Sheet (for example "Math games — results").
+ 2. In the Sheet: Extensions → Apps Script. Delete the sample code in Code.gs.
+ 3. Open apps-script/Code.gs from this folder in a text editor, copy ALL of it, paste it into Code.gs. Save.
+ 4. For EACH .html file in apps-script/: press + (next to "Files") → HTML → type the file's name WITHOUT .html
+    (for example  equation_master ) → paste the whole file over the sample → Save.
+ 5. Pick the function  setup  in the toolbar dropdown and press Run. Approve the permission screens.
+ 6. Deploy → New deployment → type: Web app → Execute as: Me → Who has access: Anyone → Deploy. Copy the URL.
+ 7. Paste that URL into Google Classroom. Students type their name on the game's "Playing as" tag; results
+    appear on the Sheet's Arcade tab (and "Arcade by Student" / "Arcade by Game").
+
+More than one game in the same Sheet: paste each game's .html into the SAME script (step 4), then open
+  <web app URL>?p=<game file name>   for each one. The Sheet collects them all.
+
+Updating later: edit the file, then Deploy → Manage deployments → pencil → Version: New version → Deploy.
+"""
+
+def build_game(g, bundle=None):
+    title, unit_label, blurb = GAMES[g]
+    out = OUT / ('Game_' + g)
+    if out.exists(): shutil.rmtree(out)
+    (out / 'apps-script').mkdir(parents=True)
+    unit = dict(title=title + ' — ' + unit_label)
+    (out / 'apps-script' / (g + '.html')).write_text(build_page(g, unit, {g}, 'game'), encoding='utf8')
+    code = build_code_gs(unit).replace("String(p.p || 'index')", "String(p.p || " + json.dumps(g) + ")").replace("createHtmlOutputFromFile('index')", "createHtmlOutputFromFile(" + json.dumps(g) + ")")
+    (out / 'apps-script' / 'Code.gs').write_text(code, encoding='utf8')
+    (out / 'README.txt').write_text(GAME_README, encoding='utf8')
+    (out / 'LISTING.txt').write_text(f"""{title} — a math game that reports to your own Google Sheet ({unit_label}, 8th Grade Math)
+
+{blurb} Every question has a hint and names the mistake on a wrong answer. Scores and right/wrong per round go to a
+private Google Sheet that only you can open, with "by student" and "by game" tabs that fill in by themselves.
+
+Set-up takes about 5 minutes (paste into a Google Sheet's script, deploy, share the link in Google Classroom).
+No student accounts, no outside server, no ads. Works on Chromebooks, laptops and phones.
+
+Made with AI assistance (the problems, feedback and game were written and checked with an AI tool).
+""", encoding='utf8')
+    z = OUT / ('Game_' + g + '.zip')
+    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(out.rglob('*')):
+            if f.is_file(): zf.write(f, f.relative_to(OUT))
+    print(f'Game {g}: {z.stat().st_size // 1024} KB')
+
+def build_arcade():
+    out = OUT / 'Arcade_All_Games'
+    if out.exists(): shutil.rmtree(out)
+    (out / 'apps-script').mkdir(parents=True)
+    unit = dict(title='Math Arcade — every game')
+    games = [g for g in GAMES if (G8 / (g + '.html')).exists()]
+    for g in games: (out / 'apps-script' / (g + '.html')).write_text(build_page(g, unit, set(games), 'game'), encoding='utf8')
+    (out / 'apps-script' / 'index.html').write_text(hub(dict(title='Math Arcade — every game'), [], games), encoding='utf8')
+    (out / 'apps-script' / 'Code.gs').write_text(build_code_gs(unit), encoding='utf8')
+    (out / 'README.txt').write_text(GAME_README.replace('THIS GAME', 'THE ARCADE').replace("(for example  equation_master )", "(for example  equation_master ); include  index , the Arcade menu"), encoding='utf8')
+    (out / 'LISTING.txt').write_text('Math Arcade — ' + str(len(games)) + ' original math games (8th Grade Math) that report to your own Google Sheet\n\n' + '\n'.join('• ' + GAMES[g][0] + ' (' + GAMES[g][1] + '): ' + GAMES[g][2] for g in games) + '\n\nOne menu page links every game. Every question has a hint and names the mistake. Scores go to a private Google Sheet (by student, by game). Set-up about 10 minutes. No student accounts, no outside server, no ads.\n\nMade with AI assistance (the problems, feedback and games were written and checked with an AI tool).\n', encoding='utf8')
+    z = OUT / 'Arcade_All_Games.zip'
+    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(out.rglob('*')):
+            if f.is_file(): zf.write(f, f.relative_to(OUT))
+    print(f'Arcade: {len(games)} games → {z} ({z.stat().st_size // 1024} KB)')
+
 def build_unit(n):
     unit = UNITS[n]; out = OUT / f'Unit{n}'
     if out.exists(): shutil.rmtree(out)
@@ -336,4 +421,7 @@ def build_unit(n):
 
 if __name__ == '__main__':
     arg = sys.argv[1] if len(sys.argv) > 1 else '3'
-    for n in (UNITS if arg == 'all' else [int(arg)]): build_unit(n)
+    if arg == 'games': [build_game(g) for g in GAMES if (G8 / (g + '.html')).exists()]; build_arcade()
+    elif arg == 'all': [build_unit(n) for n in UNITS]; [build_game(g) for g in GAMES if (G8 / (g + '.html')).exists()]; build_arcade()
+    elif arg.startswith('game:'): build_game(arg[5:])
+    else: build_unit(int(arg))
