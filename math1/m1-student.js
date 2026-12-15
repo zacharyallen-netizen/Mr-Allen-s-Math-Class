@@ -75,6 +75,7 @@
     if (b || m === 0) t += (m === 0 ? '' : (b < 0 || /^-/.test(String(b)) ? ' − ' : ' + ')) + (m === 0 ? st(b) : st(String(b).replace(/^-/, '')));
     return t;
   }
+  function frHtml(n) { var f = fr(n), m = /^(-?)(\d+)\/(\d+)$/.exec(String(f)); return m ? (m[1] ? '−' : '') + '<span class="ta-fr"><span>' + m[2] + '</span><span>' + m[3] + '</span></span>' : numTxt(f); }
   function ivar(sp) { return (AD && AD.ivar) ? AD.ivar(sp) : (typeof sp.v === 'string' ? sp.v : 'y'); }
   function fr(n) {   // 8/3 → "8/3" (a non-terminating decimal shown as a fraction)
     if (typeof n !== 'number' || Number.isInteger(n) || Math.abs(n * 100 - Math.round(n * 100)) < 1e-9) return n;
@@ -84,7 +85,7 @@
   function disp(kind, v, sp) {
     if (kind === 'pt' || kind === 'point') return '(' + numTxt(v[0]) + ', ' + numTxt(v[1]) + ')';
     if (kind === 'set') return (Array.isArray(v) ? v : [v]).map(numTxt).join(' and ');
-    if (kind === 'ineq') return esc(ivar(sp)) + ' ' + ({ '>': '>', '<': '<', '>=': '≥', '<=': '≤' }[v.op] || v.op) + ' ' + numTxt(fr(v.n));
+    if (kind === 'ineq') return esc(ivar(sp)) + ' ' + ({ '>': '>', '<': '<', '>=': '≥', '<=': '≤' }[v.op] || v.op) + ' ' + frHtml(v.n);
     if (kind === 'range') return numTxt(v.lo) + ' ' + (v.il ? '≤' : '<') + ' ' + (v.vr || 'x') + ' ' + (v.ih ? '≤' : '<') + ' ' + numTxt(v.hi);
     if (kind === 'text') return esc(String(v).split('|')[0].replace(/\\/g, '').replace(/^(\d+)-(\d+)$/, '$1–$2'));
     if (kind === 'line') return lineHtml(v);
@@ -127,7 +128,8 @@
   /* ---------- per-card wiring ---------- */
   /* extra wrong choices where a page lists fewer than two common mistakes (so a tap set has 3+ choices) */
   var EXTRA_ALL = {
-    'unit4-practice.html': { c3: [{ v: 'neither', m: 'One of them grows faster for large x. Look at the table: which one is bigger when x = 10?' }] }
+    'unit4-practice.html': { c3: [{ v: 'neither', m: 'One of them grows faster for large x. Look at the table: which one is bigger when x = 10?' }] },
+    'unit8-practice.html': { b4: { force: true, right: { v: 'sqrt(45)', d: '√45' }, wrongs: [{ v: '9', d: '9', m: 'You added 3 + 6. Square first: 9 + 36 = 45. Then take √.' }, { v: '45', d: '45', m: 'Almost: 9 + 36 = 45 is the SQUARE of the distance. Take the square root.' }, { v: 'sqrt(13)', d: '√13', m: 'Check Δy: 4 − (−2) = 6, not 2. Then 3² + 6² = 45.' }] } }
   };
   var AD = null, EXTRA = EXTRA_ALL[PAGE] || {}, STATE = { tap: {}, misses: {}, first: {} };
   function cards() { return [].slice.call(document.querySelectorAll('.chk[id]')); }
@@ -135,9 +137,14 @@
   function isFormatMsg(t) { return /^(Type|Tap|Hmm|I can|I could|Pick|Fill|Choose)/.test(t.replace(/^Not yet\.\s*/, '')); }
 
   function mountTaps(card, sp) {
-    var id = card.id, kind = AD.kind(sp), inp = document.getElementById(id + '-in') || card.querySelector('input');
-    if (!inp || !TAPK[kind] || inp.dataset.taMounted) return false;
-    var wr = AD.wrongs(sp).concat(EXTRA[id] || []), right = rightOf(kind, sp);
+    var id = card.id, kind = AD.kind(sp), inp = document.getElementById(id + '-in') || card.querySelector('input'), X = EXTRA[id];
+    if (!inp || inp.dataset.taMounted) return false;
+    if (X && X.force) {   // a page-specific tap set (display text given per choice)
+      var lst = [{ v: X.right.v, d: X.right.d, ok: true }].concat(X.wrongs.map(function (w) { return { v: w.v, d: w.d, m: w.m, extra: true }; }));
+      return mountList(card, inp, lst, function (c) { return esc(c.d); }, function (c) { return c.v; });
+    }
+    if (!TAPK[kind]) return false;
+    var wr = AD.wrongs(sp).concat(X || []), right = rightOf(kind, sp);
     if (right == null) return false;
     wr = wr.concat(autoWrongs(kind, right, wr));
     // drop wrong choices that equal the answer or each other
@@ -145,14 +152,18 @@
     seen[typed(kind, right, sp)] = 1;
     wr.forEach(function (w, i) { var t = typed(kind, w.v, sp); if (seen[t]) return; seen[t] = 1; list.push({ v: w.v, m: w.m, extra: i >= AD.wrongs(sp).length }); });
     if (list.length < 3) return false;   // not enough choices: stays typed (listed by __M1S.typed)
+    return mountList(card, inp, list, function (c) { return disp(kind, c.v, sp); }, function (c) { return typed(kind, c.v, sp); });
+  }
+  function mountList(card, inp, list, dispFn, typedFn) {
+    var id = card.id;
     // shuffle, stable per page load
     for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t2 = list[i]; list[i] = list[j]; list[j] = t2; }
-    var row = document.createElement('div'); row.className = 'ta-row' + (list.some(function (c) { return typed(kind, c.v, sp).length > 16; }) ? ' col' : ''); row.setAttribute('role', 'group');
+    var row = document.createElement('div'); row.className = 'ta-row' + (list.some(function (c) { return typedFn(c).length > 16; }) ? ' col' : ''); row.setAttribute('role', 'group');
     var btns = [];
     list.forEach(function (c) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'ta-btn'; b.innerHTML = disp(kind, c.v, sp); b.setAttribute('data-t', typed(kind, c.v, sp)); if (c.m) b.dataset.m1sWhy = c.m; if (c.extra) b.dataset.m1sExtra = '1';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ta-btn'; b.innerHTML = dispFn(c); b.setAttribute('data-t', typedFn(c)); if (c.m) b.dataset.m1sWhy = c.m; if (c.extra) b.dataset.m1sExtra = '1';
       b.addEventListener('click', function (e) { e.preventDefault(); if (b.disabled) return; btns.forEach(function (x) { x.classList.toggle('sel', x === b); });
-        inp.value = typed(kind, c.v, sp); STATE.tap[id] = b; AD.check(id); });
+        inp.value = typedFn(c); STATE.tap[id] = b; AD.check(id); });
       row.appendChild(b); btns.push(b); });
     inp.dataset.taMounted = '1'; inp.classList.add('ta-hid'); inp.tabIndex = -1; inp.setAttribute('aria-hidden', 'true');
     var host = inp.closest('.val-chk') || inp.parentNode; host.parentNode.insertBefore(row, host.nextSibling);
@@ -165,7 +176,15 @@
 
   /* typing tips make no sense once the answer is a tap: "(Use ^ for a power, like 5(2)^x.)", "Type it like (2, 3).", "Type a point." */
   var TIP = /\s*\((Use|Type) [^.]*\.\)|\s*(Type|Write) (it|a point|your answer|the answer)[^.]*\.|\s*Use \^[^.]*\./g;
-  function stripTips(el) { var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, list = []; while ((n = w.nextNode())) list.push(n); list.forEach(function (tn) { if (TIP.test(tn.nodeValue)) { TIP.lastIndex = 0; tn.nodeValue = tn.nodeValue.replace(TIP, ''); } TIP.lastIndex = 0; }); }
+  function stripTips(el) {
+    var h = el.innerHTML, h2 = h.replace(/\s*Give the exact answer, like sqrt\([^)]*\), or round to 2 decimals\./g, '').replace(/\s*\((Use|Type) [^()]*?(<[^>]+>[^<]*<\/[^>]+>[^()]*?)*\.\)/g, '').replace(/\s*(Type|Write) (it|a point|your answer|the answer) like\s*(<span[^>]*>[^<]*<\/span>|[^.<]+)\.?/g, '').replace(/\s*Use \^[^.<]*\./g, '');
+    if (h2 !== h) el.innerHTML = h2;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, list = []; while ((n = w.nextNode())) list.push(n); list.forEach(function (tn) { if (TIP.test(tn.nodeValue)) { TIP.lastIndex = 0; tn.nodeValue = tn.nodeValue.replace(TIP, ''); } TIP.lastIndex = 0; });
+  }
+  function stackTips(el) {   // "like 1/4" inside a question → a stacked fraction (the student still types 1/4)
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, list = []; while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (tn) { if (!/(^|[^\w/.])\d+\/\d+(?![\w/])/.test(tn.nodeValue)) return; var sp = document.createElement('span'); sp.innerHTML = esc(tn.nodeValue).replace(/(^|[^\w/.])(\d+)\/(\d+)(?![\w/])/g, function (m, pre, a, b) { return pre + '<span class="ta-fr"><span>' + a + '</span><span>' + b + '</span></span>'; }); tn.parentNode.replaceChild(sp, tn); });
+  }
   /* a^b in a note or hint → superscript (notes and hints are the page's own words) */
   function supText(html) { return String(html).replace(/([\w)\]])\^(\{[^}]*\}|\([^)]*\)|-?\w+)/g, function (m, a, e) { return a + supHtml(e); }); }
   /* common-mistake choices the overlay can build itself when a page lists fewer than two (same rules as 8th grade tap-answers) */
@@ -282,6 +301,7 @@
     cards().forEach(function (card) {
       var sp = AD.spec(card.id);
       if (sp) { var tapped = mountTaps(card, sp); var inp = document.getElementById(card.id + '-in') || card.querySelector('input'); if (!tapped && inp && TAPK[AD.kind(sp)]) typedLeft.push(card.id); }
+      var ql = card.querySelector('.chk-q, .q, .q-text, .prompt'); if (ql) stackTips(ql);
       addHint(card, sp); gateSolution(card);
       var fb = fbOf(card); if (fb) new MutationObserver(function () { onFeedback(card); }).observe(fb, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     });
