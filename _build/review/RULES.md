@@ -146,6 +146,8 @@ L1. Copyright notice (Dec 9, 2026, Zach: "copyright my entire website"): every p
     Class. All rights reserved. · Terms of Use" (`copyright.js`, loaded by site-bar.js and brand.js; hub pages show it inside their
     own .site-footer; full-screen games get a small pinned line; never on ?paper=1 / ?key=1 / ?mini=1 or in print, so PDFs are
     unchanged). `terms.html` says who owns the site and what needs permission. The year grows by itself (2026–20xx).
+    Dec 15, 2026 (Zach: "Privacy is ok"): the line also links `privacy.html` (what stays on the device, what Send sends, First L.
+    on the boards, never collected, Desmos); keep it true when a page starts sending or showing something new.
     Every 3 different videos watched to the end = 5 minutes of Arcade time (arcade-pass.js, honor system, never locks).
 L2. Less to wade through (Dec 11, 2026, Zach: "Students and parents get overwhelmed easily and are prone to giving up"):
     (a) on every unit page the extra links (anchor chart, Skill Builders lessons + practice, vocab flashcards, glossary) come

@@ -321,7 +321,8 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   /* L1 (Dec 9, 2026): the ownership notice on every page: copyright.js is loaded by site-bar.js and brand.js, links to terms.html, and stays off paper copies */
   {
     const c = rd('copyright.js');
-    if (!/All rights reserved/.test(c) || !/terms\.html/.test(c) || !/paper\|key\|mini/.test(c)) fail('L1', 'copyright.js', 'notice text, Terms link, off for paper/key/mini');
+    if (!/All rights reserved/.test(c) || !/terms\.html/.test(c) || !/privacy\.html/.test(c) || !/paper\|key\|mini/.test(c)) fail('L1', 'copyright.js', 'notice text, Terms + Privacy links, off for paper/key/mini');
+    if (!fs.existsSync(path.join(ROOT, 'privacy.html')) || !/never collected/i.test(rd('privacy.html'))) fail('L1', 'privacy.html', 'Privacy page missing (Dec 15, 2026)');
     if (!/copyright\.js\?v=/.test(rd('site-bar.js'))) fail('L1', 'site-bar.js', 'does not load copyright.js');
     if (!/copyright\.js\?v=/.test(rd('brand.js'))) fail('L1', 'brand.js', 'does not load copyright.js');
     if (!fs.existsSync(path.join(ROOT, 'terms.html')) || !/All rights reserved/.test(rd('terms.html'))) fail('L1', 'terms.html', 'Terms of Use page missing');

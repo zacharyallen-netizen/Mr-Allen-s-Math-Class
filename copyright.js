@@ -2,7 +2,8 @@
    copyright.js — the ownership notice at the bottom of every page (Dec 9, 2026, Zach: "copyright my entire website").
    Loaded by site-bar.js and brand.js (so nearly every page gets it with no edit), and by a one-line tag
    on the few pages that load neither:  <script src="../copyright.js?v=20261209a"></script>
-   • writes one small line: © 2026 Zach Allen · Mr. Allen's Math Class. All rights reserved. · Terms of Use
+   • writes one small line: © 2026 Zach Allen · Mr. Allen's Math Class. All rights reserved. · Terms of Use · Privacy
+   • privacy.html added Dec 15, 2026 (Zach: "Privacy is ok")
    • a page that already has its own .site-footer gets the notice INSIDE that footer (no second line)
    • never on paper/PDF copies (?paper=1 / ?key=1), the music mini-player (?mini=1) or in print
    • the words live in NOTICE below; the year is the first year the site was published (2026) and grows by itself
@@ -18,7 +19,7 @@
   function build() {
     if (document.getElementById('cr-notice')) return;
     var line = document.createElement('div'); line.id = 'cr-notice'; line.setAttribute('role', 'contentinfo');
-    line.innerHTML = '<span>' + NOTICE + '</span> <a href="' + root + 'terms.html">Terms of Use</a>';
+    line.innerHTML = '<span>' + NOTICE + '</span> <a href="' + root + 'terms.html">Terms of Use</a> <a href="' + root + 'privacy.html">Privacy</a>';
     var old = document.querySelector('.site-footer');
     if (old && old.offsetParent !== null) {          // the hub pages already have a footer: put the notice there
       old.textContent = ''; old.appendChild(line); line.className = 'cr-in';
