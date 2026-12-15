@@ -30,9 +30,9 @@
   function adapt() {
     if (window.M1 && M1.S && M1.S.items) return { name: 'm34', spec: function (id) { return M1.S.items[id]; }, kind: function (sp) { return sp.kind; },
       wrongs: function (sp) { return (sp.miss || []).map(function (m) { return { v: m.v !== undefined ? m.v : { op: m.op, n: m.n }, m: m.m }; }); }, check: function (id) { M1.check(id); } };
-    var SPc = window.SPEC || window.SP;
-    if (SPc && typeof window.check === 'function' && typeof window.judge === 'function') return { name: 'm56', spec: function (id) { return SPc[id]; }, kind: function (sp) { return sp.type; },
-      wrongs: function (sp) { return (sp.fb || []).map(function (f) { return { v: f[0], m: f[1] }; }); }, check: function (id) { window.check(id); } };
+    var SPc = (window.M && M.SPEC) || window.SPEC || window.SP, Mchk = (window.M && M.check) || window.check;
+    if (SPc && typeof Mchk === 'function') return { name: 'm56', spec: function (id) { return SPc[id]; }, kind: function (sp) { return sp.type; },
+      wrongs: function (sp) { var fb = sp.fb; if (!fb) return []; if (Array.isArray(fb)) return fb.map(function (f) { return { v: f[0], m: f[1] }; }); return Object.keys(fb).map(function (k) { return { v: k, m: fb[k] }; }); }, check: function (id) { Mchk(id); } };
     if (window.Q && typeof window.check === 'function') return { name: 'm12', spec: function (id) { return Q[id]; }, kind: function (sp) { return sp.kind; },
       wrongs: function (sp) { return (sp.wrong || []).map(function (f) { return { v: f[0], m: f[1] }; }); }, check: function (id) { window.check(id); } };
     if (window.K78) return { name: 'm78', spec: function (id) { var c = document.getElementById(id), q = c && c.getAttribute('data-q'); if (!q) return null; try { var sp = JSON.parse(q); sp.hint = sp.hint || sp.h; return sp; } catch (e) { return null; } },
@@ -67,7 +67,7 @@
     if (kind === 'set') return (Array.isArray(v) ? v : [v]).map(numTxt).join(' and ');
     if (kind === 'ineq') return esc(sp.v || 'y') + ' ' + ({ '>': '>', '<': '<', '>=': '≥', '<=': '≤' }[v.op] || v.op) + ' ' + numTxt(v.n);
     if (kind === 'range') return numTxt(v.lo) + ' ' + (v.il ? '≤' : '<') + ' ' + (v.vr || 'x') + ' ' + (v.ih ? '≤' : '<') + ' ' + numTxt(v.hi);
-    if (kind === 'text') return esc(String(v).split('|')[0].replace(/\\/g, ''));
+    if (kind === 'text') return esc(String(v).split('|')[0].replace(/\\/g, '').replace(/^(\d+)-(\d+)$/, '$1–$2'));
     return exprHtml(v);
   }
   function typed(kind, v, sp) {   // what the page's own checker expects in the box
@@ -78,8 +78,24 @@
     if (kind === 'text') return String(v).split('|')[0].replace(/\\/g, '');
     return String(v);
   }
+  /* integer factoring of ax² + bx + c (Math 1 Unit 6 'factor' items): "(x + 3)(x + 4)", "3x(x + 4)", "(x + 3)(x − 3)" */
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a; }
+  function coefs(str) { var t = String(str).replace(/\s+/g, '').replace(/−/g, '-').replace(/²/g, '^2'), a = 0, b = 0, c = 0, re = /([+-]?)(\d*\.?\d*)(x(?:\^(\d))?)?/g, m; while ((m = re.exec(t)) && m[0]) { var sg = m[1] === '-' ? -1 : 1, n = m[2] === '' ? 1 : +m[2], k = m[3] ? (m[4] ? +m[4] : 1) : 0; if (!m[3] && m[2] === '') continue; if (k === 2) a += sg * n; else if (k === 1) b += sg * n; else c += sg * n; } return [a, b, c]; }
+  function lin(p, q) { var t = (p === 1 ? '' : p === -1 ? '-' : p) + 'x'; return '(' + t + (q < 0 ? ' - ' + (-q) : q > 0 ? ' + ' + q : '') + ')'; }
+  function factorStr(str) {
+    var k = coefs(str), a = k[0], b = k[1], c = k[2]; if (!a) return null;
+    var g = gcd(gcd(a, b), c) || 1; if (a < 0) g = -g; a /= g; b /= g; c /= g; var pre = g === 1 ? '' : g === -1 ? '-' : String(g);
+    if (c === 0) { var h = gcd(a, b); return pre + (h * 1 === 1 ? '' : h) + 'x' + lin(a / h, b / h).replace(/^\(/, '(').replace(/\)$/, ')').replace(/^\((\d*)x/, '($1x'); }
+    function divs(n) { var d = []; n = Math.abs(n); for (var i = 1; i <= n; i++) if (n % i === 0) d.push(i, -i); return d; }
+    var da = divs(a), dc = divs(c);
+    for (var i = 0; i < da.length; i++) for (var j = 0; j < dc.length; j++) { var p = da[i], r = a / p, q = dc[j], sN = c / q; if (p <= 0 && r <= 0) continue; if (p * sN + q * r === b) { if (p < 0) { p = -p; q = -q; r = -r; sN = -sN; } return pre + lin(p, q) + lin(r, sN); } }
+    return null;
+  }
   function rightOf(kind, sp) {   // the right answer in typed form
     if (kind === 'ineq') return { op: sp.op, n: sp.n };
+    if (kind === 'poly' && sp.ans && typeof sp.ans === 'object') return (window.M && M.pstr) ? M.pstr(sp.ans) : null;
+    if (kind === 'factor' && sp.ans && typeof sp.ans === 'object') { var ps = (window.M && M.pstr) ? M.pstr(sp.ans) : null; return ps ? factorStr(ps) : null; }
+    if (kind === 'text' && sp.accept) return sp.accept[0];
     if (kind === 'range') return { lo: sp.lo, hi: sp.hi, il: sp.il, ih: sp.ih, vr: sp.vr };
     if (kind === 'text') { if (sp.show) return sp.show.replace(/<[^>]+>/g, ''); var a = Array.isArray(sp.ans) ? sp.ans[0] : sp.ans; return String(a).replace(/[\\()?|^$]/g, ''); }
     return typeof sp.ans === 'function' ? sp.ans() : sp.ans;
@@ -134,6 +150,27 @@
   function autoWrongs(kind, right, have) {
     var out = [], n = (have || []).length;
     if (n >= 3) return out;
+    if (kind === 'set' && Array.isArray(right) && right.length === 2) {
+      var a = right[0], bq = right[1], cs = [[[-a, -bq], 'You kept the numbers from the factors. x − 2 = 0 gives x = +2: each solution is the OPPOSITE of the number in its factor.'], [[a], 'There are two solutions. Set EACH factor equal to 0.'], [[a, -bq], 'One sign is off. Set each factor to 0 and solve it on its own.']];
+      cs.forEach(function (c) { if (out.length + n >= 3) return; if (JSON.stringify(c[0].slice().sort()) === JSON.stringify(right.slice().sort())) return; out.push({ v: c[0], m: c[1] }); });
+    }
+    if (kind === 'poly' && typeof right === 'string') {
+      var k = coefs(right), A = k[0], B = k[1], Cc = k[2];
+      var ps = function (a, b, c) { var t = (a === 1 ? '' : a === -1 ? '-' : a) + 'x²'; if (b) t += (b < 0 ? ' − ' : ' + ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x'; if (c) t += (c < 0 ? ' − ' : ' + ') + Math.abs(c); return t; };
+      [[ps(A, 0, Cc), 'You forgot the two middle boxes. Multiply the outer and inner terms too, then add them.'], [ps(A, -B, Cc), 'Check the signs of the x-terms. A negative times a positive is negative.'], [ps(A, B, B), 'The last box is the two numbers MULTIPLIED, not added.']].forEach(function (c) { if (out.length + n >= 3) return; if (c[0] === right) return; if ((have || []).some(function (h) { return String(h.v).replace(/\s|\^/g, '') === c[0].replace(/\s/g, '').replace(/²/g, '2'); })) return; out.push({ v: c[0], m: c[1] }); });
+    }
+    if (kind === 'factor' && typeof right === 'string') {
+      var fm = right.match(/^\((\d*)x ([+-]) (\d+)\)\((\d*)x ([+-]) (\d+)\)$/);
+      if (fm) { var P1 = fm[1] === '' ? 1 : +fm[1], p1 = (fm[2] === '-' ? -1 : 1) * +fm[3], R1 = fm[4] === '' ? 1 : +fm[4], q1 = (fm[5] === '-' ? -1 : 1) * +fm[6];
+        var nm = function (v) { return v < 0 ? '(−' + (-v) + ')' : String(v); }, nrm = function (t) { return String(t).replace(/\s/g, '').replace(/−/g, '-').split(')(').sort().join(')('); };
+        var cc = p1 * q1, bb = P1 * q1 + p1 * R1, mid = function (pp, qq, rr, ss) { return pp * ss + qq * rr; }, cands = [];
+        if (P1 === 1 && R1 === 1) { for (var d = 1; d <= Math.abs(cc); d++) if (cc % d === 0) { var e = cc / d; if (d + e !== bb && d <= Math.abs(e) && d !== Math.abs(p1) && d !== Math.abs(q1)) { cands.push([lin(1, d) + lin(1, e), nm(d) + ' · ' + nm(e) + ' = ' + nm(cc) + ', but ' + nm(d) + ' + ' + nm(e) + ' = ' + nm(d + e) + '. You need a sum of ' + nm(bb) + '.']); break; } } }
+        else cands.push([lin(R1, p1) + lin(P1, q1), 'That multiplies to ' + (P1 * R1) + 'x² ' + (mid(R1, p1, P1, q1) < 0 ? '− ' : '+ ') + Math.abs(mid(R1, p1, P1, q1)) + 'x ' + (cc < 0 ? '− ' : '+ ') + Math.abs(cc) + '. Check the middle term: you need ' + nm(bb) + 'x.']);
+        cands.push([lin(P1, -p1) + lin(R1, -q1), 'The signs are flipped. Multiply it back out: the middle term comes out as ' + nm(-bb) + 'x, not ' + nm(bb) + 'x.']);
+        cands.push([lin(P1, p1) + lin(R1, -q1), 'One sign is off. Multiply it back out and check the middle term and the last term.']);
+        cands.forEach(function (c) { if (out.length + n >= 3) return; if (nrm(c[0]) === nrm(right)) return; if ((have || []).some(function (h) { return nrm(h.v) === nrm(c[0]); })) return; out.push({ v: c[0], m: c[1] }); });
+      }
+    }
     if (kind === 'pt' || kind === 'point') {
       var x = right[0], y = right[1];
       var cands = [[[y, x], 'You switched x and y. The x-value (across) comes first, then y (up or down).'],

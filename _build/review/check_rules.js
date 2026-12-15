@@ -445,12 +445,12 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
 
 { // O7 (Dec 13, 2026): Math 1 = number or tap + the 8th grade supports (units done so far)
   const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-  const DONE = [3, 4];
+  const DONE = [3, 4, 5, 6];
   for (const n of DONE) {
     for (const f of ['math1/unit' + n + '-practice.html', 'math1/unit' + n + '-notes.html']) if (!/m1-student\.js\?v=/.test(rd(f))) fail('O7', f, 'must load m1-student.js');
     const pt = rd('math1/M1_Unit' + n + '_PreTest.html');
     if (!/pretest-tap\.js\?v=/.test(pt) || !/tap-answers\.js\?v=/.test(pt)) fail('O7', 'M1_Unit' + n + '_PreTest.html', 'must load tap-answers.js + pretest-tap.js');
-    const m = /const QS=(\[[\s\S]*?\]);\n/.exec(pt); if (m) { const QS = JSON.parse(m[1]); for (const q of QS) if (q.chk && q.chk[0] !== 'n' && !(q.choices && q.choices.length >= 3 && q.why)) fail('O7', 'M1_Unit' + n + '_PreTest.html', 'question ' + q.id + ' (' + q.chk[0] + ') needs choices + why'); }
+    const m = /const QS=(\[[\s\S]*?\]);\n/.exec(pt); if (m) { const QS = JSON.parse(m[1]); for (const q of QS) if (q.chk && q.chk[0] !== 'n' && !(q.choices && q.choices.length >= (/^(yes|no|median|mean)$/i.test(q.choices[0]) ? 2 : 3) && q.why)) fail('O7', 'M1_Unit' + n + '_PreTest.html', 'question ' + q.id + ' (' + q.chk[0] + ') needs choices + why'); }
   }
   const ms = rd('math1/m1-student.js');
   if (!/function adapt\(\)/.test(ms) || !/m1s-gated/.test(ms) || !/function stripTips/.test(ms)) fail('O7', 'm1-student.js', 'adapters, 3-miss gate and tip stripping must stay');
