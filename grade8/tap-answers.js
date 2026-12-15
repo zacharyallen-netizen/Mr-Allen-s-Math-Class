@@ -259,9 +259,12 @@
   function stack(sg, a, b) { return (sg ? '−' : '') + '<span class="ta-fr"><span>' + a + '</span><span>' + b + '</span></span>'; }
   function fmt(text) {
     var h = escH(text);
+    // (P − 2w)/2 and 1/(4x^6): a parenthesized numerator or denominator becomes a stacked fraction (Math 1)
+    h = h.replace(/\(([^()]+)\)\s*\/\s*(?:\(([^()]+)\)|([\w.²³⁴^−-]+))/g, function (m, a, b, c) { return stack('', a, b !== undefined ? b : c); });
+    h = h.replace(/(^|[^\w)])(\d+|[a-z])\s*\/\s*\(([^()]+)\)/g, function (m, pre, a, b) { return pre + stack('', a, b); });
     h = h.replace(/(^|[^\w.\/])(−|-)?(\d+) (\d+)\/(\d+)(?![\w\/])/g, function (m, pre, sg, w, a, b) { return pre + (sg ? '−' : '') + w + '<span class="ta-mx"></span>' + stack('', a, b); });
     h = h.replace(/\((−|-)?(\d+)\/(\d+)\)(?=[a-zπ√(])/g, function (m, sg, a, b) { return stack(sg, a, b); });
-    h = h.replace(/(^|[^\w.\/)²³⁴])(−|-)?(√\d+|π|\d+|[a-z][²³⁴]?)\s?\/\s?(\(?(?:\d+[a-zπ]?[²³⁴]?|[a-zπ][²³⁴]?)\)?)(?![\w\/])/g, function (m, pre, sg, a, b) { return pre + stack(sg, a, b.replace(/^\(|\)$/g, '')); });
+    h = h.replace(/(^|[^\w.\/)²³⁴])(−|-)?(√\d+|π|\d+|[A-Za-z][²³⁴]?)\s?\/\s?(\(?(?:\d+[a-zπ]?[²³⁴]?|[a-zπ][²³⁴]?)\)?)(?![\w\/])/g, function (m, pre, sg, a, b) { return pre + stack(sg, a, b.replace(/^\(|\)$/g, '')); });
     h = h.replace(/([\w)\]])\^(\([^)]*\)|-?\w+)/g, function (m, a, e) { return a + '<sup>' + e.replace(/^\((.*)\)$/, '$1').replace(/-/g, '−') + '</sup>'; });   // x^8, 2(3)^(n-1) (Math 1)
     return h;
   }

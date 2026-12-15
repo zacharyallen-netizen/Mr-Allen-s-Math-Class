@@ -4,7 +4,7 @@ Adds "choices" to those problems inside each page's window.PRACTICE and makes su
 the engine. Safe to run again (rerun it after _build/practice/make_pages.py)."""
 import re, json, glob, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-V = '20261213a'
+V = '20261215a'
 # page -> (section index, problem n) -> choices (the right answer is the page's own "ans")
 CH = {
  'unit1-practice-1.html': {(0, 3): ['0.83̅', '0.83', '0.8̅3̅', '1.2'], (4, 3): ['π', '√10', 'They are equal'],

@@ -230,7 +230,7 @@
     });
   }
   function go() { if (window.TapAnswers) return add(); if (!here || !document.querySelector(SEL)) return;
-    var s = document.createElement('script'); s.src = new URL('tap-answers.js?v=20261213a', here).href; s.onload = add; document.head.appendChild(s); }
+    var s = document.createElement('script'); s.src = new URL('tap-answers.js?v=20261215a', here).href; s.onload = add; document.head.appendChild(s); }
   function soon() { setTimeout(go, 600); setTimeout(add, 2500); }
   if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon);
 })();

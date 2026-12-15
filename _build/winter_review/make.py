@@ -208,7 +208,7 @@ def page(fn, title, sub, secs, label, intro, pdf):
 <div class="site-footer">© Mr. Allen's Math Class</div>
 <script>window.PRACTICE = {json.dumps(P, ensure_ascii=False)};</script>
 <script>window.SW_KEYS = 'always';</script>
-<script src="tap-answers.js?v=20261213a"></script>
+<script src="tap-answers.js?v=20261215a"></script>
 <script src="practice/practice-engine.js?v={V}"></script>
 <script src="math-keys.js?v={V}"></script>
 <script src="../tracker-config.js"></script>

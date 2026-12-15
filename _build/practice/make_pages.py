@@ -33,7 +33,7 @@ for key,s in SETS.items():
 </div>
 <div class="site-footer">© Mr. Allen's Math Class</div>
 <script>window.PRACTICE = {json.dumps(d,ensure_ascii=False)};</script>
-<script src="tap-answers.js?v=20261213a"></script>
+<script src="tap-answers.js?v=20261215a"></script>
 <script src="practice/practice-engine.js?v=20261213a"></script>
 <script src="../tracker-config.js"></script>
 <script src="../score-send.js"></script>
