@@ -33,8 +33,9 @@
     var SPc = (window.M && M.SPEC) || window.SPEC || window.SP, Mchk = (window.M && M.check) || window.check;
     if (SPc && typeof Mchk === 'function') return { name: 'm56', spec: function (id) { return SPc[id]; }, kind: function (sp) { return sp.type; },
       wrongs: function (sp) { var fb = sp.fb; if (!fb) return []; if (Array.isArray(fb)) return fb.map(function (f) { return { v: f[0], m: f[1] }; }); return Object.keys(fb).map(function (k) { return { v: k, m: fb[k] }; }); }, check: function (id) { Mchk(id); } };
-    if (window.Q && typeof window.check === 'function') return { name: 'm12', spec: function (id) { return Q[id]; }, kind: function (sp) { return sp.kind; },
-      wrongs: function (sp) { return (sp.wrong || []).map(function (f) { return { v: f[0], m: f[1] }; }); }, check: function (id) { window.check(id); } };
+    var Qo = (window.M1 && M1.Q) || window.Q, Qchk = (window.M1 && M1.Q && M1.check) || window.check;
+    if (Qo && typeof Qchk === 'function') return { name: 'm12', spec: function (id) { return Qo[id]; }, kind: function (sp) { return sp.kind; }, ivar: function () { return 'x'; },
+      wrongs: function (sp) { return (sp.wrong || []).map(function (f) { return sp.kind === 'ineq' ? { v: { op: f[1], n: f[0] }, m: f[2] } : sp.kind === 'range' ? { v: { lo: f[0], hi: f[1], il: sp.il, ih: sp.ih, vr: sp.vr }, m: f[2] } : { v: f[0], m: f[1] }; }); }, check: function (id) { Qchk(id); } };
     if (window.K78) return { name: 'm78', spec: function (id) { var c = document.getElementById(id), q = c && c.getAttribute('data-q'); if (!q) return null; try { var sp = JSON.parse(q); sp.hint = sp.hint || sp.h; return sp; } catch (e) { return null; } },
       kind: function (sp) { return sp.t; }, wrongs: function (sp) { return (sp.traps || []).map(function (t) { return { v: t.v, m: t.m }; }); }, check: function (id) { K78.check(id); } };
     return null;
@@ -62,10 +63,16 @@
     return out.replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/\s+/g, ' ');
   }
   function numTxt(n) { return String(n).replace('-', '−'); }
+  function ivar(sp) { return (AD && AD.ivar) ? AD.ivar(sp) : (typeof sp.v === 'string' ? sp.v : 'y'); }
+  function fr(n) {   // 8/3 → "8/3" (a non-terminating decimal shown as a fraction)
+    if (typeof n !== 'number' || Number.isInteger(n) || Math.abs(n * 100 - Math.round(n * 100)) < 1e-9) return n;
+    for (var d = 2; d <= 24; d++) if (Math.abs(n * d - Math.round(n * d)) < 1e-9) return Math.round(n * d) + '/' + d;
+    return Math.round(n * 100) / 100;
+  }
   function disp(kind, v, sp) {
     if (kind === 'pt' || kind === 'point') return '(' + numTxt(v[0]) + ', ' + numTxt(v[1]) + ')';
     if (kind === 'set') return (Array.isArray(v) ? v : [v]).map(numTxt).join(' and ');
-    if (kind === 'ineq') return esc(sp.v || 'y') + ' ' + ({ '>': '>', '<': '<', '>=': '≥', '<=': '≤' }[v.op] || v.op) + ' ' + numTxt(v.n);
+    if (kind === 'ineq') return esc(ivar(sp)) + ' ' + ({ '>': '>', '<': '<', '>=': '≥', '<=': '≤' }[v.op] || v.op) + ' ' + numTxt(fr(v.n));
     if (kind === 'range') return numTxt(v.lo) + ' ' + (v.il ? '≤' : '<') + ' ' + (v.vr || 'x') + ' ' + (v.ih ? '≤' : '<') + ' ' + numTxt(v.hi);
     if (kind === 'text') return esc(String(v).split('|')[0].replace(/\\/g, '').replace(/^(\d+)-(\d+)$/, '$1–$2'));
     return exprHtml(v);
@@ -73,7 +80,7 @@
   function typed(kind, v, sp) {   // what the page's own checker expects in the box
     if (kind === 'pt' || kind === 'point') return '(' + v[0] + ', ' + v[1] + ')';
     if (kind === 'set') return (Array.isArray(v) ? v : [v]).join(', ');
-    if (kind === 'ineq') return (sp.v || 'y') + ' ' + v.op + ' ' + v.n;
+    if (kind === 'ineq') return ivar(sp) + ' ' + v.op + ' ' + fr(v.n);
     if (kind === 'range') return v.lo + ' ' + (v.il ? '<=' : '<') + ' ' + (v.vr || 'x') + ' ' + (v.ih ? '<=' : '<') + ' ' + v.hi;
     if (kind === 'text') return String(v).split('|')[0].replace(/\\/g, '');
     return String(v);
@@ -92,7 +99,7 @@
     return null;
   }
   function rightOf(kind, sp) {   // the right answer in typed form
-    if (kind === 'ineq') return { op: sp.op, n: sp.n };
+    if (kind === 'ineq') return { op: sp.op, n: (AD && AD.name === 'm12') ? sp.v : sp.n };   // Unit 1/2 specs use n for the question number
     if (kind === 'poly' && sp.ans && typeof sp.ans === 'object') return (window.M && M.pstr) ? M.pstr(sp.ans) : null;
     if (kind === 'factor' && sp.ans && typeof sp.ans === 'object') { var ps = (window.M && M.pstr) ? M.pstr(sp.ans) : null; return ps ? factorStr(ps) : null; }
     if (kind === 'text' && sp.accept) return sp.accept[0];
@@ -128,7 +135,7 @@
     var row = document.createElement('div'); row.className = 'ta-row' + (list.some(function (c) { return typed(kind, c.v, sp).length > 16; }) ? ' col' : ''); row.setAttribute('role', 'group');
     var btns = [];
     list.forEach(function (c) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'ta-btn'; b.innerHTML = disp(kind, c.v, sp); b.setAttribute('data-t', typed(kind, c.v, sp)); if (c.extra) b.dataset.m1sWhy = c.m;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ta-btn'; b.innerHTML = disp(kind, c.v, sp); b.setAttribute('data-t', typed(kind, c.v, sp)); if (c.m) b.dataset.m1sWhy = c.m; if (c.extra) b.dataset.m1sExtra = '1';
       b.addEventListener('click', function (e) { e.preventDefault(); if (b.disabled) return; btns.forEach(function (x) { x.classList.toggle('sel', x === b); });
         inp.value = typed(kind, c.v, sp); STATE.tap[id] = b; AD.check(id); });
       row.appendChild(b); btns.push(b); });
@@ -150,6 +157,20 @@
   function autoWrongs(kind, right, have) {
     var out = [], n = (have || []).length;
     if (n >= 3) return out;
+    if (kind === 'ineq' && right && right.op) {
+      var FLIP = { '>': '<', '<': '>', '>=': '<=', '<=': '>=' }, STRICT = { '>': '>=', '<': '<=', '>=': '>', '<=': '<' };
+      [[{ op: FLIP[right.op], n: right.n }, 'The sign is flipped the wrong way. The sign flips ONLY when you multiply or divide both sides by a negative number.'],
+       [{ op: STRICT[right.op], n: right.n }, 'Check the sign: ' + (/=/.test(right.op) ? 'the original has "or equal to" (≥ or ≤), so keep the line under it.' : 'the original is strict (> or <), so no "or equal to".')],
+       [{ op: right.op, n: -right.n }, 'Check the sign of the number. Undo each step carefully.']].forEach(function (c) { if (out.length + n >= 3) return; if ((have || []).some(function (h) { return h.v && h.v.op === c[0].op && h.v.n === c[0].n; })) return; out.push({ v: c[0], m: c[1] }); });
+    }
+    if (kind === 'range' && right && right.lo !== undefined) {
+      var R = right, ov = R.vr === 'y' ? 'x' : 'y', same = function (a, b) { return a.lo === b.lo && a.hi === b.hi && !!a.il === !!b.il && !!a.ih === !!b.ih && (a.vr || 'x') === (b.vr || 'x'); };
+      var cs2 = [[{ lo: R.lo, hi: R.hi, il: !R.il, ih: !R.ih, vr: R.vr }, 'Look at the dots again: a solid dot (●) is included (≤), an open dot (○) is not (<).'],
+        [{ lo: R.lo, hi: R.hi, il: true, ih: true, vr: R.vr }, 'One end is an open dot, so that end is NOT included: use < there.'],
+        [{ lo: R.lo, hi: R.hi, il: R.il, ih: R.ih, vr: ov }, (R.vr === 'y' ? 'Range' : 'Domain') + ' uses ' + (R.vr || 'x') + '. Domain = the x-values (left to right); range = the y-values (bottom to top).'],
+        [{ lo: R.lo - 1, hi: R.hi, il: R.il, ih: R.ih, vr: R.vr }, 'Read the left end again: where does the graph start?']];
+      cs2.forEach(function (c) { if (out.length + n >= 3) return; if (same(c[0], R)) return; if ((have || []).some(function (h) { return h.v && same(h.v, c[0]); })) return; out.push({ v: c[0], m: c[1] }); });
+    }
     if (kind === 'set' && Array.isArray(right) && right.length === 2) {
       var a = right[0], bq = right[1], cs = [[[-a, -bq], 'You kept the numbers from the factors. x − 2 = 0 gives x = +2: each solution is the OPPOSITE of the number in its factor.'], [[a], 'There are two solutions. Set EACH factor equal to 0.'], [[a, -bq], 'One sign is off. Set each factor to 0 and solve it on its own.']];
       cs.forEach(function (c) { if (out.length + n >= 3) return; if (JSON.stringify(c[0].slice().sort()) === JSON.stringify(right.slice().sort())) return; out.push({ v: c[0], m: c[1] }); });
@@ -209,7 +230,7 @@
     if (!txt) return;
     var b = STATE.tap[id];
     if (!ok && !b && isFormatMsg(txt)) return;   // a typed box with a format problem is not a miss; a tap always is
-    if (!ok && b && b.dataset.m1sWhy) fb.innerHTML = 'Not yet. ' + b.dataset.m1sWhy;
+    if (!ok && b && b.dataset.m1sWhy && (b.dataset.m1sExtra || isFormatMsg(txt))) fb.innerHTML = 'Not yet. ' + b.dataset.m1sWhy;
     if (/\^/.test(fb.innerHTML) && !fb.dataset.m1sSup) { fb.dataset.m1sSup = '1'; fb.innerHTML = supText(fb.innerHTML); setTimeout(function () { delete fb.dataset.m1sSup; }, 50); }
     if (b) { b.classList.remove('sel'); b.classList.add(ok ? 'ok' : 'no'); if (!ok) b.disabled = true; STATE.tap[id] = null; }
     if (ok) { card.querySelectorAll('.ta-btn').forEach(function (x) { x.disabled = true; }); card.querySelectorAll('[data-m1s-gate]').forEach(function (x) { x.classList.remove('m1s-gated'); }); }

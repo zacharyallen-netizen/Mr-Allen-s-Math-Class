@@ -445,7 +445,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
 
 { // O7 (Dec 13, 2026): Math 1 = number or tap + the 8th grade supports (units done so far)
   const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-  const DONE = [3, 4, 5, 6];
+  const DONE = [1, 2, 3, 4, 5, 6];
   for (const n of DONE) {
     for (const f of ['math1/unit' + n + '-practice.html', 'math1/unit' + n + '-notes.html']) if (!/m1-student\.js\?v=/.test(rd(f))) fail('O7', f, 'must load m1-student.js');
     const pt = rd('math1/M1_Unit' + n + '_PreTest.html');
