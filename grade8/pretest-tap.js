@@ -53,6 +53,7 @@
     var qt = (q.op || '') + ' ' + q.expr, list = TapAnswers.choices(disp, { q: qt, key: page + q.id, choices: q.choices || EXTRA[q.id], why: q.why || XWHY[q.id] }), div = document.getElementById('q' + q.id), fbq = document.getElementById('fb' + q.id);
     DISP[q.id] = [disp, qt];
     if (div && fbq) { var hb = TapAnswers.hintButton(div, TapAnswers.hint(disp, qt)); hb.style.marginTop = '8px'; div.insertBefore(hb, fbq); }      // a Hint on every question
+    if (list === undefined && q.chk && q.chk[0] === 'n') list = null;   // a number answer shown with words ("10 adult tickets"): still a number box (Math 1, Dec 13, 2026)
     if (list === null) { if (!inp.placeholder) inp.placeholder = 'Type a number';
       var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'pt-check'; cb.textContent = 'Check'; cb.style.cssText = 'margin-left:8px;font:600 14px Inter,system-ui,sans-serif;background:#1E2D4F;color:#fff;border:1.5px solid #1E2D4F;border-radius:8px;padding:6px 14px;min-height:38px;cursor:pointer'; cb.addEventListener('click', now);
       inp.parentNode.appendChild(cb); return; }

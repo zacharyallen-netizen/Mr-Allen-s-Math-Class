@@ -101,6 +101,7 @@
     if (!inp || !TAPK[kind] || inp.dataset.taMounted) return false;
     var wr = AD.wrongs(sp).concat(EXTRA[id] || []), right = rightOf(kind, sp);
     if (right == null) return false;
+    wr = wr.concat(autoWrongs(kind, right, wr));
     // drop wrong choices that equal the answer or each other
     var seen = {}, list = [{ v: right, ok: true }];
     seen[typed(kind, right, sp)] = 1;
@@ -129,6 +130,21 @@
   function stripTips(el) { var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, list = []; while ((n = w.nextNode())) list.push(n); list.forEach(function (tn) { if (TIP.test(tn.nodeValue)) { TIP.lastIndex = 0; tn.nodeValue = tn.nodeValue.replace(TIP, ''); } TIP.lastIndex = 0; }); }
   /* a^b in a note or hint → superscript (notes and hints are the page's own words) */
   function supText(html) { return String(html).replace(/([\w)\]])\^(\{[^}]*\}|\([^)]*\)|-?\w+)/g, function (m, a, e) { return a + supHtml(e); }); }
+  /* common-mistake choices the overlay can build itself when a page lists fewer than two (same rules as 8th grade tap-answers) */
+  function autoWrongs(kind, right, have) {
+    var out = [], n = (have || []).length;
+    if (n >= 3) return out;
+    if (kind === 'pt' || kind === 'point') {
+      var x = right[0], y = right[1];
+      var cands = [[[y, x], 'You switched x and y. The x-value (across) comes first, then y (up or down).'],
+        [[-x, y], 'Check the sign of x. Left of the y-axis is negative; right is positive.'],
+        [[x, -y], 'Check the sign of y. Below the x-axis is negative; above is positive.'],
+        [[x, y + 1], 'The x is right. Read the y-value again: go straight across to the y-axis.'],
+        [[x + 1, y], 'The y is right. Read the x-value again: go straight down (or up) to the x-axis.']];
+      cands.forEach(function (c) { if (out.length + n >= 3) return; if (c[0][0] === x && c[0][1] === y) return; if ((have || []).some(function (h) { return h.v && h.v[0] === c[0][0] && h.v[1] === c[0][1]; })) return; out.push({ v: c[0], m: c[1] }); });
+    }
+    return out;
+  }
   function hintOf(sp, card) {
     var h = sp && (sp.hint || sp.h);
     if (h) return h;
