@@ -253,3 +253,15 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   problem at a time (practice) / one section at a time (notes), student-fx, Save + Send my work. Math 1 pre-tests carry
   `choices` + `why` in `QS` for every non-number item and load `tap-answers.js` + `pretest-tap.js`. Typing tips
   ("Use ^ for a power…") are stripped from tap items. Check: `check_rules.js` O7 (Unit 4 so far; the list grows per unit).
+- **P1. Settings: Español, help me read, Digit helper (Dec 15, 2026, Zach: Spanish "easiest approach possible", "a toggle to
+  activate Digit", "the tools for Dyslexia").** `site-settings.js` (loaded by `site-bar.js` on every page; the Settings button in
+  the side menu rail and at the end of the drawer opens it; never on `?paper=1` / `?key=1` / `?mini=1` or in print). Everything is
+  remembered on the device only (`localStorage ss:*`). Español = Google's website translator loaded on demand (cookie `googtrans`),
+  with math, answer choices, the step-by-step workspace and typed boxes marked `notranslate`; every voice on the site follows the
+  page language. Help me read = font (Regular / Lexend / OpenDyslexic, self-hosted in `fonts/`), text size (zoom), roomy spacing,
+  reading ruler, tap to hear, soft colors. Digit helper (off by default) = `digit-helper.js`: Digit in the corner of any page with
+  problems; a tap reads the problem, presses the page's OWN Hint and reads it; a 2nd tap opens the page's own Step by step; it never
+  answers, never changes checking, scoring or sending, and sits on `<html>` so one-at-a-time cannot hide it; "Stuck? Tap me." after a
+  miss. Digit's drawing is a copy of the one in `grade8/skills/sbvideo.js` (keep both the same). `privacy.html` says what Español
+  sends to Google. Check: `check_rules.js` P1.
+

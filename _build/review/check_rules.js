@@ -457,5 +457,22 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/function adapt\(\)/.test(ms) || !/m1s-gated/.test(ms) || !/function stripTips/.test(ms)) fail('O7', 'm1-student.js', 'adapters, 3-miss gate and tip stripping must stay');
 }
 
+{ // P1 (Dec 15, 2026): Settings (Español, help me read, Digit helper)
+  const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const ss = rd('site-settings.js'), dh = rd('digit-helper.js'), sb = rd('site-bar.js'), sn = rd('side-nav.js');
+  if (!/site-settings\.js\?v=/.test(sb)) fail('P1', 'site-bar.js', 'must load site-settings.js');
+  if (!/paper\|key\|mini/.test(ss) || !/@media print/.test(ss)) fail('P1', 'site-settings.js', 'must stay off paper/key/mini and print');
+  if (!/googtrans/.test(ss) || !/notranslate/.test(ss) || !/\.sw-host/.test(ss) || !/\.ta-btn/.test(ss)) fail('P1', 'site-settings.js', 'Español: cookie + notranslate on math/choices/step tool');
+  if (!/OpenDyslexic/.test(ss) || !/Lexend/.test(ss) || !/ss-ruler/.test(ss) || !/ss-tap/.test(ss) || !/ss-tint/.test(ss)) fail('P1', 'site-settings.js', 'reading supports missing');
+  for (const f of ['fonts/opendyslexic.css', 'fonts/OpenDyslexic-Regular.woff2', 'fonts/OpenDyslexic-Bold.woff2', 'fonts/OFL-OpenDyslexic.txt', 'fonts/Lexendwght.woff2']) if (!fs.existsSync(path.join(ROOT, f))) fail('P1', f, 'missing');
+  if (!/\.rail \.set/.test(sn) || !/SiteSettings\.open/.test(sn)) fail('P1', 'side-nav.js', 'Settings button must open the panel');
+  if (!/documentElement\.appendChild\(host\)/.test(dh)) fail('P1', 'digit-helper.js', 'Digit must sit on <html> (one-at-a-time hides body children)');
+  if (!/hint\|pista/.test(dh) || !/step by step\|paso a paso/i.test(dh)) fail('P1', 'digit-helper.js', 'must press the page\'s own Hint / Step by step');
+  if (/HWCheck\.check|\.click\(\)[^;]*check/i.test(dh)) fail('P1', 'digit-helper.js', 'must never press Check or answer');
+  const svgA = /var DIGIT = ([\s\S]*?'<\/svg>';)/.exec(rd('grade8/skills/sbvideo.js')), svgB = /var DIGIT = '([\s\S]*?<\/svg>)';/.exec(dh);
+  if (svgA && svgB && eval('(' + svgA[1].replace(/;\s*$/, '') + ')') !== svgB[1]) fail('P1', 'digit-helper.js', 'Digit drawing differs from sbvideo.js');
+  if (!/Google Translate|traductor|translat/i.test(rd('privacy.html'))) fail('P1', 'privacy.html', 'must say what Español sends to Google');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');
