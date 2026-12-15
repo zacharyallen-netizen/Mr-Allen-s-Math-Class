@@ -21,7 +21,7 @@
   var UNIT = (PAGE.match(/unit(\d)/) || [])[1] || '';
   var STD = { 1: 'NC.M1.A-SSE.1', 2: 'NC.M1.F-IF.1', 3: 'NC.M1.A-REI.6', 4: 'NC.M1.F-BF.2', 5: 'NC.M1.S-ID.1', 6: 'NC.M1.A-APR.1', 7: 'NC.M1.F-IF.4', 8: 'NC.M1.G-GPE.4' };
   var IS_NOTES = /notes/.test(PAGE);
-  var TAPK = { expr: 1, ineq: 1, text: 1, pt: 1, point: 1, poly: 1, factor: 1, set: 1, range: 1 };   // typed kinds that become taps
+  var TAPK = { expr: 1, ineq: 1, text: 1, pt: 1, point: 1, poly: 1, factor: 1, set: 1, range: 1, line: 1 };   // typed kinds that become taps
 
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function load(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb || null; document.head.appendChild(s); return s; }
@@ -37,7 +37,8 @@
     if (Qo && typeof Qchk === 'function') return { name: 'm12', spec: function (id) { return Qo[id]; }, kind: function (sp) { return sp.kind; }, ivar: function () { return 'x'; },
       wrongs: function (sp) { return (sp.wrong || []).map(function (f) { return sp.kind === 'ineq' ? { v: { op: f[1], n: f[0] }, m: f[2] } : sp.kind === 'range' ? { v: { lo: f[0], hi: f[1], il: sp.il, ih: sp.ih, vr: sp.vr }, m: f[2] } : { v: f[0], m: f[1] }; }); }, check: function (id) { Qchk(id); } };
     if (window.K78) return { name: 'm78', spec: function (id) { var c = document.getElementById(id), q = c && c.getAttribute('data-q'); if (!q) return null; try { var sp = JSON.parse(q); sp.hint = sp.hint || sp.h; return sp; } catch (e) { return null; } },
-      kind: function (sp) { return sp.t; }, wrongs: function (sp) { return (sp.traps || []).map(function (t) { return { v: t.v, m: t.m }; }); }, check: function (id) { K78.check(id); } };
+      kind: function (sp) { return sp.t; }, ivar: function () { return 'y'; },
+      wrongs: function (sp) { return (sp.traps || []).map(function (t) { return { v: sp.t === 'ineq' && t.v && t.v.op ? { op: t.v.op, n: t.v.v } : t.v, m: t.m }; }); }, check: function (id) { K78.check(id); } };
     return null;
   }
 
@@ -63,6 +64,17 @@
     return out.replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/\s+/g, ' ');
   }
   function numTxt(n) { return String(n).replace('-', '−'); }
+  function polyStr(a, b, c) { var t = a ? ((a === 1 ? '' : a === -1 ? '-' : a) + 'x²') : ''; if (b) t += (t ? (b < 0 ? ' − ' : ' + ') : (b < 0 ? '-' : '')) + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x'; if (c) t += (t ? (c < 0 ? ' − ' : ' + ') : (c < 0 ? '-' : '')) + Math.abs(c); return t || '0'; }
+  function slopeTxt(m) { var f = fr(m); return (f === 1 ? '' : f === -1 ? '-' : (typeof f === 'string' ? '(' + f + ')' : f)) + 'x'; }
+  function lineStr(L) { if (L.vert) return 'x = ' + L.x; var t = 'y = ' + (L.m === 0 ? '' : slopeTxt(L.m)), b = fr(Math.abs(L.b || 0)); if (L.b || L.m === 0) t += (L.m === 0 ? (L.b < 0 ? '-' : '') : (L.b < 0 ? ' - ' : ' + ')) + (typeof b === 'string' ? '(' + b + ')' : b); return t; }
+  function lineHtml(L) {   // stacked fractions for a fractional slope or intercept
+    var st = function (f) { var m = /^(-?)(\d+)\/(\d+)$/.exec(String(f)); return m ? (m[1] ? '−' : '') + '<span class="ta-fr"><span>' + m[2] + '</span><span>' + m[3] + '</span></span>' : numTxt(f); };
+    if (L.vert) return 'x = ' + numTxt(L.x);
+    var m = fr(L.m), b = fr(L.b || 0), t = 'y = ';
+    if (m !== 0) t += (m === 1 ? '' : m === -1 ? '−' : st(m)) + 'x';
+    if (b || m === 0) t += (m === 0 ? '' : (b < 0 || /^-/.test(String(b)) ? ' − ' : ' + ')) + (m === 0 ? st(b) : st(String(b).replace(/^-/, '')));
+    return t;
+  }
   function ivar(sp) { return (AD && AD.ivar) ? AD.ivar(sp) : (typeof sp.v === 'string' ? sp.v : 'y'); }
   function fr(n) {   // 8/3 → "8/3" (a non-terminating decimal shown as a fraction)
     if (typeof n !== 'number' || Number.isInteger(n) || Math.abs(n * 100 - Math.round(n * 100)) < 1e-9) return n;
@@ -75,6 +87,7 @@
     if (kind === 'ineq') return esc(ivar(sp)) + ' ' + ({ '>': '>', '<': '<', '>=': '≥', '<=': '≤' }[v.op] || v.op) + ' ' + numTxt(fr(v.n));
     if (kind === 'range') return numTxt(v.lo) + ' ' + (v.il ? '≤' : '<') + ' ' + (v.vr || 'x') + ' ' + (v.ih ? '≤' : '<') + ' ' + numTxt(v.hi);
     if (kind === 'text') return esc(String(v).split('|')[0].replace(/\\/g, '').replace(/^(\d+)-(\d+)$/, '$1–$2'));
+    if (kind === 'line') return lineHtml(v);
     return exprHtml(v);
   }
   function typed(kind, v, sp) {   // what the page's own checker expects in the box
@@ -83,11 +96,12 @@
     if (kind === 'ineq') return ivar(sp) + ' ' + v.op + ' ' + fr(v.n);
     if (kind === 'range') return v.lo + ' ' + (v.il ? '<=' : '<') + ' ' + (v.vr || 'x') + ' ' + (v.ih ? '<=' : '<') + ' ' + v.hi;
     if (kind === 'text') return String(v).split('|')[0].replace(/\\/g, '');
+    if (kind === 'line') return lineStr(v);
     return String(v);
   }
   /* integer factoring of ax² + bx + c (Math 1 Unit 6 'factor' items): "(x + 3)(x + 4)", "3x(x + 4)", "(x + 3)(x − 3)" */
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a; }
-  function coefs(str) { var t = String(str).replace(/\s+/g, '').replace(/−/g, '-').replace(/²/g, '^2'), a = 0, b = 0, c = 0, re = /([+-]?)(\d*\.?\d*)(x(?:\^(\d))?)?/g, m; while ((m = re.exec(t)) && m[0]) { var sg = m[1] === '-' ? -1 : 1, n = m[2] === '' ? 1 : +m[2], k = m[3] ? (m[4] ? +m[4] : 1) : 0; if (!m[3] && m[2] === '') continue; if (k === 2) a += sg * n; else if (k === 1) b += sg * n; else c += sg * n; } return [a, b, c]; }
+  function coefs(str) { var t = String(str).replace(/\s+/g, '').replace(/−/g, '-').replace(/²/g, '^2').replace(/\*/g, '').replace(/\((-?[\d.]+)\)/g, '$1'), a = 0, b = 0, c = 0, re = /([+-]?)(\d*\.?\d*)(x(?:\^(\d))?)?/g, m; while ((m = re.exec(t)) && m[0]) { var sg = m[1] === '-' ? -1 : 1, n = m[2] === '' ? 1 : +m[2], k = m[3] ? (m[4] ? +m[4] : 1) : 0; if (!m[3] && m[2] === '') continue; if (k === 2) a += sg * n; else if (k === 1) b += sg * n; else c += sg * n; } return [a, b, c]; }
   function lin(p, q) { var t = (p === 1 ? '' : p === -1 ? '-' : p) + 'x'; return '(' + t + (q < 0 ? ' - ' + (-q) : q > 0 ? ' + ' + q : '') + ')'; }
   function factorStr(str) {
     var k = coefs(str), a = k[0], b = k[1], c = k[2]; if (!a) return null;
@@ -99,6 +113,7 @@
     return null;
   }
   function rightOf(kind, sp) {   // the right answer in typed form
+    if (AD && AD.name === 'm78') { if (kind === 'ineq') return { op: sp.a.op, n: sp.a.v }; if (kind === 'line') return sp.a; if (kind === 'expr') { var kk = coefs(sp.a); return /x/.test(sp.a) && (kk[0] || kk[1]) && !/[^-+*^().\dx ]/.test(String(sp.a).replace(/\s/g, '')) ? polyStr(kk[0], kk[1], kk[2]) : sp.a; } return sp.a; }
     if (kind === 'ineq') return { op: sp.op, n: (AD && AD.name === 'm12') ? sp.v : sp.n };   // Unit 1/2 specs use n for the question number
     if (kind === 'poly' && sp.ans && typeof sp.ans === 'object') return (window.M && M.pstr) ? M.pstr(sp.ans) : null;
     if (kind === 'factor' && sp.ans && typeof sp.ans === 'object') { var ps = (window.M && M.pstr) ? M.pstr(sp.ans) : null; return ps ? factorStr(ps) : null; }
@@ -157,6 +172,12 @@
   function autoWrongs(kind, right, have) {
     var out = [], n = (have || []).length;
     if (n >= 3) return out;
+    if (kind === 'line' && right && right.m !== undefined) {
+      var ml = right.m, bl = right.b || 0, sm = function (a, b2) { return Math.abs(a.m - b2.m) < 1e-9 && Math.abs((a.b || 0) - (b2.b || 0)) < 1e-9; };
+      [[Number.isInteger(ml) && Number.isInteger(bl) ? { m: bl, b: ml } : { m: ml, b: bl }, 'You switched the slope and the y-intercept. The slope goes with x.'], [{ m: -ml, b: bl }, 'Check the sign of the slope: does the line go up or down from left to right?'],
+       [{ m: (ml !== 0 && Math.abs(ml) !== 1) ? 1 / ml : ml + 1, b: bl }, (ml !== 0 && Math.abs(ml) !== 1) ? 'The slope is rise over run, not run over rise.' : 'Count the rise and the run again between two clear points.'], [{ m: ml, b: -bl }, 'Check the y-intercept: where does the line cross the y-axis?']]
+        .forEach(function (c) { if (out.length + n >= 3) return; if (sm(c[0], right)) return; if ((have || []).some(function (h) { return h.v && h.v.m !== undefined && sm(h.v, c[0]); })) return; out.push({ v: c[0], m: c[1] }); });
+    }
     if (kind === 'ineq' && right && right.op) {
       var FLIP = { '>': '<', '<': '>', '>=': '<=', '<=': '>=' }, STRICT = { '>': '>=', '<': '<=', '>=': '>', '<=': '<' };
       [[{ op: FLIP[right.op], n: right.n }, 'The sign is flipped the wrong way. The sign flips ONLY when you multiply or divide both sides by a negative number.'],
