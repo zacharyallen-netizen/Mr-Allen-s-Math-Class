@@ -498,6 +498,20 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (s19.indexOf("SpaceCut.play('s19-end'") > s19.indexOf("ArcadeSend.round({ level: 'Full mission'") + 400 || o7.indexOf("ArcadeSend.round({ level: 'Full mission'") > o7.indexOf("SpaceCut.play('o7-end'")) fail('I12', 'endings', 'the round must be logged before / with the ending scene');
 }
 
+{ // I13 (Dec 16, 2026): Squeaky Cheeks: The Mansion is a second game with the same math and no violence
+  const sm = fs.readFileSync(path.join(ROOT, 'grade8/squeaky-mansion.html'), 'utf8'), sq = fs.readFileSync(path.join(ROOT, 'grade8/squeaky-cheeks.html'), 'utf8');
+  const cut = (t, a, b) => { const i = t.indexOf(a), j = t.indexOf(b, i); return i < 0 || j < 0 ? '' : t.slice(i, j); };
+  for (const [a, b] of [['function genInt(lv){', 'const PAIRS='], ['function genFrac(lv){', 'const gen=lv'], ['function submit(){', 'function addBeans'], ['function offerBonus(){', 'function skipBonus']])
+    if (!cut(sq, a, b) || cut(sq, a, b) !== cut(sm, a, b)) fail('I13', 'squeaky-mansion.html', 'the math must match Squeaky Cheeks: ' + a);
+  if (cut(sq, 'const FARTS=[', 'const FART=') !== cut(sm, 'const FARTS=[', 'const FART=')) fail('I13', 'squeaky-mansion.html', 'the fart menu must match Squeaky Cheeks');
+  if (!/data-game="Squeaky Cheeks: The Mansion"/.test(sm) || !/data-m="auto"/.test(sm) || !/data-m="keys"/.test(sm) || !/id="pad"/.test(sm)) fail('I13', 'squeaky-mansion.html', 'needs its own game name, Automatic and Arrow keys, and phone buttons');
+  if (!/prefers-reduced-motion/.test(sm) || !/if\(RM\)\{P\.fade=1/.test(sm)) fail('I13', 'squeaky-mansion.html', 'reduced motion must jump, not glide');
+  if (/\b(doom|imp|cacodemon|shotgun|bfg|gun|weapon|blood|kill)\b/i.test(sm.replace(/<style[\s\S]*?<\/style>/, ''))) fail('I13', 'squeaky-mansion.html', 'no guns, violence or names from other games');
+  if (sm.indexOf('ArcadeSend.round(') > sm.indexOf("$('#bNextRoom').addEventListener")) fail('I13', 'squeaky-mansion.html', 'log the round when the room is cleared');
+  const ar = fs.readFileSync(path.join(ROOT, 'grade8/arcade.html'), 'utf8');
+  if (!/href="squeaky-cheeks\.html"/.test(ar) || !/href="squeaky-mansion\.html"/.test(ar) || !/<h3>Squeaky Cheeks: The Mansion<\/h3>/.test(ar)) fail('I13', 'arcade.html', 'both Squeaky Cheeks games need a card (the card name is the High Scores name)');
+}
+
 { // Q1 (Dec 16, 2026): notes review answers
   const u6 = fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes.html'), 'utf8'), u7 = fs.readFileSync(path.join(ROOT, 'grade8/unit7-notes.html'), 'utf8');
   for (const [f, t] of [['unit6-notes.html', u6], ['unit7-notes.html', u7]]) {
