@@ -62,6 +62,10 @@ table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 6pt 0;
 .toc li { margin: 1pt 0; }
 """
 
+def tp_line(aps):
+    k = len(list(aps.glob('tp-*.html')))
+    return f'<li>Targeted Practice: {k} interactive sets, one page each, checked as students work <span class="small">(tp-…)</span></li>' if k else ''
+
 def unit_item(n):
     u = UNITS[n]; d = OUT / f'Unit{n}'; aps = d / 'apps-script'
     pages = [p for p in u['pages'] if (aps / (p + '.html')).exists()]; games = [g for g in u['games'] if (aps / (g + '.html')).exists()]
@@ -72,7 +76,7 @@ def unit_item(n):
          f'<div class="meta"><span><b>File:</b> Unit{n}.zip ({zip_mb:.0f} MB)</span><span><b>Suggested price:</b> {PRICE["unit"]}</span><span><b>Set-up:</b> ~10 min, no coding</span><span><b>Standards:</b> {esc(", ".join("NC." + a for a, _ in stds))}</span></div>']
     h.append('<h3>Listing title + description (copy and paste)</h3><div class="paste">' + esc(para(listing)) + '</div>')
     h.append('<div class="two"><div><h3>What the buyer gets — interactive</h3><ul>' + ''.join(f'<li>{esc(label(p))} <span class="small">({p})</span></li>' for p in pages) +
-             (''.join(f'<li>Game: {esc(GAMES[g][0])} <span class="small">({g})</span></li>' for g in games) or '') + '<li>Menu page (<code>index</code>) linking everything</li><li>Code.gs — the Sheet script (results, reteach lists, High Scores)</li></ul></div>')
+             (''.join(f'<li>Game: {esc(GAMES[g][0])} <span class="small">({g})</span></li>' for g in games) or '') + tp_line(aps) + '<li>Menu page (<code>index</code>) linking everything</li><li>Code.gs — the Sheet script (results, reteach lists, High Scores)</li></ul></div>')
     h.append('<div><h3>What the buyer gets — printables (' + str(len(pdfs)) + ' PDFs)</h3><ul class="small">' + ''.join(f'<li>{esc(f)}</li>' for f in pdfs) + '</ul></div></div>')
     if targets: h.append('<h3>Learning targets (for the listing or preview)</h3><ul>' + ''.join(f'<li>{esc(t)}</li>' for t in targets) + '</ul>')
     if stds: h.append('<div class="box small">' + ' · '.join(f'<b>NC.{esc(a)}</b> {esc(b)}' for a, b in stds) + '</div>')
