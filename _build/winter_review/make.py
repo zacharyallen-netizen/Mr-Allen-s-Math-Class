@@ -71,7 +71,7 @@ SECS = [
   hint='Same base: multiply → add the exponents, divide → subtract. Power of a power → multiply. Anything (not 0) to the 0 power is 1. A negative exponent means flip: 2⁻⁴ = 1/2⁴.',
   intro=box('Same base: <b>multiply → add</b> exponents, <b>divide → subtract</b>. Power of a power → <b>multiply</b>. <b>a⁰ = 1</b>. A <b>negative exponent flips</b> the number: 2⁻⁴ = ' + fr(1, '2⁴') + ' = ' + fr(1, 16) + '. It does NOT make the answer negative.',
             '3⁵ · 3⁻³ = 3⁵⁺⁽⁻³⁾ = 3² = 9.',
-            '“Select all the expressions equal to 1/16” and “Find the value of (power, product and zero exponent).” Nobody got these right on our Check-In, so this section matters most.',
+            '“Select all the expressions equal to ' + fr(1, 16) + '” and “Find the value of (power, product and zero exponent).” Nobody got these right on our Check-In, so this section matters most.',
             'Exponential functions like y = 2ˣ use these rules every day.', sbl(2)),
   probs=[
    dict(n=1, q='Find the value: 2³ · 2²', ans='32', lv=3, sw='2³ · 2²'),

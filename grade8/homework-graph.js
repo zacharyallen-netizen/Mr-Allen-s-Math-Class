@@ -28,8 +28,21 @@
     (g.pts || []).forEach(function (q) { out += '<circle cx="' + f(X(q[0])) + '" cy="' + f(Y(q[1])) + '" r="3.2" fill="' + GOLD + '" stroke="#fff" stroke-width="1"/>'; });
     return '<svg class="hwg xy" viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-hidden="true">' + out + '</svg>';
   }
+  /* Dec 16, 2026: a label like "11/4" or "4 1/3" is drawn as a stacked fraction (no typed fractions) */
+  function lab(x, y, t) {
+    var esc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }, A = ' font-weight="700" fill="' + NAVY + '"';
+    var m = /^(−|-)?(?:(\d+)\s+)?(\d+)\/(\d+)$/.exec(t.trim());
+    if (!m) return '<text x="' + f(x) + '" y="' + y + '" font-size="10.5" text-anchor="middle"' + A + '>' + esc(t) + '</text>';
+    var lead = (m[1] ? '−' : '') + (m[2] || ''), w = 4.6 * Math.max(m[3].length, m[4].length) + 2, lw = lead ? 5.4 * lead.length + 1.5 : 0, fx = x + lw / 2, o = '';
+    if (lead) o += '<text x="' + f(fx - w / 2 - 1.5) + '" y="' + (y - 3) + '" font-size="10.5" text-anchor="end"' + A + '>' + esc(lead) + '</text>';
+    o += '<text x="' + f(fx) + '" y="' + (y - 8.5) + '" font-size="8.5" text-anchor="middle"' + A + '>' + m[3] + '</text>' +
+      '<line x1="' + f(fx - w / 2) + '" y1="' + (y - 6.6) + '" x2="' + f(fx + w / 2) + '" y2="' + (y - 6.6) + '" stroke="' + NAVY + '" stroke-width="1"/>' +
+      '<text x="' + f(fx) + '" y="' + (y + 1) + '" font-size="8.5" text-anchor="middle"' + A + '>' + m[4] + '</text>';
+    return o;
+  }
+
   function nl(g) {
-    var lo = g.lo, hi = g.hi, W = 300, H = 50, pad = 20, s = (W - 2 * pad) / (hi - lo), y = 22, out = '', i, X = function (v) { return pad + (v - lo) * s; };
+    var tall = (g.dots || []).some(function (d) { return /\d\/\d/.test(String(d[1])); }), lo = g.lo, hi = g.hi, W = 300, H = tall ? 56 : 50, pad = 20, s = (W - 2 * pad) / (hi - lo), y = tall ? 28 : 22, out = '', i, X = function (v) { return pad + (v - lo) * s; };
     out += '<path d="M6,' + y + 'H' + (W - 6) + '" stroke="' + NAVY + '" stroke-width="1.5"/><path d="M6,' + y + 'l6,-4v8zM' + (W - 6) + ',' + y + 'l-6,-4v8z" fill="' + NAVY + '"/>';
     var step = g.step || 1, every = g.every || 1, n = Math.round((hi - lo) / step);
     for (i = 0; i <= n; i++) { var v = lo + i * step, whole = Math.abs(v - Math.round(v)) < 1e-9;
@@ -38,7 +51,7 @@
     if (g.op) { var right = g.op.charAt(0) === '>', closed = g.op.length > 1, x0 = X(g.at), x1 = right ? W - 8 : 8;
       out += '<path d="M' + f(x0) + ',' + y + 'H' + x1 + '" stroke="' + GOLD + '" stroke-width="5" stroke-linecap="butt"/><path d="M' + x1 + ',' + y + (right ? 'l-9,-6v12z' : 'l9,-6v12z') + '" fill="' + GOLD + '"/>';
       out += '<circle cx="' + f(x0) + '" cy="' + y + '" r="5.5" fill="' + (closed ? GOLD : '#fff') + '" stroke="' + GOLD + '" stroke-width="2.4"/>'; }
-    (g.dots || []).forEach(function (d, k) { out += '<circle cx="' + f(X(d[0])) + '" cy="' + y + '" r="4" fill="' + GOLD + '" stroke="#fff" stroke-width="1"/><text x="' + f(X(d[0])) + '" y="' + (y - 9) + '" font-size="10.5" font-weight="700" text-anchor="middle" fill="' + NAVY + '">' + String(d[1]).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>'; });
+    (g.dots || []).forEach(function (d, k) { out += '<circle cx="' + f(X(d[0])) + '" cy="' + y + '" r="4" fill="' + GOLD + '" stroke="#fff" stroke-width="1"/>' + lab(X(d[0]), y - 9, String(d[1])); });
     return '<svg class="hwg nl" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-hidden="true">' + out + '</svg>';
   }
   window.HWGraph = { svg: function (g) { try { return g.k === 'nl' ? nl(g) : xy(g); } catch (e) { return ''; } } };

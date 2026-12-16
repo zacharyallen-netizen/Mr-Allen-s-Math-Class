@@ -474,5 +474,17 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/Google Translate|traductor|translat/i.test(rd('privacy.html'))) fail('P1', 'privacy.html', 'must say what Español sends to Google');
 }
 
+{ // P2 (Dec 16, 2026): Digit helper only on learning pages; privacy/terms wording; no typed math in calculator tips
+  const dh = fs.readFileSync(path.join(ROOT, 'digit-helper.js'), 'utf8');
+  if (!/var ALLOW = \/\(notes\|practice\|pretest/.test(dh) || !/DENY = \/\(benchmark_review\|eog_hub\|arcade\)/.test(dh) || !/if \(!allowed\(\)\)/.test(dh)) fail('P2', 'digit-helper.js', 'the allow-list is missing (Digit must not show on games, music, Reset Room or hubs)');
+  const pv = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8'), tm = fs.readFileSync(path.join(ROOT, 'terms.html'), 'utf8');
+  if (/Nothing is sent until you press/.test(pv) || !/Save my work/.test(pv) || !/Ask Digit/.test(pv)) fail('P2', 'privacy.html', 'must describe Save my work and Ask Digit truthfully');
+  if (/No student names or scores are published/.test(tm) || !/last initial/.test(tm)) fail('P2', 'terms.html', 'must say the boards show first name + last initial');
+  for (const f of ['grade8/eog_practice.html', 'math1/eoc_practice.html']) { const t = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (!/function PM\(s\)/.test(t) || /<code class="(k|dz)">[^<]*(\^|sqrt)[^<]*<\/code>/.test(t)) fail('P2', f, 'calculator tips must show rendered math (PM)'); }
+  if (!/function lab\(x, y, t\)/.test(fs.readFileSync(path.join(ROOT, 'grade8/homework-graph.js'), 'utf8'))) fail('P2', 'homework-graph.js', 'number-line labels must stack fractions');
+  const si = fs.readFileSync(path.join(ROOT, 'search-index.js'), 'utf8');
+  if (!/index\.html#settings/.test(si) || !/privacy\.html/.test(si)) fail('P2', 'search-index.js', 'Settings and Privacy must be in the search');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');

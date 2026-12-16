@@ -265,3 +265,10 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   miss. Digit's drawing is a copy of the one in `grade8/skills/sbvideo.js` (keep both the same). `privacy.html` says what Español
   sends to Google. Check: `check_rules.js` P1.
 
+- **P2 (Dec 16, 2026, Zach, after Site review 2: "Digit should only be on notes, practice, targeted practice, pre-tests, etc BUT
+  not on games, music, or reset room").** `digit-helper.js` runs only on pages its `ALLOW` list names (notes, practice, pre-tests,
+  EOG sets, Targeted Practice, Skill Builders lessons, tutorials, reviews, targets) and never on `DENY` (benchmark reviews, hubs,
+  Arcade) or any other page. The privacy page must say that Save my work sends answers as you go, that Ask Digit opens with the
+  school Google account, and the Terms must say the boards show first name + last initial. Calculator tips (EOG / EOC practice)
+  show the math the way Desmos shows it (`PM()`), never carets or typed fractions; number-line labels on Targeted Practice stack
+  their fractions (`lab()` in homework-graph.js). Settings, Privacy and Terms are in the menu search. Check: `check_rules.js` P2.

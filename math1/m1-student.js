@@ -316,7 +316,9 @@
     else load(ROOT + 'grade8/one-at-a-time.js?v=' + V);
     // one Read button per card (student-fx matches both .chk and an inner div.q on some notes pages)
     setTimeout(function () { cards().forEach(function (c) { var r = c.querySelectorAll('.fx-read'); for (var i = 1; i < r.length; i++) r[i].remove(); }); }, 1500);
-    window.__M1S = { adapter: AD.name, typed: typedLeft, state: STATE, disp: disp, exprHtml: exprHtml };
+    /* Dec 16, 2026 (Zach): no extra lock on the 'now you fix it' follow-ups (Unit 3 notes); notes-flow already paces the page */
+  try { [].forEach.call(document.querySelectorAll('[id$="-next"].hide'), function (e) { e.classList.remove('hide'); }); } catch (e) {}
+  window.__M1S = { adapter: AD.name, typed: typedLeft, state: STATE, disp: disp, exprHtml: exprHtml };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
 })();

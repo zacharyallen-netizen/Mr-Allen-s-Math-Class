@@ -13,6 +13,12 @@
 (function () {
   if (window.DigitHelper) return;
   if (/[?&](paper|key|mini)=1/.test(location.search)) return;
+  // Dec 16, 2026 (Zach): Digit only on notes, practice, Targeted Practice, pre-tests, EOG sets, tutorials, reviews and Skill Builders
+  // lessons. Never on games, music, the Reset Room, hub pages or the benchmark reviews (test practice: no hints).
+  var PATH = location.pathname.split('/').pop() || 'index.html';
+  var ALLOW = /(notes|practice|pretest|eog|homework_turn_in|skill-builders-unit|tutorial|review|^volume|screener)/i, DENY = /(benchmark_review|eog_hub|arcade)/i;
+  function allowed() { return ((ALLOW.test(PATH) && !DENY.test(PATH)) || /\/targets\/[^/]+$/.test(location.pathname) && PATH !== 'index.html'); }
+  if (!allowed()) { window.DigitHelper = { on: function () {}, off: function () {}, ask: function () {}, box: function () { return null; }, here: false }; return; }
   var SS = window.SiteSettings;
   var BOX = '.pr-card,.q-card,div.qc,div.q,section.q,#cards > .card,div.np-q,div.chk,div.tw,.prob,.sb-q,.scr-q,.eogq,.q-wrap,.question,.vq,.fi-q,.sb-check';
   var HSEL = '[class*="hint"],[class*="why"],.ta-why,.note,.pr-hintbox,.sw-coach';
@@ -147,7 +153,7 @@
   }
   function on() { mount(); host.classList.remove('off'); document.documentElement.classList.add('dh-on'); try { sessionStorage.removeItem('dh-hide'); } catch (e) { } bubble(W().hi, true); pose('wave'); setTimeout(function () { pose(''); }, 2500); }
   function off() { host.classList.add('off'); document.documentElement.classList.remove('dh-on'); if (SS) SS.stop(); }
-  window.DigitHelper = { on: on, off: off, ask: ask, box: findBox };
+  window.DigitHelper = { on: on, off: off, ask: ask, box: findBox, here: true };
   function start() {
     mount(); hookFX();
     var hidden = false; try { hidden = sessionStorage.getItem('dh-hide') === '1'; } catch (e) { }

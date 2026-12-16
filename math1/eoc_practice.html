@@ -127,6 +127,7 @@ body.key-mode .qt,body.key-mode .qfig,body.key-mode .explain li,body.key-mode .c
 @media print{#site-bar,.sb-local,#dzFab,#dzDock,.score,#send,#scoresend{display:none!important}
  body{background:#fff}.q,.card{border-color:#bbb}.page-wrap{padding:0}}
 </style>
+<style>.kfr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.15}.kfr span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.kfr span:last-child{padding:0 3px}kbd.kk{font:600 .85em "JetBrains Mono",monospace;border:1px solid #9aa3b5;border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff;color:#1E2D4F}</style>
 </head>
 <body>
 <script src="../site-bar.js"></script>
@@ -156,11 +157,11 @@ body.key-mode .qt,body.key-mode .qfig,body.key-mode .explain li,body.key-mode .c
 <div id="dzCardPanel" hidden><div id="dzCardSlot"></div><p class="small-note" id="dzCardNote" hidden>The calculator is open in the panel at the bottom of the screen.</p></div>
 <ol>
 <li><b>Open it.</b> Go to <b>desmos.com/calculator</b>, or use the Desmos button inside the test. You can also tap the green <b>Desmos</b> button at the bottom of this page.</li>
-<li><b>Use parentheses.</b> Type <code class="dz">3(2x-5)</code> and <code class="dz">20(0.8)^x</code>. Press the right arrow to get out of an exponent.</li>
+<li><b>Use parentheses.</b> Type <code class="dz">3(2x−5)</code> and <code class="dz">20(0.8)<sup>x</sup></code>. To make an exponent, press the <kbd class="kk">^</kbd> key (Shift + 6). Press the right arrow to get out of an exponent. To make a fraction, press the <kbd class="kk">/</kbd> key.</li>
 <li><b>Solve an equation.</b> Graph each side as its own line: <code class="dz">y=3x+5</code> and <code class="dz">y=-2x-10</code>. Click where they cross. The <b>x</b>-value of that point is the answer.</li>
 <li><b>Zeros and vertex.</b> Graph the function. Click the gray dots on the graph. Dots on the x-axis are the <b>zeros</b>. The top or bottom dot is the <b>vertex</b>.</li>
 <li><b>Tables.</b> Click <b>+</b> then <b>table</b>. Type the data in the x<sub>1</sub> and y<sub>1</sub> columns.</li>
-<li><b>Regression.</b> Under the table, type <code class="dz">y1~mx1+b</code> for a line of best fit. Type <code class="dz">y1~a·b^x1</code> for an exponential model. Read <b>r</b> (the <b>correlation coefficient</b>), <b>m</b>, <b>b</b>, and <b>a</b> in the box below it.</li>
+<li><b>Regression.</b> Under the table, type <code class="dz">y<sub>1</sub>~mx<sub>1</sub>+b</code> for a line of best fit. Type <code class="dz">y<sub>1</sub>~a·b<sup>x<sub>1</sub></sup></code> for an exponential model. Read <b>r</b> (the <b>correlation coefficient</b>), <b>m</b>, <b>b</b>, and <b>a</b> in the box below it.</li>
 <li><b>Use the model.</b> After a regression, type <code class="dz">14m+b</code> to predict y when x = 14. Type <code class="dz">e1</code> to see the <b>residuals</b>.</li>
 <li><b>Sliders.</b> Type <code class="dz">y=mx+b</code> and click “add slider” to see what m and b do.</li>
 <li><b>Fraction toggle.</b> Type a number like <code class="dz">0.8</code>. Click the small fraction button next to the answer to see it as a fraction.</li>
@@ -229,7 +230,13 @@ function M(n){return n<0?"−"+Math.abs(n):String(n);}                       // 
 function SF(n,d){return '<span class="sf"><span>'+n+'</span><span>'+d+'</span></span>';} // stacked fraction
 function P(a,b){return "("+M(a)+", "+M(b)+")";}
 function X2(v){return v+"<sup>2</sup>";}
-function DZ(s){return '<code class="dz">'+s+'</code>';}
+function PM(s){/* Dec 16, 2026: calculator tips show the math the way Desmos shows it (no carets or typed fractions) */
+  var P='(\\((?:[^()]|\\([^()]*\\))*\\)|[\\d.]+)',D='(\\((?:[^()]|\\([^()]*\\))*\\)|[\\d.]+(?:\\^\\d+)?)';
+  s=String(s).replace(new RegExp(P+'\\/'+D,'g'),function(m,a,b){var u=function(t){return t.charAt(0)==='('?t.slice(1,-1):t;};return '<span class="kfr"><span>'+u(a)+'</span><span>'+u(b)+'</span></span>';});
+  s=s.replace(/\^\(([^()]*)\)/g,'<sup>$1</sup>').replace(/\^([-−]?[A-Za-z0-9.]+)/g,'<sup>$1</sup>');
+  return s.replace(/([xy])1(?![0-9])/g,'$1<sub>1</sub>').replace(/sqrt\(/g,'√(').replace(/\bpi\b/g,'π').replace(/\*/g,' · ').replace(/-/g,'−');
+}
+function DZ(s){return '<code class="dz">'+PM(s)+'</code>';}
 function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});}
 function cm(n){return n.toLocaleString("en-US");}
 var C={navy:"#1E2D4F",muted:"#5B6475",line:"#E3E5EA",axis:"#5B6475",gold:"#E0A800",goldT:"#8A6100",blue:"#1D4ED8",shade:"#C9D6F2",green:"#15803D",red:"#B42318"};

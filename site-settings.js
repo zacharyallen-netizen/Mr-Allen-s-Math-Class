@@ -143,11 +143,11 @@
     en: { title: 'Settings', sub: 'Saved on this device only.', lang: 'Language', en: 'English', es: 'Español', esNote: 'Español uses Google Translate. Math, answer choices and the step-by-step tool stay the same.',
       read: 'Help me read', font: 'Font', fReg: 'Regular', fLex: 'Easy read', fOd: 'OpenDyslexic', size: 'Text size', s0: 'Normal', s1: 'Bigger', s2: 'Biggest', space: 'Roomy spacing', spaceN: 'more space between lines and letters',
       ruler: 'Reading ruler', rulerN: 'a bar follows your mouse to keep your place', tap: 'Tap to hear', tapN: 'tap any sentence and the page reads it', tint: 'Soft colors', tintN: 'a warm tint, less glare',
-      digit: 'Digit helper', digitN: 'Digit waits in the corner. Tap Digit to hear the problem and a hint.', on: 'On', off: 'Off', reset: 'Reset everything', close: 'Close', sample: 'Try it: Solve 3x + 4 = 10. The quick brown fox jumps over the lazy dog.' },
+      digit: 'Digit helper', digitN: 'On notes and practice pages, Digit waits in the corner. Tap Digit to hear the problem and a hint.', on: 'On', off: 'Off', reset: 'Reset everything', close: 'Close', sample: 'Try it: Solve 3x + 4 = 10. The quick brown fox jumps over the lazy dog.' },
     es: { title: 'Ajustes', sub: 'Se guardan solo en este dispositivo.', lang: 'Idioma', en: 'English', es: 'Español', esNote: 'Español usa Google Translate. Las matemáticas, las opciones de respuesta y la herramienta paso a paso no cambian.',
       read: 'Ayuda para leer', font: 'Letra', fReg: 'Normal', fLex: 'Fácil de leer', fOd: 'OpenDyslexic', size: 'Tamaño del texto', s0: 'Normal', s1: 'Más grande', s2: 'Muy grande', space: 'Más espacio', spaceN: 'más espacio entre líneas y letras',
       ruler: 'Regla de lectura', rulerN: 'una barra sigue el ratón para no perder la línea', tap: 'Tocar para escuchar', tapN: 'toca una oración y la página la lee', tint: 'Colores suaves', tintN: 'un tono cálido, menos brillo',
-      digit: 'Ayudante Digit', digitN: 'Digit espera en la esquina. Tócalo para escuchar el problema y una pista.', on: 'Sí', off: 'No', reset: 'Borrar todo', close: 'Cerrar', sample: 'Prueba: Resuelve 3x + 4 = 10. El veloz murciélago hindú comía feliz cardillo y kiwi.' }
+      digit: 'Ayudante Digit', digitN: 'En las páginas de apuntes y práctica, Digit espera en la esquina. Tócalo para escuchar el problema y una pista.', on: 'Sí', off: 'No', reset: 'Borrar todo', close: 'Cerrar', sample: 'Prueba: Resuelve 3x + 4 = 10. El veloz murciélago hindú comía feliz cardillo y kiwi.' }
   };
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function build() {
@@ -210,6 +210,7 @@
   function close() { if (host) host.style.display = 'none'; }
 
   window.SiteSettings = { open: open, close: close, get: function (k) { return S[k]; }, set: set, lang: lang, speak: speak, stop: function () { try { speechSynthesis.cancel(); } catch (e) { } }, speakText: speakText, note: note, root: root };
-  function start() { apply(); if (S.lang === 'es') spanish(); }
+  function hash() { if (location.hash === '#settings') open(); }
+  function start() { apply(); if (S.lang === 'es') spanish(); hash(); window.addEventListener('hashchange', hash); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

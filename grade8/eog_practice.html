@@ -114,6 +114,7 @@ body.class-mode .score{display:none}
 @media(min-width:720px){body.class-mode .two{grid-template-columns:440px 1fr}}
 </style>
 <script src="../brand.js"></script>
+<style>.kfr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.15}.kfr span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.kfr span:last-child{padding:0 3px}kbd.kk{font:600 .85em "JetBrains Mono",monospace;border:1px solid #9aa3b5;border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff;color:#1E2D4F}</style>
 </head>
 <body>
 <!-- SITE-BAR -->
@@ -149,13 +150,13 @@ body.class-mode .score{display:none}
 <h2 style="font-size:24px">Using Desmos</h2>
 <p style="margin:4px 0 8px">On the <b>Calculator OK</b> part of the test, you get a <b>Desmos</b> calculator. Open it from the test’s tool bar. To practice at home, go to <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">desmos.com/calculator</a>.</p>
 <ul class="steps dlist">
-<li><b>Exponents:</b> type <code class="k">^</code>. <code class="k">2^5</code> means 2<sup>5</sup>. Press the right arrow key to get out of the exponent.</li>
-<li><b>Parentheses:</b> use them a lot. <code class="k">(−3)^2</code> is 9, but <code class="k">−3^2</code> is −9.</li>
-<li><b>Fractions:</b> type <code class="k">/</code> to make a fraction. Click the <b>fraction ⇄ decimal</b> button next to an answer to switch how it looks.</li>
-<li><b>Square root:</b> type <code class="k">sqrt</code>. Type <code class="k">pi</code> for π.</li>
+<li><b>Exponents:</b> press the <kbd class="kk">^</kbd> key (Shift + 6). Press 2, then <kbd class="kk">^</kbd>, then 5 to make <code class="k">2<sup>5</sup></code>. Press the right arrow key to get out of the exponent.</li>
+<li><b>Parentheses:</b> use them a lot. <code class="k">(−3)<sup>2</sup></code> is 9, but <code class="k">−3<sup>2</sup></code> is −9.</li>
+<li><b>Fractions:</b> press the <kbd class="kk">/</kbd> key to make a fraction. Click the <b>fraction ⇄ decimal</b> button next to an answer to switch how it looks.</li>
+<li><b>Square root:</b> type the letters <kbd class="kk">sqrt</kbd>. Type the letters <kbd class="kk">pi</kbd> for π. To multiply, press <kbd class="kk">*</kbd> (Shift + 8). Desmos shows a dot.</li>
 <li><b>Solve an equation:</b> graph each side. Type <code class="k">y = 2x + 5</code> and <code class="k">y = 3x + 21</code>. Click the gray dot where the lines cross. The x-value is the answer.</li>
 <li><b>Tables:</b> click <b>+</b>, then <b>table</b>. Type the x and y values. If the dots make a straight line, the table is linear.</li>
-<li><b>Slope from two points:</b> type <code class="k">(y₂ − y₁)/(x₂ − x₁)</code> with real numbers, like <code class="k">(29 − 9)/(6 − 1)</code>.</li>
+<li><b>Slope from two points:</b> type <code class="k"><span class="kfr"><span>y₂ − y₁</span><span>x₂ − x₁</span></span></code> with real numbers, like <code class="k"><span class="kfr"><span>29 − 9</span><span>6 − 1</span></span></code>.</li>
 <li><b>Sliders:</b> type a letter in an equation, like <code class="k">y = kx + 2</code>. Click <b>add slider</b> for k. Drag it to see the line change.</li>
 </ul>
 <div class="btnrow"><button id="dShow" aria-expanded="false" aria-controls="dInline">Show calculator</button><a class="dlink" href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Open Desmos in a new tab</a></div>
@@ -268,7 +269,13 @@ function SF(n,d){return '<span class="sf"><span>'+n+'</span><span>'+d+'</span></
 function P(p){return "("+M(p[0])+", "+M(p[1])+")";}
 function RT(n){return '√<span class="rad">'+n+'</span>';}
 function E(b,e){return b+'<sup>'+e+'</sup>';}
-function K(s){return '<code class="k">'+s+'</code>';}
+function PM(s){/* Dec 16, 2026: calculator tips show the math the way Desmos shows it (no carets or typed fractions) */
+  var P='(\\((?:[^()]|\\([^()]*\\))*\\)|[\\d.]+)',D='(\\((?:[^()]|\\([^()]*\\))*\\)|[\\d.]+(?:\\^\\d+)?)';
+  s=String(s).replace(new RegExp(P+'\\/'+D,'g'),function(m,a,b){var u=function(t){return t.charAt(0)==='('?t.slice(1,-1):t;};return '<span class="kfr"><span>'+u(a)+'</span><span>'+u(b)+'</span></span>';});
+  s=s.replace(/\^\(([^()]*)\)/g,'<sup>$1</sup>').replace(/\^([-−]?[A-Za-z0-9.]+)/g,'<sup>$1</sup>');
+  return s.replace(/([xy])1(?![0-9])/g,'$1<sub>1</sub>').replace(/sqrt\(/g,'√(').replace(/\bpi\b/g,'π').replace(/\*/g,' · ').replace(/-/g,'−');
+}
+function K(s){return '<code class="k">'+PM(s)+'</code>';}
 function MO(s){return '<span class="mono">'+s+'</span>';}
 var C={navy:"#1E2D4F",muted:"#5B6475",line:"#E3E5EA",axis:"#5B6475",gold:"#E0A800",goldT:"#8A6100",blue:"#1D4ED8",red:"#B42318",green:"#15803D"};
 function f1(n){return Math.round(n*10)/10;}

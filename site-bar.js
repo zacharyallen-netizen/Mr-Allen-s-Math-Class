@@ -31,7 +31,7 @@
   var root = me.src.replace(/site-bar\.js(\?.*)?$/, "");          // site root URL
   (function () { var c = document.createElement("script"); c.src = root + "copyright.js?v=20261215a"; document.head.appendChild(c); })();
   // Dec 15, 2026: Settings (Español, help me read, Digit helper): applies what this device saved, on every page
-  window.__SSV = "20261215a"; (function () { var c = document.createElement("script"); c.src = root + "site-settings.js?v=" + window.__SSV; document.head.appendChild(c); })();   // ownership notice on every page (Dec 9, 2026)
+  window.__SSV = "20261216a"; (function () { var c = document.createElement("script"); c.src = root + "site-settings.js?v=" + window.__SSV; document.head.appendChild(c); })();   // ownership notice on every page (Dec 9, 2026)
   var here = location.href.split("#")[0].split("?")[0];
   var rel  = here.indexOf(root) === 0 ? here.slice(root.length) : "";
   if (rel === "" || /\/$/.test(rel)) rel += "index.html";
@@ -98,7 +98,7 @@
     var nv = (/[?&]nav=(side|top)\b/.exec(location.search) || [])[1];
     if (nv) localStorage.setItem("nav-style", nv);
     if (localStorage.getItem("nav-style") !== "top") {
-      var sn = document.createElement("script"); sn.src = root + "side-nav.js?v=20261215a"; document.head.appendChild(sn); return;
+      var sn = document.createElement("script"); sn.src = root + "side-nav.js?v=20261216a"; document.head.appendChild(sn); return;
     }
   } catch (e) {}
   var host = document.createElement("div");

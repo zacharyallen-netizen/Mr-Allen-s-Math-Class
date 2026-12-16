@@ -106,6 +106,10 @@ for t, d, p, tag in [('Website tour video', '2 minutes with Digit: how the site 
                      ('Desmos Graphing Calculator', 'Use only when the problem says Calculator OK.', 'https://www.desmos.com/calculator', 'Calculator'),
                      ('Desmos Scientific Calculator', 'Use only when the problem says Calculator OK.', 'https://www.desmos.com/scientific', 'Calculator')]:
     ent['x:' + t] = [t, d, p, '', tag]
+# Dec 16, 2026: Settings and Privacy
+ent['x:settings'] = ['Settings', 'Español, help me read (dyslexia font, bigger text, reading ruler, tap to hear) and the Digit helper.', 'index.html#settings', 'settings espanol español spanish language translate dyslexia dyslexic font size bigger text read aloud ruler digit helper accessibility', 'Help']
+ent['x:privacy'] = ['Privacy', 'What this website remembers, what it sends to Mr. Allen, and what it never collects.', 'privacy.html', 'privacy data names', 'Info']
+ent['x:terms'] = ['Terms of Use', 'Who owns the site and what you may do with it.', 'terms.html', 'terms copyright', 'Info']
 
 rows = sorted(ent.values(), key=lambda r: (r[4] == 'PDF' or r[4] == 'Answer key', r[0].lower()))
 out = ('/* Built by _build/search_index.py — do not edit by hand. [title, description, path, keywords, tag] */\n'
