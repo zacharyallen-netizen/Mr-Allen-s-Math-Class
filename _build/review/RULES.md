@@ -279,3 +279,10 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   button, and still pictures for reduced motion. It never changes questions, answers, scoring or logging: the ending plays over the
   results AFTER the round is logged, and the Orion-7 ending follows the game's own good / bad result. Check: `check_rules.js` I12.
 
+- **Q1 (Dec 16, 2026, Zach's answers to the notes review, project doc "Notes review (Dec 16 2026)").** In the notes: the FULL
+  standards are listed once at the start ("Standards in these notes", `.std-all`); every later section shows only the code and the
+  "I can" line. Keep the math vocabulary (non-repeating, non-terminating, congruent, supplementary, criterion, graphically,
+  algebraically); simplify the sentences around it, not the terms. A symbol is explained where it first appears (Δ = "change in").
+  No new pictures in the Unit 3 notes. Notes wording changes only with his approval, and the notes PDFs + keys are remade from the
+  pages after any change. Check: `check_rules.js` Q1.
+

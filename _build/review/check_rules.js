@@ -498,5 +498,19 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (s19.indexOf("SpaceCut.play('s19-end'") > s19.indexOf("ArcadeSend.round({ level: 'Full mission'") + 400 || o7.indexOf("ArcadeSend.round({ level: 'Full mission'") > o7.indexOf("SpaceCut.play('o7-end'")) fail('I12', 'endings', 'the round must be logged before / with the ending scene');
 }
 
+{ // Q1 (Dec 16, 2026): notes review answers
+  const u6 = fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes.html'), 'utf8'), u7 = fs.readFileSync(path.join(ROOT, 'grade8/unit7-notes.html'), 'utf8');
+  for (const [f, t] of [['unit6-notes.html', u6], ['unit7-notes.html', u7]]) {
+    if ((t.match(/class="[^"]*std-all/g) || []).length !== 1) fail('Q1', f, 'the full standards are listed once, at the start');
+    if (/<p class="sec-standard">NC\.8\.[A-Z]+\.\d — /.test(t) || /<div class="key"><strong>📌 NC\.8\.SP[^<]*:<\/strong> [A-Z]/.test(t)) fail('Q1', f, 'section boxes show the code and the I can line only');
+  }
+  const ts = fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes-tables-systems.html'), 'utf8');
+  if (!/\(delta\) means/.test(ts) || ts.indexOf('(delta) means') > ts.indexOf('Δy = 6')) fail('Q1', 'unit6-notes-tables-systems.html', 'Δ must be explained before it is used');
+  const u1 = fs.readFileSync(path.join(ROOT, 'grade8/unit1-notes.html'), 'utf8');
+  if (!/[Nn]on-repeating, non-terminating/.test(u1)) fail('Q1', 'unit1-notes.html', 'keep the vocabulary (non-repeating, non-terminating)');
+  if (!/Same-Side Exterior: \(1, 7\), \(2, 8\)/.test(fs.readFileSync(path.join(ROOT, 'grade8/unit4-notes.html'), 'utf8'))) fail('Q1', 'unit4-notes.html', 'the pair list under the picture needs all six types');
+  if (!/id="si-summary"/.test(fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes-slope-intercept.html'), 'utf8'))) fail('Q1', 'unit6-notes-slope-intercept.html', 'summary box missing');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');
