@@ -668,6 +668,7 @@
 <body>
 <script src="../tracker-config.js"></script>
 <script src="../arcade-send.js" data-game="Specimen-19" data-unit="2"></script>
+<script src="space-cutscenes.js?v=20261216a"></script>
 <script src="../site-bar.js"></script>
 <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Specimen-19 — Scientific Notation RPG</h1>
 <div style="max-width:640px;margin:14px auto;background:#fff8e1;border:2px solid #FFC107;border-radius:10px;padding:14px 18px;font-family:'Inter',system-ui,sans-serif">
@@ -897,6 +898,8 @@ function initGame() {
 }
 
 function startGame() {
+  /* Dec 16, 2026: opening cut scene (space-cutscenes.js), once per page load; the shift starts when it ends or is skipped */
+  if (window.SpaceCut && !window.__s19Open) { window.__s19Open = true; return SpaceCut.play('s19-open', {}, startGame); }
   state.sceneIndex = 0;
   state.startTime = Date.now();
   renderScene();
@@ -954,6 +957,7 @@ function renderIntro() {
 }
 
 function renderScene() {
+  if (window.SpaceCut && state.sceneIndex === 4 && !state.cutMid) { state.cutMid = true; return SpaceCut.play('s19-mid', {}, renderScene); }   // cut scene before Containment
   const scene = SCENES[state.sceneIndex];
   setBodyMood(scene.mood);
   state.attempts = 0;
@@ -1219,6 +1223,7 @@ function renderEnding() {
   const integrity = Math.max(0, 100 - state.mistakes * 10);
   const total = SCENES.length;
   const cleared = total - state.mistakes;
+  if (window.SpaceCut && !state.cutEnd) { state.cutEnd = true; setTimeout(function () { SpaceCut.play('s19-end', {}); }, 0); }   // ending cut scene plays over the case file (the round is logged first)
   try { if (window.ArcadeSend) ArcadeSend.round({ level: 'Full mission', score: integrity, details: 'Integrity ' + integrity + '%, ' + state.mistakes + ' mistakes, ' + mm + ':' + ss }); } catch (e) {}
 
   const root = document.getElementById('game-root');

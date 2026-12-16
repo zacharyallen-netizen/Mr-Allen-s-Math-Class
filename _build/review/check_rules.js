@@ -486,5 +486,17 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/index\.html#settings/.test(si) || !/privacy\.html/.test(si)) fail('P2', 'search-index.js', 'Settings and Privacy must be in the search');
 }
 
+{ // I12 (Dec 16, 2026): cut scenes for Specimen-19 and Orion-7
+  const sc = fs.readFileSync(path.join(ROOT, 'grade8/space-cutscenes.js'), 'utf8');
+  for (const n of ['s19-open', 's19-mid', 's19-end', 'o7-open', 'o7-mid', 'o7-end-good', 'o7-end-bad']) if (!sc.includes("'" + n + "'")) fail('I12', 'space-cutscenes.js', 'scene missing: ' + n);
+  if (!/sc-skip/.test(sc) || !/prefers-reduced-motion/.test(sc) || !/Escape/.test(sc)) fail('I12', 'space-cutscenes.js', 'needs Skip, Esc and reduced motion');
+  const s19 = fs.readFileSync(path.join(ROOT, 'grade8/specimen-19.html'), 'utf8'), o7 = fs.readFileSync(path.join(ROOT, 'grade8/orion-7.html'), 'utf8');
+  for (const [f, t, a, b, c] of [['specimen-19.html', s19, "'s19-open'", "'s19-mid'", "'s19-end'"], ['orion-7.html', o7, "'o7-open'", "'o7-mid'", "'o7-end'"]]) {
+    if (!/space-cutscenes\.js\?v=/.test(t) || !t.includes(a) || !t.includes(b) || !t.includes(c)) fail('I12', f, 'cut scene hooks missing');
+    if (!/if \(window\.SpaceCut/.test(t)) fail('I12', f, 'the game must still run without space-cutscenes.js');
+  }
+  if (s19.indexOf("SpaceCut.play('s19-end'") > s19.indexOf("ArcadeSend.round({ level: 'Full mission'") + 400 || o7.indexOf("ArcadeSend.round({ level: 'Full mission'") > o7.indexOf("SpaceCut.play('o7-end'")) fail('I12', 'endings', 'the round must be logged before / with the ending scene');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');

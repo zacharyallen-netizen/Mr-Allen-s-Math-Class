@@ -272,3 +272,10 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   school Google account, and the Terms must say the boards show first name + last initial. Calculator tips (EOG / EOC practice)
   show the math the way Desmos shows it (`PM()`), never carets or typed fractions; number-line labels on Targeted Practice stack
   their fractions (`lab()` in homework-graph.js). Settings, Privacy and Terms are in the menu search. Check: `check_rules.js` P2.
+
+- **I12 (Dec 16, 2026, Zach: "fun and cool looking video shots as cut scenes" for Specimen-19 and Orion-7).** `grade8/space-cutscenes.js`
+  (`SpaceCut.play(name, opts, done)`): an opening, one scene in the middle (before scene 5 of 7) and an ending for each game, drawn on a
+  canvas (original art, no video files), with captions that follow each game's OWN story, a Skip button, Enter / Space / Esc, a Sound
+  button, and still pictures for reduced motion. It never changes questions, answers, scoring or logging: the ending plays over the
+  results AFTER the round is logged, and the Orion-7 ending follows the game's own good / bad result. Check: `check_rules.js` I12.
+

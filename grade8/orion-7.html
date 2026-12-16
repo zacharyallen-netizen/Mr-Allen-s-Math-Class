@@ -684,6 +684,7 @@
 <body>
 <script src="../tracker-config.js"></script>
 <script src="../arcade-send.js" data-game="Orion-7" data-unit="2"></script>
+<script src="space-cutscenes.js?v=20261216a"></script>
 <script src="../site-bar.js"></script>
 
 <div class="wrap">
@@ -1437,6 +1438,8 @@ function newGame() {
 function renderScene() {
   const idx = state.sceneIdx;
   if (idx >= SCENES.length) { showEnding(); return; }
+  /* Dec 16, 2026: cut scene before Containment Failure (space-cutscenes.js) */
+  if (window.SpaceCut && idx === 4 && !state.cutMid) { state.cutMid = true; return SpaceCut.play('o7-mid', {}, renderScene); }
   const sc = SCENES[idx];
   state.wrongCount = 0;
   state.hintUsed = false;
@@ -1704,6 +1707,7 @@ function updateHud() {
 function showEnding() {
   try { if (window.ArcadeSend) ArcadeSend.round({ level: 'Full mission', score: Math.round(state.oxygen), details: state.problemsSolved + '/' + SCENES.length + ' problems solved, ' + state.totalWrong + ' wrong, ' + state.totalHints + ' hints, ' + Math.round(state.oxygen) + '% oxygen left' }); } catch (e) {}
   const good = state.oxygen >= 40;
+  if (window.SpaceCut) setTimeout(function () { SpaceCut.play('o7-end', { good: good }); }, 0);   // ending cut scene plays over the ending card (the round is logged first)
   const modal = document.getElementById('ending-modal');
   modal.classList.remove('good', 'bad');
   modal.classList.add(good ? 'good' : 'bad');
@@ -1786,6 +1790,7 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------- BOOT ---------- */
 newGame();
+if (window.SpaceCut) SpaceCut.play('o7-open', {});   // opening cut scene, once per page load
 </script>
 </body>
 </html>
