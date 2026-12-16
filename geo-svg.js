@@ -176,11 +176,19 @@
     var ang = s.angles || {}, cl = s.colors || {}, names = s.names || ['A', 'B', 'C'];
     var at = { A: [dir(V.A, V.B), dir(V.A, V.C)], B: [dir(V.B, V.C), dir(V.B, V.A)], C: [dir(V.C, V.A), dir(V.C, V.B)] };
     var meas = { A: s.A, B: s.B, C: t.angC };
+    /* Dec 16, 2026 (Zach: angle labels must be easy to read): a long label like (x + 20)° is pushed far enough along the angle's
+       middle line that the words fit between the two sides, but never past 55% of the way to the opposite side. */
+    var fitR = function (k, txt) {
+      var base = (s.arcR || 26) + 22 + txt.length * 2.4, half = txt.length * 16 * 0.56 / 2 + 5, m = Math.max(8, Math.min(170, meas[k])) * Math.PI / 360;
+      var need = half / Math.tan(m), o = ['A', 'B', 'C'].filter(function (x) { return x !== k; }), p = V[k], q = V[o[0]], r = V[o[1]];
+      var alt = Math.abs((r[0] - q[0]) * (q[1] - p[1]) - (q[0] - p[0]) * (r[1] - q[1])) / Math.hypot(r[0] - q[0], r[1] - q[1]);
+      return Math.max(base, Math.min(need, alt * 0.55));
+    };
     ['A', 'B', 'C'].forEach(function (k, i) {
       var a0 = at[k][0], a1 = at[k][1]; if (((a1 - a0) % 360 + 360) % 360 > 180) { var tmp = a0; a0 = a1; a1 = tmp; }
       if (ang[k] !== undefined || Math.abs(meas[k] - 90) < 0.01) {
         var isRight = Math.abs(meas[k] - 90) < 0.01 && (ang[k] === undefined || ang[k] === '90°' || ang[k] === '');
-        markAngle(F, V[k], a0, a1, { label: isRight ? undefined : ang[k], right: isRight, c: cl[k] || (isRight ? 'gray' : 'blue'), r: s.arcR || 26, labelR: (s.arcR || 26) + 22 + String(ang[k] || '').length * 2.4 });
+        markAngle(F, V[k], a0, a1, { label: isRight ? undefined : ang[k], right: isRight, c: cl[k] || (isRight ? 'gray' : 'blue'), r: s.arcR || 26, labelR: fitR(k, String(ang[k] || '')) });
       }
       var mid = a0 + (((a1 - a0) % 360 + 360) % 360) / 2;
       pointName(F, V[k], names[i], mid + 180, 17);
@@ -191,9 +199,9 @@
     if (s.exterior) {                                     // extend the base past A or B and mark the outside angle
       var e = s.exterior, at2 = e.at || 'B';
       if (at2 === 'B') { var X = [V.B[0] + 90, V.B[1]]; F.line(V.B, X, { dash: '7 5' }); F.arrowHead(X, 0, 'navy');
-        markAngle(F, V.B, 0, dir(V.B, V.C), { label: e.label, c: e.c || 'gold', r: 30 }); }
+        markAngle(F, V.B, 0, dir(V.B, V.C), { label: e.label, c: e.c || 'gold', r: 30, labelR: 44 + String(e.label || '').length * 4.4 }); }
       else { var Y = [V.A[0] - 90, V.A[1]]; F.line(V.A, Y, { dash: '7 5' }); F.arrowHead(Y, 180, 'navy');
-        markAngle(F, V.A, dir(V.A, V.C), 180, { label: e.label, c: e.c || 'gold', r: 30 }); }
+        markAngle(F, V.A, dir(V.A, V.C), 180, { label: e.label, c: e.c || 'gold', r: 30, labelR: 44 + String(e.label || '').length * 4.4 }); }
     }
     return V;
   }

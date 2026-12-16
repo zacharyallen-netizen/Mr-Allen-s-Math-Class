@@ -286,3 +286,9 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   No new pictures in the Unit 3 notes. Notes wording changes only with his approval, and the notes PDFs + keys are remade from the
   pages after any change. Check: `check_rules.js` Q1.
 
+- **Q2 (Dec 16, 2026, Zach: "For Unit 4, make sure the labelled angles are easy to read and follow, sometimes those have been
+  difficult").** Angle figures are drawn to scale, and a label never sits on a side, on another label or on the caption. In
+  `geo-svg.js` a long label such as (x + 20)° is pushed along the angle's middle line until it fits between the two sides (`fitR`),
+  and exterior-angle labels get extra room. Hand-drawn SVG diagrams in the notes follow the same rule. In the Volume notes, π
+  answers are tap choices, so the tip there never tells students to type π. Check: `check_rules.js` Q2.
+

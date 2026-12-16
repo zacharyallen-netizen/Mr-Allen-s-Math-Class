@@ -512,5 +512,13 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/id="si-summary"/.test(fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes-slope-intercept.html'), 'utf8'))) fail('Q1', 'unit6-notes-slope-intercept.html', 'summary box missing');
 }
 
+{ // Q2 (Dec 16, 2026): Unit 4 angle labels readable and to scale; Volume tip matches the tap answers
+  const g = fs.readFileSync(path.join(ROOT, 'geo-svg.js'), 'utf8');
+  if (!/var fitR = function/.test(g) || !/labelR: fitR\(k/.test(g)) fail('Q2', 'geo-svg.js', 'long angle labels must be fitted between the sides (fitR)');
+  const u4 = fs.readFileSync(path.join(ROOT, 'grade8/unit4-notes.html'), 'utf8');
+  if (!/polygon points="124\.4,45\.4 80,182 220,182"/.test(u4) || !/polygon points="105,83\.5 60,180 220,180"/.test(u4)) fail('Q2', 'unit4-notes.html', 'the Triangle Angle Sum and Exterior Angle diagrams must stay to scale');
+  if (/To type π/.test(fs.readFileSync(path.join(ROOT, 'grade8/volume.html'), 'utf8'))) fail('Q2', 'volume.html', 'π answers are taps: do not tell students to type π');
+}
+
 if (fails.length) { console.log(fails.length + ' rule check(s) FAILED:\n' + fails.join('\n')); process.exit(1); }
 console.log('All rule checks passed.');
