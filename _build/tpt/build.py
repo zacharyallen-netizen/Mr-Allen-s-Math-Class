@@ -171,9 +171,38 @@ window.TRACKER_CONFIG = { ENDPOINT: '__BASE__', CLASS_CODE: '__CODE__' };
 </script>
 """
 
-def build_page(name, unit, pack_names, kind):
-    src = G8 / (name + '.html')
+def hw_list():
+    """the Targeted Practice sets listed in homework_turn_in.html: [{id, unit, title, pages, ...}]"""
+    m = re.search(r'var HW = (\[.*?\]);\n', read(G8 / 'homework_turn_in.html'), re.S)
+    return json.loads(m.group(1))
+def tp_name(hid): return 'tp-' + hid.replace('.', '_')
+def tp_patch(hid, pages):
+    """one Targeted Practice set as its own pack page: the set is fixed (no ?hw=) and its page pictures ride along"""
+    def patch(html):
+        imgs = {}
+        for n in range(1, pages + 1):
+            f = G8 / 'homework' / 'pages' / f'HW_{hid}-{n}.jpg'
+            imgs[str(n)] = 'data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode()
+        a = "want = q.get('hw')"; assert a in html
+        html = html.replace(a, 'want = ' + json.dumps(hid), 1)
+        a = "src = base + c[0] + '.jpg';"; assert a in html
+        html = html.replace(a, 'src = __TPIMG[c[0]];', 1)
+        a = "'<img src=\"' + base + pnum + '.jpg\" alt"; assert a in html
+        html = html.replace(a, "'<img src=\"' + __TPIMG[pnum] + '\" alt", 1)
+        # buyers have their own class periods, and the printable is in the pack's pdf/ folder
+        a = re.search(r'<label style="flex:0 1 150px">Block<select id="pd">.*?</select></label>', html, re.S); assert a
+        html = html.replace(a.group(0), '<label style="flex:0 1 150px">Class period<input id="pd" type="text" maxlength="8" autocomplete="off" placeholder="for example 3"></label>', 1)
+        a = '<a id="pdf" href="#" target="_blank" rel="noopener">🖨️ Print this Targeted Practice (PDF)</a>'; assert a in html
+        html = html.replace(a, '<span id="pdf" hidden></span>', 1)
+        for x, y in [("' · Block ' + b", "' · Period ' + b"), ('choose your block', 'type your class period'), ('Choose your block at the top.', 'Type your class period at the top.'), ('name and block', 'name and class period')]:
+            assert x in html, x; html = html.replace(x, y)
+        return html.replace('<body', '<script>window.__TPIMG = ' + json.dumps(imgs) + ';</script>\n<body', 1)
+    return patch
+
+def build_page(name, unit, pack_names, kind, src_name=None, patch=None):
+    src = G8 / ((src_name or name) + '.html')
     html = read(src)
+    if patch: html = patch(html)
     if '<head>' not in html: html = html.replace('<html lang="en">', '<html lang="en"><head>', 1)
     # 1. static scripts and styles
     code_map, css_map, static_js = {}, {}, []
@@ -214,6 +243,8 @@ def build_page(name, unit, pack_names, kind):
         if href.startswith('#') or href.startswith('mailto:') or href.startswith('javascript:'): return m.group(0)
         if re.match(r'https?:', href): return m.group(0)
         base = href.split('?')[0].split('#')[0]; nm = Path(base).stem
+        hm = re.search(r'[?&]hw=([\w.]+)', href)
+        if hm and tp_name(hm.group(1)) in pack_names: return '<a' + before + 'href="__BASE__?p=' + tp_name(hm.group(1)) + '"' + after + '>'
         if base.endswith('.pdf'): return '<a' + before + 'href="#" data-pdf="1" hidden' + after + '>'
         if nm in pack_names: return '<a' + before + 'href="__BASE__?p=' + nm + '"' + after + '>'
         return '<a' + before + 'href="__BASE__"' + after + '>'
@@ -257,7 +288,7 @@ def build_code_gs(unit):
     s = scrub(s).replace('__CODE__', 'my-class')
     return s + CODE_GS_EXTRA
 
-def hub(unit, pages, games):
+def hub(unit, pages, games, tps=()):
     rows = {}
     for p in pages:
         t, g = next(((t, g) for rx, t, g in LABELS if re.search(rx, p)), (p, 'More'))
@@ -269,6 +300,8 @@ def hub(unit, pages, games):
     for g in ['Learn', 'Practice', 'Check', 'Extra help', 'More']:
         if g not in rows: continue
         html.append('<h2>' + g + '</h2><div class="grid">' + ''.join('<a class="card" href="__BASE__?p=' + p + '">' + t + '</a>' for p, t in rows[g]) + '</div>')
+    if tps:
+        html.append('<h2>Targeted Practice</h2><div class="grid">' + ''.join('<a class="card" href="__BASE__?p=' + p + '">' + t + '<small>one problem at a time, checked right away</small></a>' for p, t in tps) + '</div>')
     if games:
         html.append('<h2>Games</h2><div class="grid">' + ''.join('<a class="card" href="__BASE__?p=' + g + '">' + GAME_TITLES.get(g, g) + '<small>scores go to your teacher</small></a>' for g in games) + '</div>')
     html.append('<p class="note">Your work is saved on this device. When you press Send, it goes to your teacher\'s private Google Sheet and nowhere else.</p></div></body></html>')
@@ -277,7 +310,7 @@ def hub(unit, pages, games):
 README = """HOW TO SET UP THIS UNIT (about 10 minutes, no coding)
 
 What you get
-  apps-script/   the interactive pages (notes, practice, pre-test, EOG practice, Skill Builders, games) + Code.gs
+  apps-script/   the interactive pages (notes, practice, Targeted Practice, pre-test, EOG practice, Skill Builders, games) + Code.gs
   pdf/           printable notes, practice, pre-test, answer keys, anchor chart, Targeted Practice sheets
   LISTING.txt    a description you can reuse
 
@@ -311,7 +344,7 @@ Printables: everything in pdf/ prints as-is. Answer keys are separate files.
 Questions or a problem? Reply on the product page.
 """
 
-def listing(unit, pages, games, pdfs):
+def listing(unit, pages, games, pdfs, tps=()):
     return f"""{unit['title']} — Interactive Notes, Practice, Pre-Test, EOG Practice, Games + Printables (8th Grade Math, NC standards)
 
 A complete unit that runs from your own Google account: students work one problem at a time, every problem has a
@@ -320,6 +353,7 @@ through equations. Results (right/wrong on every question, minutes worked, game 
 Sheet that only you can open, with reteach lists that fill in by themselves.
 
 Interactive (link from Google Classroom): {', '.join(next((t for rx, t, g in LABELS if re.search(rx, p)), p) for p in pages)}.
+Targeted Practice ({len(tps)} interactive sets; each problem is a number or a tap, checked right away, with a hint and a note that names the mistake): {', '.join(t for p, t in tps) or 'printable only'}.
 Games: {', '.join(GAME_TITLES.get(g, g) for g in games) or 'none for this unit'}.
 Printables ({len(pdfs)} PDFs): notes (blank + key), practice (blank + key), pre-test (+ key), Targeted Practice sheets, anchor chart.
 
@@ -399,10 +433,14 @@ def build_unit(n):
     (out / 'apps-script').mkdir(parents=True); (out / 'pdf').mkdir()
     pages = [p for p in unit['pages'] if (G8 / (p + '.html')).exists()]
     games = [g for g in unit['games'] if (G8 / (g + '.html')).exists()]
-    names = set(pages + games)
+    hws = [h for h in hw_list() if str(h['unit']) == str(n)]
+    tps = [(tp_name(h['id']), 'Targeted Practice ' + h['id'] + ' — ' + h['title']) for h in hws]
+    names = set(pages + games) | {p for p, t in tps}
     for p in pages + games:
         print(' ', p); (out / 'apps-script' / (p + '.html')).write_text(build_page(p, unit, names, 'game' if p in games else 'page'), encoding='utf8')
-    (out / 'apps-script' / 'index.html').write_text(hub(unit, pages, games), encoding='utf8')
+    for h in hws:
+        print(' ', tp_name(h['id'])); (out / 'apps-script' / (tp_name(h['id']) + '.html')).write_text(build_page(tp_name(h['id']), unit, names, 'page', src_name='homework_turn_in', patch=tp_patch(h['id'], h['pages'])), encoding='utf8')
+    (out / 'apps-script' / 'index.html').write_text(hub(unit, pages, games, tps), encoding='utf8')
     (out / 'apps-script' / 'Code.gs').write_text(build_code_gs(unit), encoding='utf8')
     pdfs = []
     for pat in unit['pdf']:
@@ -411,13 +449,13 @@ def build_unit(n):
     pdfs = sorted({f for f in pdfs if not re.search(r'Unit\d_\d', f.name)}, key=lambda f: f.name)   # Unit3_4 (two units) stays out of a one-unit pack
     for f in pdfs: shutil.copy(f, out / 'pdf' / f.name)
     (out / 'README.txt').write_text(README, encoding='utf8')
-    (out / 'LISTING.txt').write_text(listing(unit, pages, games, pdfs), encoding='utf8')
+    (out / 'LISTING.txt').write_text(listing(unit, pages, games, pdfs, tps), encoding='utf8')
     z = OUT / f'Unit{n}.zip'
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(out.rglob('*')):
             if f.is_file(): zf.write(f, f.relative_to(OUT))
     sizes = sorted(((f.stat().st_size // 1024, f.name) for f in (out / 'apps-script').glob('*.html')), reverse=True)
-    print(f'Unit {n}: {len(pages)} pages, {len(games)} games, {len(pdfs)} PDFs → {z} ({z.stat().st_size // 1024} KB); largest page {sizes[0][1]} {sizes[0][0]} KB')
+    print(f'Unit {n}: {len(pages)} pages, {len(hws)} Targeted Practice, {len(games)} games, {len(pdfs)} PDFs → {z} ({z.stat().st_size // 1024} KB); largest page {sizes[0][1]} {sizes[0][0]} KB')
 
 if __name__ == '__main__':
     arg = sys.argv[1] if len(sys.argv) > 1 else '3'
