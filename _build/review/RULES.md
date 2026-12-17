@@ -293,6 +293,11 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **I15 (Dec 17, 2026, Zach: "Proceed with the Scientific Notation Game").** `grade8/warp-courier.html`: every answer is a tap,
   numbers are kept exact (digits × 10^e, never floats) so the right answer is always exactly right, every wrong choice is a named
   common mistake with its own note, 3 tries then the steps, and a score is logged per route. Check: `check_rules.js` I15.
+- **I16 (Dec 17, 2026, Zach: "Add the final movies to Integer Knockout and Root Rocket", with a rocket blowing up in Root Rocket).**
+  `grade8/finale-movies.js`: Integer Knockout plays a movie only after a WIN (the title belt after the last opponent);
+  Root Rocket plays one after every mission (a parade with 7+ perfect landings or the Commander mission) with a cartoon test rocket
+  blowing up on Pad 2 (nobody on board). The round is logged BEFORE the movie, Skip / Enter / Space / Esc work, reduced motion =
+  still pictures, and every rocket, belt and person is original (no real company, logo or rocket design). Check: `check_rules.js` I16.
 
 - **Q1 (Dec 16, 2026, Zach's answers to the notes review, project doc "Notes review (Dec 16 2026)").** In the notes: the FULL
   standards are listed once at the start ("Standards in these notes", `.std-all`); every later section shows only the code and the

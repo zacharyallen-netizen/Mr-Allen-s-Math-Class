@@ -105,6 +105,7 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
 <script src="../arcade-send.js" data-game="Integer Knockout" data-unit="F"></script>
 <script src="../site-bar.js"></script>
 <script src="arcade-fx.js?v=20261111a"></script>
+<script src="finale-movies.js?v=20261217a"></script>
 
 <div id="app">
   <div id="hud">
@@ -676,6 +677,8 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
     $('bNext').hidden = !won || G.oi === OPP.length - 1;
     $('menu').hidden = true; $('end').hidden = false; $('over').hidden = false;
     try { if (window.ArcadeSend) ArcadeSend.round({ level: G.o.name, score: G.score, details: (won ? 'Won by K.O.' : 'Lost') + ' · ' + G.first + '/' + G.asked + ' right first try · avg ' + avg.toFixed(1) + ' s' + (list.length ? ' · missed: ' + list.slice(0, 8).map(function (p) { return p.text + ' = ' + fmt(p.ans); }).join('; ') : '') }); } catch (e) {}
+    // finale movie after a win (finale-movies.js, Dec 17, 2026); the round is already logged above
+    if (won && window.Finale) { var fo = OPP[G.oi]; Finale.play('ik', { full: G.oi === OPP.length - 1, opp: { name: fo.name, skin: fo.skin, hair: fo.hair, trunks: fo.trunks }, next: G.oi < OPP.length - 1 ? OPP[G.oi + 1].name : '', score: G.score, right: G.first + '/' + G.asked }, function () { var nb = $('bNext'); (nb.hidden ? $('bAgain') : nb).focus(); }); }
   }
   function togglePause() { if (!G || G.over) return; G.paused = !G.paused; $('pauseBtn').textContent = G.paused ? 'Play' : 'Pause'; note('info', G.paused ? 'Paused. Press P or Play.' : '', G.paused ? 0 : 1); }
 

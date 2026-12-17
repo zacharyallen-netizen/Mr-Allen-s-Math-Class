@@ -73,6 +73,7 @@ a.back{color:#9fb0ff;font:700 14px Inter,sans-serif}
 <script src="../arcade-send.js" data-game="Root Rocket" data-unit="1"></script>
 <script src="../site-bar.js"></script>
 <script src="arcade-fx.js?v=20261111a"></script>
+<script src="finale-movies.js?v=20261217a"></script>
 
 <div id="app">
   <div id="hud">
@@ -366,7 +367,10 @@ a.back{color:#9fb0ff;font:700 14px Inter,sans-serif}
     $('startCard').hidden = true; ec.hidden = false; $('over').hidden = false;
     $('againB').onclick = function () { startMission(G.L.id); };
     $('lvB').onclick = levels;
-    if (per >= 7) { sfx('win'); fx('confetti', innerWidth / 2, innerHeight / 3); }
+    var cheer = function () { if (per >= 7) { sfx('win'); fx('confetti', innerWidth / 2, innerHeight / 3); } };
+    // finale movie (finale-movies.js, Dec 17, 2026): landing, parade (7+ perfect or Commander), the Pad 2 test rocket; the round is already logged above
+    if (window.Finale) Finale.play('rr', { full: per >= 7 || G.L.id === 'commander', level: G.L.name, perfect: per, score: G.score }, function () { cheer(); var b = $('againB'); if (b) b.focus(); });
+    else cheer();
   }
   function levels() {
     $('endCard').hidden = true; $('startCard').hidden = false; $('over').hidden = false; if (G) G.st = 'menu';

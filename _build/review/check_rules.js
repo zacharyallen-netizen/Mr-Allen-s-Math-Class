@@ -526,6 +526,14 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/<h3>Warp Courier<\/h3>/.test(ar)) fail('I15', 'arcade.html', 'Warp Courier needs its card (the card name is the High Scores name)');
 }
 
+{ // I16 (Dec 17, 2026): finale movies for Integer Knockout and Root Rocket
+  const fm = fs.readFileSync(path.join(ROOT, 'grade8/finale-movies.js'), 'utf8'), ik = fs.readFileSync(path.join(ROOT, 'grade8/integer-knockout.html'), 'utf8'), rr = fs.readFileSync(path.join(ROOT, 'grade8/root-rocket.html'), 'utf8');
+  if (!/prefers-reduced-motion/.test(fm) || !/'Escape'/.test(fm) || !/> 900\) finish\(\)/.test(fm)) fail('I16', 'finale-movies.js', 'needs Skip/Esc after 0.9 s and reduced motion');
+  if (/space ?x|falcon|starship|punch-out|mike tyson/i.test(fm)) fail('I16', 'finale-movies.js', 'no real company, rocket or game names');
+  if (!/finale-movies\.js\?v=/.test(ik) || !/if \(won && window\.Finale\)/.test(ik) || ik.indexOf("Finale.play('ik'") < ik.indexOf('ArcadeSend.round({ level: G.o.name')) fail('I16', 'integer-knockout.html', 'movie only after a win, after the round is logged');
+  if (!/finale-movies\.js\?v=/.test(rr) || !/if \(window\.Finale\) Finale\.play\('rr'/.test(rr) || rr.indexOf("Finale.play('rr'") < rr.indexOf('ArcadeSend.round({ level: G.L.name')) fail('I16', 'root-rocket.html', 'movie after the round is logged');
+}
+
 { // Q1 (Dec 16, 2026): notes review answers
   const u6 = fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes.html'), 'utf8'), u7 = fs.readFileSync(path.join(ROOT, 'grade8/unit7-notes.html'), 'utf8');
   for (const [f, t] of [['unit6-notes.html', u6], ['unit7-notes.html', u7]]) {
