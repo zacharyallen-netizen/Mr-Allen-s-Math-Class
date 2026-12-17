@@ -23,7 +23,7 @@ GF = 'https://fonts.goo' + 'gleapis.com/css2?family=Inter:wght@400;500;600;700;8
 
 UNITS = {
     1: dict(title='Unit 1 — Real Numbers', pages=['unit1-notes', 'unit1-practice-1', 'unit1-practice-2', 'unit1-pretest', 'unit1-eog', 'unit1-eog-v2', 'skill-builders-unit1', 'skill-builders-unit1-practice'],
-            games=['Casino_Irrationale', 'root-rocket', 'nitro-numbers', 'integer-knockout', 'neon-integer-assault'], pdf=['Unit1_*', 'anchor-charts/Unit1_*', 'homework/HW_1.*']),
+            games=['Casino_Irrationale', 'root-rocket', 'nitro-numbers', 'integer-knockout', 'neon-integer-assault', 'squeaky-cheeks', 'squeaky-mansion'], pdf=['Unit1_*', 'anchor-charts/Unit1_*', 'homework/HW_1.*']),
     2: dict(title='Unit 2 — Exponents & Scientific Notation', pages=['unit2-notes-exponents', 'unit2-notes-sci-notation', 'unit2-practice-exponents-1', 'unit2-practice-exponents-2', 'unit2-practice-sci-notation-1', 'unit2-practice-sci-notation-2', 'unit2-pretest-exponents', 'unit2-pretest-sci-notation', 'unit2-eog', 'unit2-eog-v2', 'skill-builders-unit2', 'skill-builders-unit2-practice'],
             games=['warp-courier', 'specimen-19', 'orion-7', 'exponent-dash', 'exponent-solitaire'], pdf=['Unit2_*', 'anchor-charts/Unit2_*', 'homework/HW_2.*']),
     3: dict(title='Unit 3 — Linear Equations & Inequalities', pages=['unit3-notes', 'unit3-practice-1', 'unit3-practice-2', 'unit3-pretest', 'unit3-eog', 'unit3-eog-v2', 'skill-builders-unit3', 'skill-builders-unit3-practice'],
@@ -58,6 +58,8 @@ GAMES = {  # name: (title, unit label, one-line blurb for the listing)
     'root-rocket': ('Root Rocket', 'Unit 1 · Square roots', 'Land the rocket at a square root: trap it between two perfect squares, then estimate to the tenth.'),
     'nitro-numbers': ('Nitro Numbers', 'Fact fluency', 'Neon hover racer: steer through the gate with the right answer (times tables, integers, squares and roots).'),
     'integer-knockout': ('Integer Knockout', 'Integer fluency', 'Arcade boxing: every punch is an integer answer; a coach explains the rule you missed.'),
+    'squeaky-cheeks': ('Squeaky Cheeks', 'Integer & fraction fluency', 'Silly party game: answer integer and fraction problems to power up the gas meter and clear the room (PG toot humor).'),
+    'squeaky-mansion': ('Squeaky Cheeks: The Mansion', 'Integer & fraction fluency', 'The same toot-powered math in a first-person mansion: clear a room and the door opens to the next (Automatic or arrow-key moving).'),
     'neon-integer-assault': ('Neon Integer Assault', 'Integer equations', 'Invaders and a number centipede: shoot the target that solves the equation.'),
     'warp-courier': ('Warp Courier', 'Unit 2 · Scientific notation', 'Space delivery on a power-of-10 highway: a wrong exponent lands the ship 10 or 100 times off.'),
     'specimen-19': ('Specimen-19', 'Unit 2 · Scientific notation', 'Scientific-notation RPG: convert and compute through the lab.'),
