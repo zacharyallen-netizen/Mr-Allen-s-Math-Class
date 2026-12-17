@@ -512,6 +512,13 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/href="squeaky-cheeks\.html"/.test(ar) || !/href="squeaky-mansion\.html"/.test(ar) || !/<h3>Squeaky Cheeks: The Mansion<\/h3>/.test(ar)) fail('I13', 'arcade.html', 'both Squeaky Cheeks games need a card (the card name is the High Scores name)');
 }
 
+{ // I14 (Dec 17, 2026): UFO Blaster Sector 2 (systems) is an add-on; Sector 1 unchanged
+  const ub = fs.readFileSync(path.join(ROOT, 'grade8/ufo_blaster.html'), 'utf8'), up = fs.readFileSync(path.join(ROOT, 'grade8/ufo-plus.js'), 'utf8');
+  if (!/ufo-plus\.js\?v=/.test(ub)) fail('I14', 'ufo_blaster.html', 'must load ufo-plus.js');
+  if ((ub.match(/ufos: \[\[/g) || []).length !== 8 || !ub.includes('ufos: [[-2, -3], [0, 1], [2, 5]]')) fail('I14', 'ufo_blaster.html', 'Sector 1 levels must stay the same');
+  if (!/typeof LEVELS === 'undefined'/.test(up) || !/data-a="none"/.test(up) || !/id="xf-x"/.test(up) || !/X\.miss >= 3\) reveal/.test(up)) fail('I14', 'ufo-plus.js', 'needs the guard, the how-many tap, number boxes for the point and the 3-try reveal');
+}
+
 { // Q1 (Dec 16, 2026): notes review answers
   const u6 = fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes.html'), 'utf8'), u7 = fs.readFileSync(path.join(ROOT, 'grade8/unit7-notes.html'), 'utf8');
   for (const [f, t] of [['unit6-notes.html', u6], ['unit7-notes.html', u7]]) {

@@ -285,6 +285,11 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   all original (no Doom names, art, sounds or monsters), with no guns, no aiming and no violence. Students choose Automatic or Arrow keys
   (phones get buttons), and reduced motion never glides or shakes. The round is logged when a room is cleared, before the door walk.
   Check: `check_rules.js` I13.
+- **I14 (Dec 17, 2026, Zach: "incorporate Systems of Equations into the UFO Blaster game as a higher level" and "upgrade the graphics").**
+  `grade8/ufo-plus.js` adds Sector 2: Crossfire (6 levels): two squadrons on two lines, then "how many times do the paths cross?" (tap)
+  and the crossing point as two NUMBER boxes, every wrong answer names the mistake, 3 tries then the point is shown and checked.
+  Sector 1 levels, answers and points are unchanged, and the game runs without the add-on. Graphics are looks only.
+  Check: `check_rules.js` I14.
 
 - **Q1 (Dec 16, 2026, Zach's answers to the notes review, project doc "Notes review (Dec 16 2026)").** In the notes: the FULL
   standards are listed once at the start ("Standards in these notes", `.std-all`); every later section shows only the code and the
