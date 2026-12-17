@@ -519,6 +519,13 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/typeof LEVELS === 'undefined'/.test(up) || !/data-a="none"/.test(up) || !/id="xf-x"/.test(up) || !/X\.miss >= 3\) reveal/.test(up)) fail('I14', 'ufo-plus.js', 'needs the guard, the how-many tap, number boxes for the point and the 3-try reveal');
 }
 
+{ // I15 (Dec 17, 2026): Warp Courier (scientific notation game)
+  const wc = fs.readFileSync(path.join(ROOT, 'grade8/warp-courier.html'), 'utf8'), ar = fs.readFileSync(path.join(ROOT, 'grade8/arcade.html'), 'utf8');
+  if (!/data-game="Warp Courier"/.test(wc) || !/ArcadeSend\.round\(\{ level: R\.name, score: G\.score/.test(wc)) fail('I15', 'warp-courier.html', 'must log through arcade-send.js with a score per route');
+  if (!/function norm\(I, e\)/.test(wc) || !/G\.tries >= 3/.test(wc) || /<input/.test(wc)) fail('I15', 'warp-courier.html', 'exact numbers, 3 tries, taps only');
+  if (!/<h3>Warp Courier<\/h3>/.test(ar)) fail('I15', 'arcade.html', 'Warp Courier needs its card (the card name is the High Scores name)');
+}
+
 { // Q1 (Dec 16, 2026): notes review answers
   const u6 = fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes.html'), 'utf8'), u7 = fs.readFileSync(path.join(ROOT, 'grade8/unit7-notes.html'), 'utf8');
   for (const [f, t] of [['unit6-notes.html', u6], ['unit7-notes.html', u7]]) {

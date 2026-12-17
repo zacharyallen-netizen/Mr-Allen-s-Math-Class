@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Warp Courier — Scientific Notation</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+/* Warp Courier (Dec 17, 2026, Zach: "Proceed with the Scientific Notation Game").
+   A space delivery run on the Power Highway: a number line where every step is ×10.
+   The answer you tap is where your ship warps to, so a wrong exponent lands you 10 times too far or too short. */
+:root{--gold:#FFC107;--gold2:#E0A800;--cyan:#43f7ff;--pink:#ff5ca8;--grn:#4dff9a;--red:#ff5d6c;--ink:#f3f5ff;--dim:#a9b2d8;--panel:rgba(12,10,36,.86);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#07051a;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#2a1460 0%,#0b0828 45%,#07051a 100%)}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.back{font:600 14px Inter,sans-serif;color:var(--cyan);text-decoration:none;border:1.5px solid rgba(67,247,255,.5);padding:7px 12px;border-radius:8px}
+.logo{font-family:"Press Start 2P",monospace;font-size:clamp(15px,2.4vw,24px);color:var(--gold);text-shadow:3px 3px 0 #7a2bff,0 0 14px rgba(255,193,7,.5);letter-spacing:1px}
+.logo small{display:block;font-size:.42em;color:var(--cyan);text-shadow:none;margin-top:6px;letter-spacing:2px}
+.sp{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;min-width:78px}
+.chip b{display:block;font:700 18px "JetBrains Mono",monospace;color:var(--gold)}
+.chip span{font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.btn{font:700 15px Inter,sans-serif;border-radius:10px;padding:9px 14px;cursor:pointer;border:2px solid var(--cyan);background:transparent;color:var(--cyan);min-height:44px}
+.btn:hover{background:rgba(67,247,255,.12)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:#1b1200}
+.btn.go:hover{background:#ffd54f}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:2px solid rgba(122,43,255,.6);box-shadow:0 0 30px rgba(122,43,255,.35);background:#050418}
+#sky{display:block;width:100%;height:auto;aspect-ratio:1280/440}
+.panel{margin-top:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.mission{font-size:15px;color:var(--dim);margin-bottom:6px}
+.mission b{color:var(--cyan)}
+.q{font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1.35;margin:4px 0 12px}
+.q .num,.choice .num{font-family:"JetBrains Mono",monospace;color:var(--gold);white-space:nowrap}
+.num sup{font-size:.62em;vertical-align:super;line-height:0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.choices{grid-template-columns:1fr}}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;font:600 clamp(18px,2.2vw,24px) Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:60px}
+.choice .k{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 15px "JetBrains Mono",monospace;background:rgba(67,247,255,.15);color:var(--cyan)}
+.choice:hover:not(:disabled){border-color:var(--cyan);background:rgba(67,247,255,.08)}
+.choice:disabled{cursor:default}
+.choice.no{opacity:.45;text-decoration:line-through;border-color:var(--red)}
+.choice.yes{border-color:var(--grn);background:rgba(77,255,154,.14)}
+.choice.glow{border-color:var(--grn);box-shadow:0 0 0 3px rgba(77,255,154,.35);animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(77,255,154,.12)}}
+.lock{margin:2px 0 10px;font-size:14px;color:var(--gold);min-height:20px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.note{margin-top:12px;border-radius:10px;padding:10px 14px;font-size:17px;line-height:1.45;display:none}
+.note.on{display:block}
+.note.bad{background:rgba(255,93,108,.12);border-left:5px solid var(--red)}
+.note.ok{background:rgba(77,255,154,.12);border-left:5px solid var(--grn)}
+.note.hint{background:rgba(255,193,7,.12);border-left:5px solid var(--gold)}
+.note .steps{margin:8px 0 0;padding-left:20px}
+.note .steps li{margin:4px 0}
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(5,4,20,.82);padding:16px;overflow:auto}
+.card{max-width:760px;width:100%;background:#120d33;border:2px solid var(--gold);border-radius:18px;padding:22px 24px;box-shadow:0 0 40px rgba(255,193,7,.25)}
+.card h1,.card h2{font-family:"Press Start 2P",monospace;color:var(--gold);font-size:clamp(16px,2.6vw,24px);line-height:1.4;margin:0 0 12px}
+.card p,.card li{font-size:17px;line-height:1.5}
+.card ol{padding-left:22px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.route{text-align:left;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.2);border-radius:12px;padding:12px;color:var(--ink);cursor:pointer;font:15px Inter,sans-serif;min-height:44px}
+.route b{display:block;font-size:17px;color:var(--cyan);margin-bottom:4px}
+.route .best{display:block;margin-top:6px;color:var(--gold);font-size:13px}
+.route[aria-pressed="true"]{border-color:var(--gold);background:rgba(255,193,7,.1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stats div{background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center;font-size:14px;color:var(--dim)}
+.stats b{display:block;font:700 24px "JetBrains Mono",monospace;color:var(--gold)}
+.missed{font-size:15px;color:var(--dim)}
+.missed li{margin:3px 0}
+</style>
+</head>
+<body>
+<script src="../tracker-config.js"></script>
+<script src="../arcade-send.js" data-game="Warp Courier" data-unit="2"></script>
+<script src="../site-bar.js"></script>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="arcade.html">← The Arcade</a>
+    <div class="logo">WARP COURIER<small>SCIENTIFIC NOTATION DELIVERIES</small></div>
+    <div class="sp"></div>
+    <div class="chips">
+      <div class="chip"><b id="cJump">1/10</b><span>Delivery</span></div>
+      <div class="chip"><b id="cScore">0</b><span>Score</span></div>
+      <div class="chip"><b id="cStreak">0</b><span>Streak</span></div>
+    </div>
+    <span id="sndBox"></span>
+    <button class="btn" id="bRoutes" type="button">Routes</button>
+  </div>
+
+  <div class="stage"><canvas id="sky" width="1280" height="440" aria-label="The Power Highway. Each step to the right is 10 times bigger."></canvas></div>
+
+  <div class="panel" aria-live="polite">
+    <div class="mission" id="mission"></div>
+    <div class="q" id="q"></div>
+    <div class="lock" id="lock"></div>
+    <div class="choices" id="choices"></div>
+    <div class="row"><button class="btn" id="bHint" type="button">Hint</button></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<div class="overlay" id="start">
+  <div class="card">
+    <h1>WARP COURIER</h1>
+    <p>You fly packages across the galaxy on the <b>Power Highway</b>. Every step to the right is <b>10 times bigger</b>. Every step to the left is 10 times smaller.</p>
+    <ol>
+      <li>Read the delivery.</li>
+      <li>Tap the answer. Your ship warps to that number.</li>
+      <li>Land on the planet to deliver. Miss, and you land 10 or 100 times too far, or too short.</li>
+    </ol>
+    <p>Keys 1 to 4 tap the answers. You get 3 tries. Press <b>Hint</b> if you are stuck.</p>
+    <h2>PICK A ROUTE</h2>
+    <div class="routes" id="routes"></div>
+    <div class="row"><button class="btn go" id="bGo" type="button">Start the route</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card">
+    <h2 id="endH">ROUTE COMPLETE!</h2>
+    <p id="endP"></p>
+    <div class="stats" id="endStats"></div>
+    <div id="endMiss"></div>
+    <div class="row"><button class="btn go" id="bAgain" type="button">Play again</button><button class="btn" id="bNext" type="button">Next route →</button><button class="btn" id="bEndRoutes" type="button">All routes</button></div>
+  </div>
+</div>
+
+<script src="arcade-fx.js?v=20261111a"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
+  /* ================= exact number helpers =================
+     A number is kept as digits I (an integer, no trailing zeros) times 10^e, so nothing is ever rounded.
+     norm(I, e) -> {D: '34', n: 5} means 3.4 × 10^5. */
+  function norm(I, e) { while (I > 0 && I % 10 === 0) { I /= 10; e++; } var s = String(I); return { D: s, n: e + s.length - 1, I: I, e: e }; }
+  var MINUS = '−';
+  var sup = function (n) { return '<sup>' + (n < 0 ? MINUS + (-n) : n) + '</sup>'; };
+  function front(D) { return D[0] + (D.length > 1 ? '.' + D.slice(1) : ''); }                 // '34' -> '3.4'
+  function sciH(D, n) { return '<span class="num">' + front(D) + ' × 10' + sup(n) + '</span>'; }
+  function sciT(D, n) { return front(D) + ' × 10 to the ' + (n < 0 ? 'negative ' + (-n) : n); }
+  function rawH(f, n) { return '<span class="num">' + f + ' × 10' + sup(n) + '</span>'; }       // not in scientific notation
+  /* standard form of D × 10^n, with commas */
+  function stdS(D, n) {
+    var digits = D, point = n + 1, s;                                    // decimal point goes after `point` digits
+    if (point <= 0) s = '0.' + '0'.repeat(-point) + digits;
+    else if (point >= digits.length) s = digits + '0'.repeat(point - digits.length);
+    else s = digits.slice(0, point) + '.' + digits.slice(point);
+    var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function stdH(D, n) { return '<span class="num">' + stdS(D, n) + '</span>'; }
+  var lg = function (D, n) { return n + Math.log10(parseFloat(front(D))); };         // where it sits on the highway
+
+  /* ================= questions =================
+     Every question: {mission, q (html), say (plain), target log, choices [{h, t, log, ok, why}], hint, steps[]} */
+  var STUFF_BIG = ['space crystals', 'moon rocks', 'star coins', 'robot bolts', 'comet cookies', 'laser bulbs'];
+  var STUFF_TINY = ['grams of star dust', 'meters of nano-wire', 'liters of comet juice', 'grams of moon sugar', 'seconds of light'];
+  var PLANETS = ['Planet Zorb', 'Kepler Station', 'Moon Base Nova', 'Planet Quixa', 'Orbit Port 9', 'Planet Vela', 'Asteroid Town', 'Ring World Ix'];
+  function bigNum() { var I = rnd(1, 9) * 10 + rnd(0, 9); if (Math.random() < .35) I = I * 10 + rnd(1, 9); var N = norm(I, 0), n = rnd(4, 10); return norm(N.I, n - (N.D.length - 1)); }
+  function tinyNum() { var I = rnd(1, 9) * 10 + rnd(0, 9); if (Math.random() < .3) I = I * 10 + rnd(1, 9); var N = norm(I, 0), n = -rnd(3, 7); return norm(N.I, n - (N.D.length - 1)); }
+  function mk(h, t, log, ok, why) { return { h: h, t: t, log: log, ok: !!ok, why: why || '' }; }
+  // 3 different wrong answers from a list
+  function fill(right, wrongs) { var seen = {}, out = [right]; seen[right.h] = 1; for (var i = 0; i < wrongs.length && out.length < 4; i++) { var w = wrongs[i]; if (!seen[w.h] && !w.ok) { seen[w.h] = 1; out.push(w); } } return shuffle(out); }
+  function moveWord(k) { return k + ' place' + (k === 1 ? '' : 's'); }
+
+  /* --- standard -> scientific (big or tiny) --- */
+  function toSci(tiny) {
+    var N = tiny ? tinyNum() : bigNum(), D = N.D, n = N.n, f = front(D), planet = pick(PLANETS);
+    var right = mk(sciH(D, n), sciT(D, n), lg(D, n), true);
+    var zeros = tiny ? (-n - 1) : (stdS(D, n).replace(/,/g, '').match(/0*$/)[0].length);
+    var two = D.length > 1 ? D[0] + D[1] + (D.length > 2 ? '.' + D.slice(2) : '') : D + '0';
+    var W = [
+      mk(sciH(D, -n), sciT(D, -n), lg(D, -n), false, tiny ? 'That exponent is positive. A positive exponent makes a BIG number. This number is less than 1, so the exponent must be negative.' : 'That exponent is negative. A negative exponent makes a number less than 1. This is a big number, so the exponent must be positive.'),
+      mk(sciH(D, n - 1), sciT(D, n - 1), lg(D, n - 1), false, 'Off by one place. Count how many places the decimal point moves, not how many zeros there are.'),
+      mk(sciH(D, n + 1), sciT(D, n + 1), lg(D, n + 1), false, 'One place too many. Put the decimal point right after the FIRST digit (' + f + '), then count the places it moved.'),
+      mk(rawH(two, n - 1), two + ' × 10 to the ' + (n - 1), lg(D, n), false, two + ' is not between 1 and 10, so this is not scientific notation. The front number needs ONE digit before the decimal point.')
+    ];
+    if (zeros > 0 && zeros !== Math.abs(n) && zeros !== Math.abs(n) - 1 && zeros !== Math.abs(n) + 1) W.splice(1, 0, mk(sciH(D, tiny ? -zeros : zeros), sciT(D, tiny ? -zeros : zeros), lg(D, tiny ? -zeros : zeros), false, 'You counted the zeros. Count how many places the decimal point moves instead.'));
+    var qty = stdH(D, n), stuff = tiny ? pick(STUFF_TINY) : pick(STUFF_BIG);
+    return { mission: 'Deliver to <b>' + planet + '</b>', say: 'Write ' + stdS(D, n) + ' in scientific notation.',
+      q: 'The order is ' + qty + ' ' + stuff + '. Write it in scientific notation.', target: lg(D, n), right: right, choices: fill(right, W),
+      hint: tiny ? 'Move the decimal point to the RIGHT until one non-zero digit is in front: ' + f + '. Moving right means the exponent is negative.' : 'Move the decimal point to the LEFT until one digit is in front: ' + f + '. Count the places. A big number gets a positive exponent.',
+      steps: [ 'Put the decimal point after the first non-zero digit: <b>' + f + '</b>.', 'It moved ' + moveWord(Math.abs(n)) + ' to the ' + (tiny ? 'right' : 'left') + '.', (tiny ? 'The number is less than 1, so the exponent is negative: ' : 'The number is big, so the exponent is positive: ') + sciH(D, n) + '.' ] };
+  }
+  /* --- scientific -> standard --- */
+  function toStd() {
+    var tiny = Math.random() < .5, N = tiny ? tinyNum() : bigNum(), D = N.D, n = N.n, planet = pick(PLANETS);
+    var right = mk(stdH(D, n), stdS(D, n), lg(D, n), true);
+    var W = [
+      mk(stdH(D, n - 1), stdS(D, n - 1), lg(D, n - 1), false, 'One place short. The exponent is ' + (n < 0 ? MINUS + (-n) : n) + ', so the decimal point moves exactly ' + moveWord(Math.abs(n)) + '.'),
+      mk(stdH(D, n + 1), stdS(D, n + 1), lg(D, n + 1), false, 'One place too far. The decimal point moves exactly ' + moveWord(Math.abs(n)) + ', not ' + (Math.abs(n) + 1) + '.'),
+      mk(stdH(D, -n), stdS(D, -n), lg(D, -n), false, n > 0 ? 'Wrong way. A positive exponent makes the number BIGGER, so move the decimal point to the right.' : 'Wrong way. A negative exponent makes the number SMALLER, so move the decimal point to the left.'),
+    ];
+    var stuff = tiny ? pick(STUFF_TINY) : pick(STUFF_BIG);
+    return { mission: 'Deliver to <b>' + planet + '</b>', say: 'Write ' + sciT(D, n) + ' in standard form.',
+      q: 'The order says ' + sciH(D, n) + ' ' + stuff + '. How many is that in standard form?', target: lg(D, n), right: right, choices: fill(right, W),
+      hint: n > 0 ? 'A positive exponent: move the decimal point ' + moveWord(n) + ' to the RIGHT. Fill empty places with zeros.' : 'A negative exponent: move the decimal point ' + moveWord(-n) + ' to the LEFT. Fill empty places with zeros.',
+      steps: [ 'Start with <b>' + front(D) + '</b>.', 'The exponent is ' + (n < 0 ? MINUS + (-n) : n) + ', so move the decimal point ' + moveWord(Math.abs(n)) + ' to the ' + (n > 0 ? 'right' : 'left') + '.', 'Fill the empty places with zeros: ' + stdH(D, n) + '.' ] };
+  }
+  /* --- multiply / divide --- */
+  function dec(I, places) { var s = String(I); if (places <= 0) return s + '0'.repeat(-places); while (s.length <= places) s = '0' + s; var a = s.slice(0, s.length - places), b = s.slice(s.length - places).replace(/0+$/, ''); return b ? a + '.' + b : a; }
+  function mult() {
+    // fronts are a/10 and b/10 with a, b in 11..99 using simple values so the product is easy
+    var FR = [12, 15, 2, 25, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, 5];
+    var a = pick(FR), b = pick(FR), m = rnd(2, 9), k = rnd(2, 9), A = norm(a, 0), B = norm(b, 0);
+    if (m * k === m + k) k = 3;                                         // 2 + 2 = 2 × 2 would hide the mistake
+    var Af = norm(A.I, m - (A.D.length - 1)), Bf = norm(B.I, k - (B.D.length - 1));      // a×10^m, b×10^k exactly
+    var P = norm(Af.I * Bf.I, Af.e + Bf.e), D = P.D, n = P.n;
+    var fp = dec(A.I * B.I, (A.D.length - 1) + (B.D.length - 1)), big = parseFloat(fp) >= 10;
+    var right = mk(sciH(D, n), sciT(D, n), lg(D, n), true);
+    var W = [];
+    if (big) W.push(mk(rawH(fp, m + k), fp + ' × 10 to the ' + (m + k), lg(D, n), false, fp + ' is not between 1 and 10. Move the decimal point one place left and ADD 1 to the exponent.'));
+    if (big) W.push(mk(sciH(D, n - 2), sciT(D, n - 2), lg(D, n - 2), false, 'When the front number gets smaller (' + fp + ' → ' + front(D) + '), the exponent goes UP by 1, not down.'));
+    W.push(mk(sciH(D, m * k), sciT(D, m * k), lg(D, m * k), false, 'You multiplied the exponents. When you multiply powers of 10, ADD the exponents: ' + m + ' + ' + k + '.'));
+    W.push(mk(sciH(D, big ? n - 1 : n + 1), sciT(D, big ? n - 1 : n + 1), lg(D, big ? n - 1 : n + 1), false, big ? 'You forgot to fix the exponent after you moved the decimal point. ' + fp + ' × 10' + sup(m + k) + ' = ' + front(D) + ' × 10' + sup(n) + '.' : 'Check the exponent. Add ' + m + ' + ' + k + '.'));
+    var sum = norm(A.I * Math.pow(10, B.D.length - 1) + B.I * Math.pow(10, A.D.length - 1), -((A.D.length - 1) + (B.D.length - 1)));
+    if (parseFloat(front(sum.D)) && sum.D !== D) W.push(mk(sciH(sum.D, sum.n + m + k), sciT(sum.D, sum.n + m + k), lg(sum.D, sum.n + m + k), false, 'You added the front numbers. MULTIPLY them: ' + front(A.D) + ' × ' + front(B.D) + '.'));
+    if (m !== k) W.push(mk(sciH(D, n - (m + k) + Math.abs(m - k)), sciT(D, n - (m + k) + Math.abs(m - k)), lg(D, n - (m + k) + Math.abs(m - k)), false, 'You subtracted the exponents. When you MULTIPLY powers of 10, ADD the exponents: ' + m + ' + ' + k + '.'));
+    W.push(mk(sciH(D, big ? n + 1 : n - 1), sciT(D, big ? n + 1 : n - 1), lg(D, big ? n + 1 : n - 1), false, 'Off by one. Add the exponents carefully: ' + m + ' + ' + k + ' = ' + (m + k) + '. Then check the front number.'));
+    return { mission: 'Cargo boost at <b>' + pick(PLANETS) + '</b>', say: 'Multiply ' + sciT(Af.D, m) + ' times ' + sciT(Bf.D, k) + '.',
+      q: 'A crate holds ' + sciH(Af.D, m) + ' bolts. The ship carries ' + sciH(Bf.D, k) + ' crates. How many bolts is that?', target: lg(D, n), right: right, choices: fill(right, W),
+      hint: 'Multiply the front numbers. Add the exponents. If the front number is 10 or more, move the decimal point one place left and add 1 to the exponent.',
+      steps: [ 'Multiply the fronts: ' + front(A.D) + ' × ' + front(B.D) + ' = <b>' + fp + '</b>.', 'Add the exponents: ' + m + ' + ' + k + ' = <b>' + (m + k) + '</b>.', big ? fp + ' is 10 or more, so ' + rawH(fp, m + k) + ' = ' + sciH(D, n) + '.' : 'So the answer is ' + sciH(D, n) + '.' ] };
+  }
+  function divide() {
+    // (q × b) / b with q and b simple, so the front quotient is exact
+    var b = pick([2, 3, 4, 5, 8]), q = pick([2, 3, 4, 5, 15, 25, 12, 0.5, 0.25, 0.4]), m = rnd(7, 12), k = rnd(2, 6);
+    var qI = Math.round(q * 100), num = norm(qI * b, -2);           // dividend front = q × b, exactly
+    var Nf = norm(num.I, m - (num.D.length - 1)), Bf = norm(b, k);   // dividend = front × 10^m, divisor b × 10^k
+    var Q = norm(qI, -2 - num.n + m - k), D = Q.D, n = Q.n, fq = dec(qI, 2 + num.n), fqv = q / Math.pow(10, num.n), small = fqv < 1, big = fqv >= 10;   // front ÷ b, exactly
+    var right = mk(sciH(D, n), sciT(D, n), lg(D, n), true);
+    var W = [];
+    if (small) W.push(mk(rawH(fq, m - k), fq + ' × 10 to the ' + (m - k), lg(D, n), false, fq + ' is less than 1, so this is not scientific notation. Move the decimal point one place right and SUBTRACT 1 from the exponent.'));
+    if (big) W.push(mk(rawH(fq, m - k), fq + ' × 10 to the ' + (m - k), lg(D, n), false, fq + ' is 10 or more, so this is not scientific notation. Move the decimal point one place left and ADD 1 to the exponent.'));
+    W.push(mk(sciH(D, n + 2 * k), sciT(D, n + 2 * k), lg(D, n + 2 * k), false, 'You added the exponents. When you DIVIDE powers of 10, SUBTRACT the exponents: ' + m + ' ' + MINUS + ' ' + k + '.'));
+    W.push(mk(sciH(D, small ? n + 2 : big ? n - 2 : n + 1), sciT(D, small ? n + 2 : big ? n - 2 : n + 1), lg(D, small ? n + 2 : big ? n - 2 : n + 1), false, small ? 'When the front number gets bigger (' + fq + ' → ' + front(D) + '), the exponent goes DOWN by 1.' : big ? 'When the front number gets smaller, the exponent goes UP by 1.' : 'Check the exponent. Subtract ' + m + ' ' + MINUS + ' ' + k + '.'));
+    W.push(mk(sciH(D, n - 1), sciT(D, n - 1), lg(D, n - 1), false, 'Off by one. Subtract the exponents carefully, then check that the front number is between 1 and 10.'));
+    return { mission: 'Share the cargo at <b>' + pick(PLANETS) + '</b>', say: 'Divide ' + sciT(Nf.D, m) + ' by ' + sciT(Bf.D, k) + '.',
+      q: sciH(Nf.D, m) + ' star coins are shared equally by ' + sciH(Bf.D, k) + ' ships. How many coins does each ship get?', target: lg(D, n), right: right, choices: fill(right, W),
+      hint: 'Divide the front numbers. Subtract the exponents. Then make sure the front number is between 1 and 10.',
+      steps: [ 'Divide the fronts: ' + front(Nf.D) + ' ÷ ' + b + ' = <b>' + fq + '</b>.', 'Subtract the exponents: ' + m + ' ' + MINUS + ' ' + k + ' = <b>' + (m - k) + '</b>.', (small || big) ? rawH(fq, m - k) + ' = ' + sciH(D, n) + ' (front number between 1 and 10).' : 'So the answer is ' + sciH(D, n) + '.' ] };
+  }
+  /* --- compare: which is bigger, and how many times --- */
+  function compare() {
+    var a = rnd(2, 9), x = rnd(3, 9), d = rnd(2, 4), y = x - d;          // a × 10^x vs a × 10^y: 10^d times bigger
+    var A = norm(a, x), B = norm(a, y), times = Math.pow(10, d), timesS = stdS(String(1), d);
+    var right = mk('<span class="num">' + timesS + '</span> times', timesS + ' times', lg(A.D, A.n), true);
+    var W = [
+      mk('<span class="num">' + d + '</span> times', d + ' times', lg(A.D, A.n) - d + Math.log10(d), false, 'Each step of the exponent is ×10, not +1. Going up ' + d + ' steps is 10 × ' + (d === 2 ? '10' : d === 3 ? '10 × 10' : '10 × 10 × 10') + '.'),
+      mk('<span class="num">' + stdS('1', d - 1) + '</span> times', stdS('1', d - 1) + ' times', lg(A.D, A.n) - 1, false, 'One step short. The exponents are ' + x + ' and ' + y + '. That is ' + d + ' steps of ×10.'),
+      mk('<span class="num">' + stdS('1', d + 1) + '</span> times', stdS('1', d + 1) + ' times', lg(A.D, A.n) + 1, false, 'One step too many. The exponents are ' + x + ' and ' + y + '. That is ' + d + ' steps of ×10.'),
+      mk('<span class="num">' + (x * y) + '</span> times', (x * y) + ' times', lg(A.D, A.n), false, 'Do not multiply the exponents. Subtract them to count the steps: ' + x + ' ' + MINUS + ' ' + y + '.')
+    ];
+    return { mission: 'Speed check near <b>' + pick(PLANETS) + '</b>', say: a + ' times 10 to the ' + x + ' is how many times bigger than ' + a + ' times 10 to the ' + y + '?',
+      q: 'The big freighter carries ' + sciH(A.D, x) + ' tons. The scout carries ' + sciH(B.D, y) + ' tons. The freighter carries how many times as much?', target: lg(A.D, A.n), right: right, choices: fill(right, W),
+      hint: 'The front numbers are the same. Count the steps between the exponents. Each step is ×10.',
+      steps: [ 'The fronts are both ' + a + ', so only the powers of 10 matter.', 'Subtract the exponents: ' + x + ' ' + MINUS + ' ' + y + ' = ' + d + '.', '10' + sup(d) + ' = <b>' + timesS + '</b>, so it is ' + timesS + ' times as much.' ] };
+  }
+
+  var ROUTES = [
+    { id: 'big', name: 'Big Numbers Run', d: 'Big numbers to scientific notation.', gen: function () { return toSci(false); } },
+    { id: 'tiny', name: 'Tiny Numbers Run', d: 'Small decimals and negative exponents.', gen: function () { return Math.random() < .7 ? toSci(true) : toStd(); } },
+    { id: 'std', name: 'Unpack the Cargo', d: 'Scientific notation back to standard form.', gen: function () { return toStd(); } },
+    { id: 'ops', name: 'Cargo Math', d: 'Multiply, divide and compare.', gen: function () { var r = Math.random(); return r < .45 ? mult() : r < .85 ? divide() : compare(); } },
+    { id: 'tour', name: 'Grand Tour', d: 'Everything mixed. The final route.', gen: function () { return pick([function () { return toSci(false); }, function () { return toSci(true); }, toStd, mult, divide, compare])(); } }
+  ];
+
+  /* ================= state ================= */
+  var save = {}; try { save = JSON.parse(localStorage.getItem('wc-best') || '{}') || {}; } catch (e) { save = {}; }
+  var route = 0, G = null, PER = 10, THINK = 1000;
+  function persist() { try { localStorage.setItem('wc-best', JSON.stringify(save)); } catch (e) {} }
+
+  /* ================= the Power Highway (canvas) ================= */
+  var cv = $('sky'), cx = cv.getContext('2d'), W = 1280, H = 440, AXY = 300;
+  var stars = []; for (var i = 0; i < 170; i++) stars.push({ x: Math.random() * W, y: Math.random() * (AXY - 30), z: 1 + (i % 3), p: Math.random() * 6.3 });
+  var view = { c: 4, span: 11 }, ship = { lg: 3, from: 3, to: 3, t: 1, dur: 1, trail: [] }, fx = [], planetHue = 200, popT = 0;
+  var X = function (l) { return W / 2 + (l - view.c) * (W / view.span); };
+  function setView(target) { view.c = Math.round(target); }
+  function drawPlanet(x, y, r, hue, t, happy) {
+    var g = cx.createRadialGradient(x - r * .35, y - r * .35, r * .15, x, y, r);
+    g.addColorStop(0, 'hsl(' + hue + ',90%,72%)'); g.addColorStop(1, 'hsl(' + (hue + 30) + ',70%,30%)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, 6.3); cx.fill();
+    cx.strokeStyle = 'hsla(' + (hue + 60) + ',90%,80%,.8)'; cx.lineWidth = 3; cx.beginPath(); cx.ellipse(x, y, r * 1.6, r * .35, -.3, 0, 6.3); cx.stroke();
+    cx.fillStyle = '#1a1030'; cx.beginPath(); cx.arc(x - r * .3, y - r * .1, r * .1, 0, 6.3); cx.arc(x + r * .3, y - r * .1, r * .1, 0, 6.3); cx.fill();
+    cx.strokeStyle = '#1a1030'; cx.lineWidth = 3; cx.beginPath();
+    if (happy) cx.arc(x, y + r * .1, r * .3, .2, Math.PI - .2); else cx.arc(x, y + r * .35, r * .18, Math.PI + .3, -.3); cx.stroke();
+    // a landing pad on top
+    cx.fillStyle = '#ffc107'; cx.fillRect(x - 22, y - r - 6, 44, 6);
+  }
+  function drawShip(x, y, ang, flame) {
+    cx.save(); cx.translate(x, y); cx.rotate(ang);
+    if (flame) { cx.fillStyle = 'rgba(255,150,40,.9)'; cx.beginPath(); cx.moveTo(-26, -7); cx.lineTo(-26 - 18 - Math.random() * 14, 0); cx.lineTo(-26, 7); cx.fill(); cx.fillStyle = 'rgba(255,240,140,.95)'; cx.beginPath(); cx.moveTo(-26, -4); cx.lineTo(-36 - Math.random() * 8, 0); cx.lineTo(-26, 4); cx.fill(); }
+    cx.fillStyle = '#d9e2ff'; cx.beginPath(); cx.moveTo(30, 0); cx.quadraticCurveTo(10, -16, -26, -11); cx.lineTo(-26, 11); cx.quadraticCurveTo(10, 16, 30, 0); cx.fill();
+    cx.fillStyle = '#7a2bff'; cx.beginPath(); cx.moveTo(-8, -10); cx.lineTo(-22, -24); cx.lineTo(-24, -10); cx.fill(); cx.beginPath(); cx.moveTo(-8, 10); cx.lineTo(-22, 24); cx.lineTo(-24, 10); cx.fill();
+    cx.fillStyle = '#43f7ff'; cx.beginPath(); cx.ellipse(10, -2, 9, 6, 0, 0, 6.3); cx.fill();
+    cx.fillStyle = '#ffc107'; cx.fillRect(-14, -5, 12, 10); cx.strokeStyle = '#8a5a00'; cx.lineWidth = 1.5; cx.strokeRect(-14, -5, 12, 10);  // the package
+    cx.restore();
+  }
+  function lbl(t, x, y, col, size, align) { cx.font = '700 ' + (size || 18) + 'px "JetBrains Mono",monospace'; cx.textAlign = align || 'center'; cx.lineWidth = 5; cx.strokeStyle = '#050418'; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); }
+  function powLbl(n, x, y, col) {   // "10" with a raised exponent
+    cx.font = '700 17px "JetBrains Mono",monospace'; cx.textAlign = 'left'; var w1 = cx.measureText('10').width, e = n < 0 ? MINUS + (-n) : String(n);
+    cx.font = '700 12px "JetBrains Mono",monospace'; var w2 = cx.measureText(e).width, x0 = x - (w1 + w2) / 2;
+    cx.font = '700 17px "JetBrains Mono",monospace'; cx.fillStyle = col; cx.fillText('10', x0, y); cx.font = '700 12px "JetBrains Mono",monospace'; cx.fillText(e, x0 + w1, y - 8);
+  }
+  var T0 = performance.now(), last = T0;
+  function frame(now) {
+    var dt = Math.min(.05, (now - last) / 1000), t = (now - T0) / 1000; last = now;
+    cx.clearRect(0, 0, W, H);
+    var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b0730'); g.addColorStop(1, '#050418'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    g = cx.createRadialGradient(W * .8, 60, 10, W * .8, 60, 380); g.addColorStop(0, 'rgba(122,43,255,.28)'); g.addColorStop(1, 'rgba(122,43,255,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) { var s = stars[i]; if (!RM && ship.t < 1) { s.x -= dt * 260 * s.z * Math.sign(ship.to - ship.from || 1); if (s.x < 0) s.x += W; if (s.x > W) s.x -= W; }
+      cx.globalAlpha = .3 + .2 * s.z + (RM ? 0 : .15 * Math.sin(t * 2 + s.p)); cx.fillStyle = '#fff';
+      if (!RM && ship.t < 1) cx.fillRect(s.x, s.y, 6 * s.z, 1.2); else cx.fillRect(s.x, s.y, s.z > 2 ? 2 : 1.3, s.z > 2 ? 2 : 1.3); }
+    cx.globalAlpha = 1;
+    // the highway
+    cx.strokeStyle = 'rgba(67,247,255,.55)'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(0, AXY); cx.lineTo(W, AXY); cx.stroke();
+    var lo = Math.floor(view.c - view.span / 2) - 1, hi = Math.ceil(view.c + view.span / 2) + 1;
+    for (var n = lo; n <= hi; n++) { var x = X(n); if (x < -40 || x > W + 40) continue;
+      cx.strokeStyle = n === 0 ? '#ffc107' : 'rgba(67,247,255,.8)'; cx.lineWidth = n === 0 ? 4 : 2; cx.beginPath(); cx.moveTo(x, AXY - 12); cx.lineTo(x, AXY + 12); cx.stroke();
+      powLbl(n, x, AXY + 42, n === 0 ? '#ffc107' : '#cfe9ff');
+      if (n < hi) { cx.font = '600 13px Inter,sans-serif'; cx.textAlign = 'center'; cx.fillStyle = 'rgba(207,233,255,.45)'; cx.fillText('×10', (x + X(n + 1)) / 2, AXY + 20); } }
+    lbl('smaller', 60, AXY + 80, 'rgba(255,255,255,.55)', 15); lbl('bigger', W - 60, AXY + 80, 'rgba(255,255,255,.55)', 15);
+    cx.fillStyle = 'rgba(255,193,7,.6)'; cx.beginPath(); cx.moveTo(18, AXY + 75); cx.lineTo(30, AXY + 69); cx.lineTo(30, AXY + 81); cx.fill(); cx.beginPath(); cx.moveTo(W - 18, AXY + 75); cx.lineTo(W - 30, AXY + 69); cx.lineTo(W - 30, AXY + 81); cx.fill();
+    if (G && G.q) {
+      // destination planet sits above its spot on the highway
+      var px = X(G.q.target), bob = RM ? 0 : Math.sin(t * 1.6) * 5;
+      cx.strokeStyle = 'rgba(255,193,7,.5)'; cx.setLineDash([6, 6]); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px, AXY); cx.lineTo(px, 200); cx.stroke(); cx.setLineDash([]);
+      drawPlanet(px, 150 + bob, 46, planetHue, t, G.done);
+      if (G.done) lbl('DELIVERED!', px, 72, '#4dff9a', 22);
+      // wrong stops so far
+      G.stops.forEach(function (sp) { var sx = X(sp.log); if (sx < -20 || sx > W + 20) return; cx.fillStyle = 'rgba(255,93,108,.9)'; cx.beginPath(); cx.moveTo(sx, AXY - 6); cx.lineTo(sx - 8, AXY - 22); cx.lineTo(sx + 8, AXY - 22); cx.fill(); });
+    }
+    // the ship
+    if (ship.t < 1) { ship.t = Math.min(1, ship.t + dt / ship.dur); if (ship.t >= 1 && ship.done) { var f = ship.done; ship.done = null; f(); } }
+    var e = ship.t < .5 ? 2 * ship.t * ship.t : 1 - Math.pow(-2 * ship.t + 2, 2) / 2;
+    ship.lg = ship.from + (ship.to - ship.from) * e;
+    var sx = Math.max(-30, Math.min(W + 30, X(ship.lg))), arc = Math.sin(Math.PI * ship.t) * (ship.t < 1 ? 70 : 0), sy = AXY - 40 - arc + (RM ? 0 : Math.sin(t * 3) * 2);
+    if (ship.t < 1 && !RM) { ship.trail.push([sx, sy]); if (ship.trail.length > 26) ship.trail.shift(); } else if (ship.trail.length) ship.trail.shift();
+    ship.trail.forEach(function (p, k) { cx.globalAlpha = k / ship.trail.length * .6; cx.fillStyle = k % 2 ? '#43f7ff' : '#ff5ca8'; cx.fillRect(p[0] - 3, p[1] - 2, 6, 4); }); cx.globalAlpha = 1;
+    var ang = ship.t < 1 ? Math.atan2(-Math.cos(Math.PI * ship.t) * 70 * Math.PI, (ship.to - ship.from) * (W / view.span)) * .4 * Math.sign(ship.to - ship.from || 1) : 0;
+    drawShip(sx, sy, (ship.to < ship.from && ship.t < 1) ? Math.PI - ang : ang, ship.t < 1);
+    if (X(ship.lg) < 0) lbl('◀ way off the map', 120, AXY - 90, '#ff5d6c', 18); if (X(ship.lg) > W) lbl('way off the map ▶', W - 130, AXY - 90, '#ff5d6c', 18);
+    // particles
+    for (var k = fx.length - 1; k >= 0; k--) { var p = fx[k]; p.t += dt; if (p.t > p.life) { fx.splice(k, 1); continue; } p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; cx.globalAlpha = 1 - p.t / p.life; cx.fillStyle = p.c; cx.fillRect(p.x - 3, p.y - 3, 6, 6); }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  function burst(x, y, cols, n) { if (RM) n = Math.ceil(n / 3); for (var i = 0; i < n; i++) { var a = Math.random() * 6.3, v = 120 + Math.random() * 260; fx.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140, t: 0, life: .9 + Math.random() * .6, c: pick(cols) }); } }
+  function fly(to, done) { ship.from = ship.lg; ship.to = to; ship.t = 0; ship.dur = RM ? .01 : Math.min(1.5, .55 + Math.abs(to - ship.from) * .12); ship.done = done; sfx('whoosh'); }
+  function sfx(k) { try { if (window.AFX && !AFX.muted) AFX.sfx[k](); } catch (e) {} }
+
+  /* ================= game flow ================= */
+  function renderRoutes() {
+    $('routes').innerHTML = ROUTES.map(function (R, i) { var b = save[R.id]; return '<button type="button" class="route" data-r="' + i + '" aria-pressed="' + (i === route) + '"><b>' + (i + 1) + '. ' + R.name + '</b>' + R.d + (b ? '<span class="best">Best: ' + b + ' points</span>' : '') + '</button>'; }).join('');
+  }
+  $('routes').addEventListener('click', function (e) { var b = e.target.closest('.route'); if (!b) return; route = +b.dataset.r; renderRoutes(); });
+  function startRoute(i) {
+    route = i; $('start').hidden = true; $('end').hidden = true;
+    G = { score: 0, streak: 0, best: 0, n: 0, firstRight: 0, missed: [], q: null, done: false, stops: [], tries: 0 };
+    ship.lg = ship.from = ship.to = 3; ship.t = 1; next();
+  }
+  function next() {
+    if (G.n >= PER) { finish(); return; }
+    G.n++; G.tries = 0; G.done = false; G.stops = []; var q = ROUTES[route].gen(); G.q = q; planetHue = rnd(0, 360);
+    setView(q.target); ship.lg = ship.from = ship.to = view.c - 4.2; ship.t = 1;
+    $('mission').innerHTML = q.mission + ' · Delivery ' + G.n + ' of ' + PER; $('q').innerHTML = q.q;
+    $('note').className = 'note'; $('note').innerHTML = '';
+    $('choices').innerHTML = q.choices.map(function (c, i) { return '<button type="button" class="choice" data-i="' + i + '" disabled><span class="k">' + (i + 1) + '</span><span>' + c.h + '</span></button>'; }).join('');
+    hud(); lockFor(THINK, 'Read the delivery first…');
+  }
+  var lockT = null;
+  function lockFor(ms, msg) {
+    var bs = $('choices').querySelectorAll('.choice'); Array.prototype.forEach.call(bs, function (b) { b.disabled = true; });
+    $('lock').textContent = msg || ''; clearTimeout(lockT);
+    lockT = setTimeout(function () { $('lock').textContent = ''; Array.prototype.forEach.call(bs, function (b) { if (!b.classList.contains('no') && !G.done) b.disabled = false; }); }, RM ? Math.min(ms, 600) : ms);
+  }
+  function hud() { $('cJump').textContent = Math.min(G.n, PER) + '/' + PER; $('cScore').textContent = G.score; $('cStreak').textContent = G.streak; }
+  function note(kind, html) { var n = $('note'); n.className = 'note on ' + kind; n.innerHTML = html; }
+  function choose(i) {
+    if (!G || G.done || !G.q) return; var c = G.q.choices[i], btn = $('choices').querySelector('[data-i="' + i + '"]'); if (!btn || btn.disabled) return;
+    G.tries++; Array.prototype.forEach.call($('choices').querySelectorAll('.choice'), function (b) { b.disabled = true; });
+    try { if (window.ArcadeSend) ArcadeSend.answer(c.ok); } catch (e) {}
+    var g = G;
+    fly(c.log, function () {
+      if (G !== g) return;                                // a new route started during the flight
+      if (c.ok) {
+        G.done = true; btn.classList.add('yes'); var pts = [100, 50, 25][G.tries - 1] || 0;
+        if (G.tries === 1) { G.streak++; G.firstRight++; pts += Math.min(50, (G.streak - 1) * 10); } else G.streak = 0;
+        G.best = Math.max(G.best, G.streak); G.score += pts; hud();
+        burst(X(G.q.target), 150, ['#ffc107', '#4dff9a', '#43f7ff', '#ff5ca8'], 40); sfx('coin'); if (G.streak && G.streak % 5 === 0) sfx('power');
+        var shown = G.q.right.t === c.t ? '' : '';
+        note('ok', '<b>Delivered!</b> +' + pts + ' points' + (G.tries === 1 && G.streak > 1 ? ' (' + G.streak + ' in a row)' : '') + '.' + shown);
+        setTimeout(function () { if (G === g) next(); }, RM ? 1200 : 1700);
+      } else {
+        btn.classList.add('no'); G.stops.push(c); G.streak = 0; hud(); sfx('thud');
+        var gap = Math.round(c.log - G.q.target), far = gap === 0 ? '' : Math.abs(gap) > 3 ? ' You landed way off the map, on the wrong side of the highway.' : ' You landed ' + stdS('1', Math.abs(gap)) + ' times too ' + (gap > 0 ? 'far' : 'short') + '.';
+        if (G.tries >= 3) {
+          G.done = true; G.missed.push(G.q.say);
+          var right = $('choices').querySelector('[data-i="' + G.q.choices.indexOf(G.q.right) + '"]'); if (right) right.classList.add('glow');
+          note('bad', '<b>Not yet.</b> ' + c.why + far + '<br><b>Here is how the flight computer does it:</b><ol class="steps">' + G.q.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+            '<div class="row"><button type="button" class="btn go" id="bOn">Fly it there and go on →</button></div>');
+          $('bOn').addEventListener('click', function () { this.disabled = true; fly(G.q.target, function () { burst(X(G.q.target), 150, ['#ffc107', '#43f7ff'], 16); setTimeout(function () { if (G === g) next(); }, 900); }); });
+          $('bOn').focus();
+        } else {
+          note('bad', '<b>Not yet.</b> ' + c.why + far + (G.tries === 2 ? '<br><b>Hint:</b> ' + G.q.hint : ''));
+          lockFor(1200, 'Think about it, then try again…');
+        }
+      }
+    });
+  }
+  $('choices').addEventListener('click', function (e) { var b = e.target.closest('.choice'); if (b) choose(+b.dataset.i); });
+  $('bHint').addEventListener('click', function () { if (!G || !G.q || G.done) return; note('hint', '<b>Hint:</b> ' + G.q.hint); sfx('squeak'); });
+  document.addEventListener('keydown', function (e) {
+    if (!$('start').hidden || !$('end').hidden) { if (e.key === 'Enter' && !$('start').hidden && document.activeElement && document.activeElement.classList.contains('route')) { e.preventDefault(); startRoute(route); } return; }
+    if (/^[1-4]$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); choose(+e.key - 1); }
+  });
+  function finish() {
+    var R = ROUTES[route], first = !save[R.id]; G.q = null;
+    if (!save[R.id] || G.score > save[R.id]) save[R.id] = G.score; persist();
+    try { if (window.ArcadeSend) ArcadeSend.round({ level: R.name, score: G.score, details: G.firstRight + '/' + PER + ' delivered on the first try' + (G.missed.length ? '; needed help: ' + G.missed.slice(0, 4).join(' | ') : '') }); } catch (e) {}
+    sfx(G.firstRight >= 7 ? 'win' : 'power');
+    $('endH').textContent = G.firstRight >= 8 ? 'ACE COURIER!' : 'ROUTE COMPLETE!';
+    $('endP').textContent = G.firstRight >= 8 ? 'The whole galaxy got its packages on time. You are a scientific notation ace.' : G.firstRight >= 5 ? 'Nice flying. A few packages took the long way. Try the route again to beat your score.' : 'Every package arrived in the end. Try this route again and use Hint before you guess.';
+    $('endStats').innerHTML = '<div><b>' + G.score + '</b>points</div><div><b>' + G.firstRight + '/' + PER + '</b>first try</div><div><b>' + G.best + '</b>best streak</div><div><b>' + (save[R.id] || 0) + '</b>best score</div>';
+    $('endMiss').innerHTML = G.missed.length ? '<p class="missed"><b>Practice these again:</b></p><ul class="missed">' + G.missed.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' : '';
+    $('bNext').hidden = route >= ROUTES.length - 1; $('end').hidden = false; $('bAgain').focus();
+  }
+  $('bGo').addEventListener('click', function () { startRoute(route); });
+  $('bAgain').addEventListener('click', function () { startRoute(route); });
+  $('bNext').addEventListener('click', function () { startRoute(Math.min(ROUTES.length - 1, route + 1)); });
+  function showStart() { $('end').hidden = true; renderRoutes(); $('start').hidden = false; $('bGo').focus(); }
+  $('bEndRoutes').addEventListener('click', showStart);
+  $('bRoutes').addEventListener('click', showStart);
+  try { if (window.AFX && AFX.soundButton) { var sb = AFX.soundButton(); if (sb) { sb.className = (sb.className || '') + ' btn'; $('sndBox').appendChild(sb); } } } catch (e) {}
+
+  renderRoutes(); requestAnimationFrame(frame); $('bGo').focus();
+  if (/[?&]debug\b/.test(location.search)) window.__WC = { ROUTES: ROUTES, G: function () { return G; }, choose: choose, start: startRoute, gen: { toSci: toSci, toStd: toStd, mult: mult, divide: divide, compare: compare }, stdS: stdS, norm: norm, front: front };
+})();
+</script>
+</body>
+</html>

@@ -290,6 +290,9 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   and the crossing point as two NUMBER boxes, every wrong answer names the mistake, 3 tries then the point is shown and checked.
   Sector 1 levels, answers and points are unchanged, and the game runs without the add-on. Graphics are looks only.
   Check: `check_rules.js` I14.
+- **I15 (Dec 17, 2026, Zach: "Proceed with the Scientific Notation Game").** `grade8/warp-courier.html`: every answer is a tap,
+  numbers are kept exact (digits × 10^e, never floats) so the right answer is always exactly right, every wrong choice is a named
+  common mistake with its own note, 3 tries then the steps, and a score is logged per route. Check: `check_rules.js` I15.
 
 - **Q1 (Dec 16, 2026, Zach's answers to the notes review, project doc "Notes review (Dec 16 2026)").** In the notes: the FULL
   standards are listed once at the start ("Standards in these notes", `.std-all`); every later section shows only the code and the
