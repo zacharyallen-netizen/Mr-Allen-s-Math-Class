@@ -25,7 +25,7 @@ UNITS = {
     1: dict(title='Unit 1 — Real Numbers', pages=['unit1-notes', 'unit1-practice-1', 'unit1-practice-2', 'unit1-pretest', 'unit1-eog', 'unit1-eog-v2', 'skill-builders-unit1', 'skill-builders-unit1-practice'],
             games=['Casino_Irrationale', 'root-rocket', 'nitro-numbers', 'integer-knockout', 'neon-integer-assault'], pdf=['Unit1_*', 'anchor-charts/Unit1_*', 'homework/HW_1.*']),
     2: dict(title='Unit 2 — Exponents & Scientific Notation', pages=['unit2-notes-exponents', 'unit2-notes-sci-notation', 'unit2-practice-exponents-1', 'unit2-practice-exponents-2', 'unit2-practice-sci-notation-1', 'unit2-practice-sci-notation-2', 'unit2-pretest-exponents', 'unit2-pretest-sci-notation', 'unit2-eog', 'unit2-eog-v2', 'skill-builders-unit2', 'skill-builders-unit2-practice'],
-            games=['specimen-19', 'orion-7', 'exponent-dash', 'exponent-solitaire'], pdf=['Unit2_*', 'anchor-charts/Unit2_*', 'homework/HW_2.*']),
+            games=['warp-courier', 'specimen-19', 'orion-7', 'exponent-dash', 'exponent-solitaire'], pdf=['Unit2_*', 'anchor-charts/Unit2_*', 'homework/HW_2.*']),
     3: dict(title='Unit 3 — Linear Equations & Inequalities', pages=['unit3-notes', 'unit3-practice-1', 'unit3-practice-2', 'unit3-pretest', 'unit3-eog', 'unit3-eog-v2', 'skill-builders-unit3', 'skill-builders-unit3-practice'],
             games=['equation_master', 'zero-pair-run'], pdf=['Unit3_*', 'anchor-charts/Unit3_*', 'homework/HW_3.*']),
     4: dict(title='Unit 4 — Angles & Geometry', pages=['unit4-notes', 'unit4-practice-1', 'unit4-practice-2', 'unit4-pretest', 'unit4-eog', 'unit4-eog-v2', 'skill-builders-unit4', 'skill-builders-unit4-practice'],
@@ -39,7 +39,7 @@ UNITS = {
     8: dict(title='Unit 8 — Transformations', pages=['unit8-notes', 'unit8-practice-1', 'unit8-practice-2', 'unit8-practice', 'unit8-pretest', 'unit8-eog', 'unit8-eog-v2', 'skill-builders-unit8', 'skill-builders-unit8-practice'],
             games=['transformation-quest', 'museum-of-angles'], pdf=['Unit8_*', 'anchor-charts/Unit8_*', 'homework/HW_8.*']),
     9: dict(title='Unit 9 — Volume', pages=['volume', 'unit9-practice', 'unit9-pretest', 'unit9-eog', 'unit9-eog-v2'],
-            games=[], pdf=['Unit9_*', 'volume_*', 'anchor-charts/Unit9_*', 'homework/HW_9.*']),
+            games=['slime-factory'], pdf=['Unit9_*', 'volume_*', 'anchor-charts/Unit9_*', 'homework/HW_9.*']),
 }
 LABELS = [  # (regex on page name, card title, group)
     (r'notes', 'Interactive Notes', 'Learn'), (r'^volume$', 'Interactive Notes', 'Learn'),
@@ -59,6 +59,7 @@ GAMES = {  # name: (title, unit label, one-line blurb for the listing)
     'nitro-numbers': ('Nitro Numbers', 'Fact fluency', 'Neon hover racer: steer through the gate with the right answer (times tables, integers, squares and roots).'),
     'integer-knockout': ('Integer Knockout', 'Integer fluency', 'Arcade boxing: every punch is an integer answer; a coach explains the rule you missed.'),
     'neon-integer-assault': ('Neon Integer Assault', 'Integer equations', 'Invaders and a number centipede: shoot the target that solves the equation.'),
+    'warp-courier': ('Warp Courier', 'Unit 2 · Scientific notation', 'Space delivery on a power-of-10 highway: a wrong exponent lands the ship 10 or 100 times off.'),
     'specimen-19': ('Specimen-19', 'Unit 2 · Scientific notation', 'Scientific-notation RPG: convert and compute through the lab.'),
     'orion-7': ('Orion-7: The Anomaly', 'Unit 2 · Scientific notation', 'Sci-fi adventure: operations with scientific notation in deep space.'),
     'exponent-dash': ('Target Dash (Exponent Rules)', 'Unit 2 · Exponents', 'Quick-fire exponent properties: product, quotient, power, zero and negative.'),
@@ -69,10 +70,11 @@ GAMES = {  # name: (title, unit label, one-line blurb for the listing)
     'angle-pulse': ('Angle Pulse', 'Unit 4 · Angles', 'Angle relationships, parallel lines and transversals, triangle angle sums.'),
     'museum-of-angles': ('Museum of Angles', 'Units 4 & 8 · Angles and transformations', 'A treasure hunt through a gallery of original art: find the angles hidden in each room.'),
     'drone_shortcut': ('Drone Shortcut', 'Unit 5 · Pythagorean Theorem', 'Fly a delivery drone across the city: use a² + b² = c² to find the shortcut.'),
-    'ufo_blaster': ('UFO Blaster', 'Unit 6 · Slope-intercept', 'Slope-Intercept Defense: shoot the equations that match each graphed line.'),
+    'ufo_blaster': ('UFO Blaster', 'Unit 6 · Slope-intercept', 'Slope-Intercept Defense: shoot the equations that match each graphed line, then Sector 2: systems of equations (find where two flight paths cross).'),
     'line_detective': ('Line Detective', 'Unit 6 · Slope-intercept', 'Graph the suspects, investigate the clues, and crack every slope-intercept case.'),
     'linear_equation_art_studio': ('Linear Equation Art Studio', 'Unit 6 · Linear equations', 'Build artwork by entering equations in slope-intercept form.'),
     'trendline_lab': ('Trendline Lab', 'Unit 7 · Data', 'Sort scatter plots, spot outliers, drag a line of best fit, and use it to predict.'),
+    'slime-factory': ('Slime Factory', 'Unit 9 · Volume', 'Fill cylinders, cones and spheres to the brim: a wrong volume overflows (or comes up short) and the note names the mistake.'),
     'transformation-quest': ('Transformation Quest', 'Unit 8 · Transformations', 'Translations, reflections, rotations and dilations on the coordinate plane.'),
 }
 GAME_TITLES = {k: v[0] for k, v in GAMES.items()}
