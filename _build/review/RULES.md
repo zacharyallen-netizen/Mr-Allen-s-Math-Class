@@ -299,6 +299,11 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   blowing up on Pad 2 (nobody on board). The round is logged BEFORE the movie, Skip / Enter / Space / Esc work, reduced motion =
   still pictures, and every rocket, belt and person is original (no real company, logo or rocket design). Check: `check_rules.js` I16.
 
+- **I17 (Dec 17, 2026, Zach: "Lets go with Slime Factory", a Unit 9 volume game that is "fun/gross but not too much").**
+  `grade8/slime-factory.html`: every answer is a tap; volumes are whole multiples of π so the right answer is exact; the slime
+  poured is the volume tapped, so a wrong answer overflows onto the floor or leaves the container part full, and the note names the
+  mistake (diameter as radius, forgot to square, forgot ⅓, used r² for a sphere, ...). 3 tries, then the steps. Gross means slime,
+  burps and splats only (nothing bodily or bloody). A scored round is logged per shift. Check: `check_rules.js` I17.
 - **Q1 (Dec 16, 2026, Zach's answers to the notes review, project doc "Notes review (Dec 16 2026)").** In the notes: the FULL
   standards are listed once at the start ("Standards in these notes", `.std-all`); every later section shows only the code and the
   "I can" line. Keep the math vocabulary (non-repeating, non-terminating, congruent, supplementary, criterion, graphically,

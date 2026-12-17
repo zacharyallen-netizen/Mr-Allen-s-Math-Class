@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Slime Factory — Volume</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+/* Slime Factory (Dec 17, 2026, Zach chose it for Unit 9 Volume: "fun/gross but not too much").
+   Containers ride the belt. Tap how much slime fills each one to the brim. The nozzle pours the amount you tapped:
+   too little leaves it half empty, too much overflows with a SPLORT. Volumes are exact, in terms of π. */
+:root{--slime:#7dff5a;--slime2:#38c21d;--gold:#FFC107;--cyan:#43f7ff;--pink:#ff5ca8;--red:#ff5d6c;--ink:#f3f5ff;--dim:#b4c0a8;--panel:rgba(16,26,18,.9);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#0c140d;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 30% 0%,#1d3a1c 0%,#0f1d10 50%,#0a120b 100%)}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.back{font:600 14px Inter,sans-serif;color:var(--slime);text-decoration:none;border:1.5px solid rgba(125,255,90,.5);padding:7px 12px;border-radius:8px}
+.logo{font-family:"Press Start 2P",monospace;font-size:clamp(15px,2.4vw,24px);color:var(--slime);text-shadow:3px 3px 0 #1d5a12,0 0 14px rgba(125,255,90,.5);letter-spacing:1px}
+.logo small{display:block;font-size:.42em;color:var(--gold);text-shadow:none;margin-top:6px;letter-spacing:2px}
+.sp{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;min-width:78px}
+.chip b{display:block;font:700 18px "JetBrains Mono",monospace;color:var(--gold)}
+.chip span{font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.btn{font:700 15px Inter,sans-serif;border-radius:10px;padding:9px 14px;cursor:pointer;border:2px solid var(--slime);background:transparent;color:var(--slime);min-height:44px}
+.btn:hover{background:rgba(125,255,90,.12)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:#1b1200}
+.btn.go:hover{background:#ffd54f}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:2px solid rgba(125,255,90,.45);box-shadow:0 0 30px rgba(125,255,90,.18);background:#101a10}
+#cv{display:block;width:min(100%,calc(48vh * 1280 / 520));height:auto;aspect-ratio:1280/520;margin:0 auto}
+.panel{margin-top:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.mission{font-size:15px;color:var(--dim);margin-bottom:6px}
+.mission b{color:var(--slime)}
+.q{font-size:clamp(20px,2.5vw,27px);font-weight:700;line-height:1.38;margin:4px 0 12px}
+.num{font-family:"JetBrains Mono",monospace;color:var(--gold);white-space:nowrap}
+.num sup{font-size:.62em;vertical-align:super;line-height:0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.choices{grid-template-columns:1fr}}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;font:600 clamp(18px,2.2vw,24px) Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:60px}
+.choice .k{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 15px "JetBrains Mono",monospace;background:rgba(125,255,90,.15);color:var(--slime)}
+.choice:hover:not(:disabled){border-color:var(--slime);background:rgba(125,255,90,.08)}
+.choice:disabled{cursor:default}
+.choice.no{opacity:.45;text-decoration:line-through;border-color:var(--red)}
+.choice.yes{border-color:var(--slime);background:rgba(125,255,90,.16)}
+.choice.glow{border-color:var(--slime);box-shadow:0 0 0 3px rgba(125,255,90,.35);animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(125,255,90,.12)}}
+.lock{margin:2px 0 10px;font-size:14px;color:var(--gold);min-height:20px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.formulas{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
+.formulas span{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-family:"JetBrains Mono",monospace;color:#dfe8d6}
+.note{margin-top:12px;border-radius:10px;padding:10px 14px;font-size:17px;line-height:1.45;display:none}
+.note.on{display:block}
+.note.bad{background:rgba(255,93,108,.12);border-left:5px solid var(--red)}
+.note.ok{background:rgba(125,255,90,.12);border-left:5px solid var(--slime)}
+.note.hint{background:rgba(255,193,7,.12);border-left:5px solid var(--gold)}
+.note .steps{margin:8px 0 0;padding-left:20px}
+.note .steps li{margin:4px 0}
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(6,12,6,.84);padding:16px;overflow:auto}
+.card{max-width:760px;width:100%;background:#13241a;border:2px solid var(--slime);border-radius:18px;padding:22px 24px;box-shadow:0 0 40px rgba(125,255,90,.22)}
+.card h1,.card h2{font-family:"Press Start 2P",monospace;color:var(--slime);font-size:clamp(16px,2.6vw,24px);line-height:1.4;margin:0 0 12px}
+.card p,.card li{font-size:17px;line-height:1.5}
+.card ol{padding-left:22px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.route{text-align:left;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.2);border-radius:12px;padding:12px;color:var(--ink);cursor:pointer;font:15px Inter,sans-serif;min-height:44px}
+.route b{display:block;font-size:17px;color:var(--slime);margin-bottom:4px}
+.route .best{display:block;margin-top:6px;color:var(--gold);font-size:13px}
+.route[aria-pressed="true"]{border-color:var(--gold);background:rgba(255,193,7,.1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stats div{background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center;font-size:14px;color:var(--dim)}
+.stats b{display:block;font:700 24px "JetBrains Mono",monospace;color:var(--gold)}
+.missed{font-size:15px;color:var(--dim)}
+.missed li{margin:3px 0}
+</style>
+</head>
+<body>
+<script src="../tracker-config.js"></script>
+<script src="../arcade-send.js" data-game="Slime Factory" data-unit="9"></script>
+<script src="../site-bar.js"></script>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="arcade.html">← The Arcade</a>
+    <div class="logo">SLIME FACTORY<small>VOLUME · FILL IT TO THE BRIM</small></div>
+    <div class="sp"></div>
+    <div class="chips">
+      <div class="chip"><b id="cJob">1/8</b><span>Container</span></div>
+      <div class="chip"><b id="cScore">0</b><span>Score</span></div>
+      <div class="chip"><b id="cMess">0</b><span>Messes</span></div>
+    </div>
+    <span id="sndBox"></span>
+    <button class="btn" id="bShifts" type="button">Shifts</button>
+  </div>
+
+  <div class="stage"><canvas id="cv" width="1280" height="520" aria-label="The slime factory. A container waits under the slime nozzle."></canvas></div>
+
+  <div class="panel" aria-live="polite">
+    <div class="mission" id="mission"></div>
+    <div class="q" id="q"></div>
+    <div class="lock" id="lock"></div>
+    <div class="choices" id="choices"></div>
+    <div class="row"><button class="btn" id="bHint" type="button">Hint</button>
+      <div class="formulas"><span>Cylinder: V = πr²h</span><span>Cone: V = ⅓πr²h</span><span>Sphere: V = ⁴⁄₃πr³</span></div></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<div class="overlay" id="start">
+  <div class="card">
+    <h1>SLIME FACTORY</h1>
+    <p>Welcome to your first day at the Slime Factory. Containers roll down the belt. Your job: fill each one <b>to the brim</b> with slime. Not a drop more. Not a drop less.</p>
+    <ol>
+      <li>Look at the container and its measurements.</li>
+      <li>Tap how much slime it holds. The nozzle pours exactly what you tap.</li>
+      <li>Too little and it is half empty. Too much and… <b>SPLORT</b>. Foreman Blorp has to mop it up.</li>
+    </ol>
+    <p>Answers are in terms of π. Keys 1 to 4 tap the answers. You get 3 tries. Press <b>Hint</b> if you are stuck.</p>
+    <h2>PICK A SHIFT</h2>
+    <div class="routes" id="routes"></div>
+    <div class="row"><button class="btn go" id="bGo" type="button">Start the shift</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card">
+    <h2 id="endH">SHIFT COMPLETE!</h2>
+    <p id="endP"></p>
+    <div class="stats" id="endStats"></div>
+    <div id="endMiss"></div>
+    <div class="row"><button class="btn go" id="bAgain" type="button">Play again</button><button class="btn" id="bNext" type="button">Next shift →</button><button class="btn" id="bEndShifts" type="button">All shifts</button></div>
+  </div>
+</div>
+
+<script src="arcade-fx.js?v=20261111a"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
+  /* ================= questions =================
+     Every volume is k·π with k a whole number, so the math is exact.
+     A question: {mission, q, say, shape {kind, r, h, d?}, right, choices [{h, t, k (π-multiple poured) | null, ok, why}], hint, steps} */
+  var PI = function (k) { return '<span class="num">' + k + 'π</span> cm³'; };
+  var PIt = function (k) { return k + 'π cubic centimeters'; };
+  var CUST = ['the Gooey Gift Shop', 'Splat Middle School', 'Captain Ooze', 'the Slime Museum', 'Ms. Gunk\'s class', 'the Goo Bakery', 'Planet Glorp', 'the Mud Run'];
+  function mk(k, ok, why) { return { h: PI(k), t: PIt(k), k: k, ok: !!ok, why: why || '' }; }
+  function mkN(n, unit, ok, why, k) { return { h: '<span class="num">' + n + '</span> ' + unit, t: n + ' ' + unit, k: k == null ? null : k, ok: !!ok, why: why || '' }; }
+  function mkW(text, ok, why) { return { h: text, t: text, k: null, ok: !!ok, why: why || '' }; }
+  function fill(right, wrongs) { var seen = {}, out = [right]; seen[right.t] = 1;
+    for (var i = 0; i < wrongs.length && out.length < 4; i++) { var w = wrongs[i]; if (w && !seen[w.t] && !w.ok && (w.k == null || (w.k > 0 && Number.isInteger(w.k)))) { seen[w.t] = 1; out.push(w); } }
+    return shuffle(out); }
+  var given = function (s) { return s.d ? 'd = ' + s.d + ' cm' : 'r = ' + s.r + ' cm'; };
+  var halfStep = function (s) { return s.d ? 'The diameter is ' + s.d + ', so the radius is ' + s.d + ' ÷ 2 = <b>' + s.r + '</b>.' : 'The radius is <b>' + s.r + '</b>.'; };
+
+  function cylinder() {
+    var r = rnd(2, 6), h = rnd(2, 10), useD = Math.random() < .35, s = { kind: 'cyl', r: r, h: h, d: useD ? 2 * r : 0 }, k = r * r * h;
+    var right = mk(k, true);
+    var W = [
+      useD ? mk(4 * k, false, 'You used the diameter as the radius. The radius is half the diameter: ' + (2 * r) + ' ÷ 2 = ' + r + '.') : null,
+      mk(r * h, false, 'You forgot to square the radius. r² means r × r = ' + r + ' × ' + r + ' = ' + (r * r) + '.'),
+      mk(2 * r * h, false, 'You used 2 × r instead of r². r² means r × r, not r × 2.'),
+      k % 3 === 0 ? mk(k / 3, false, 'That is the cone formula. A cylinder has no ⅓: V = πr²h.') : null,
+      mk(r * r + h, false, 'You added h. Multiply: r² × h.'),
+      mk(k * 2, false, 'Too much. Check: r² × h = ' + (r * r) + ' × ' + h + '.'),
+      mk(k + r * r, false, 'One layer too many. Multiply r² by h exactly: ' + (r * r) + ' × ' + h + '.'),
+      h > 1 ? mk(k - r * r, false, 'One layer short. Multiply r² by h exactly: ' + (r * r) + ' × ' + h + '.') : null
+    ];
+    return { mission: 'Order for <b>' + pick(CUST) + '</b>', shape: s, say: 'A cylinder with ' + (useD ? 'diameter ' + s.d : 'radius ' + r) + ' and height ' + h + '. Find the volume.',
+      q: 'Fill this <b>cylinder</b> to the brim (' + given(s) + ', h = ' + h + ' cm). How much slime?', right: right, choices: fill(right, W),
+      hint: 'Cylinder: V = πr²h. ' + (useD ? 'Find the radius first: half the diameter. ' : '') + 'Square the radius, then multiply by the height.',
+      steps: [halfStep(s), 'Square it: ' + r + '² = ' + (r * r) + '.', 'Multiply by the height: ' + (r * r) + ' × ' + h + ' = ' + k + '. So V = ' + PI(k) + '.'] };
+  }
+  function cone() {
+    var r, h; do { r = rnd(2, 6); h = rnd(3, 12); } while ((r * r * h) % 3);
+    var useD = Math.random() < .3, s = { kind: 'cone', r: r, h: h, d: useD ? 2 * r : 0 }, k = r * r * h / 3;
+    var right = mk(k, true);
+    var W = [
+      mk(r * r * h, false, 'You forgot the ⅓. A cone holds ⅓ as much as a cylinder of the same size, so divide by 3.'),
+      useD ? mk(4 * k, false, 'You used the diameter as the radius. The radius is half the diameter.') : null,
+      (r * h) % 3 === 0 ? mk(r * h / 3, false, 'You forgot to square the radius. r² means r × r.') : null,
+      (r * r * h) % 2 === 0 ? mk(r * r * h / 2, false, 'You used ½. The cone formula uses ⅓: V = ⅓πr²h.') : null,
+      (2 * r * h) % 3 === 0 ? mk(2 * r * h / 3, false, 'You used 2 × r instead of r². r² means r × r.') : null,
+      mk(k + r, false, 'Check your multiplying: ' + r + '² × ' + h + ' ÷ 3.'),
+      mk(k * 2, false, 'Too much. Square r, multiply by h, then divide by 3.')
+    ];
+    return { mission: 'Order for <b>' + pick(CUST) + '</b>', shape: s, say: 'A cone with ' + (useD ? 'diameter ' + s.d : 'radius ' + r) + ' and height ' + h + '. Find the volume.',
+      q: 'Fill this <b>cone</b> to the brim (' + given(s) + ', h = ' + h + ' cm). How much slime?', right: right, choices: fill(right, W),
+      hint: 'Cone: V = ⅓πr²h. Do the cylinder math (r² × h), then take ⅓ of it.',
+      steps: [halfStep(s), 'Cylinder part: ' + r + '² × ' + h + ' = ' + (r * r * h) + '.', 'Take ⅓: ' + (r * r * h) + ' ÷ 3 = ' + k + '. So V = ' + PI(k) + '.'] };
+  }
+  function sphere(hemi) {
+    var r = pick([3, 6, 3]), useD = Math.random() < .35, s = { kind: hemi ? 'hemi' : 'sph', r: r, h: hemi ? r : 2 * r, d: useD ? 2 * r : 0 }, full = 4 * r * r * r / 3, k = hemi ? full / 2 : full;
+    var right = mk(k, true);
+    var W = hemi ? [
+      mk(full, false, 'That is a whole sphere. A half sphere holds half: divide by 2.'),
+      mk(r * r * r, false, 'You forgot the ⁴⁄₃. Half of a sphere is ⅔πr³.'),
+      useD ? mk(8 * k, false, 'You used the diameter as the radius. The radius is half the diameter.') : null,
+      mk(2 * r * r / 3, false, 'You squared the radius. A sphere uses r³ (r × r × r).'),
+      mk(k + r, false, 'Check: ⅔ × ' + r + '³.')
+    ] : [
+      mk(r * r * r, false, 'You forgot the ⁴⁄₃. V = ⁴⁄₃πr³.'),
+      mk(4 * r * r / 3, false, 'You squared the radius. A sphere uses r³ (r × r × r), not r².'),
+      useD ? mk(8 * k, false, 'You used the diameter as the radius. The radius is half the diameter.') : mk(4 * r * r * r, false, 'You forgot to divide by 3. ⁴⁄₃ means × 4, then ÷ 3.'),
+      mk(4 * r * r * r, false, 'You forgot to divide by 3. ⁴⁄₃ means × 4, then ÷ 3.'),
+      mk(full / 2, false, 'That is only half a sphere.')
+    ];
+    var name = hemi ? 'half sphere (bowl)' : 'sphere';
+    return { mission: 'Order for <b>' + pick(CUST) + '</b>', shape: s, say: 'A ' + name + ' with ' + (useD ? 'diameter ' + s.d : 'radius ' + r) + '. Find the volume.',
+      q: 'Fill this <b>' + name + '</b> to the brim (' + given(s) + '). How much slime?', right: right, choices: fill(right, W),
+      hint: hemi ? 'A half sphere is half of ⁴⁄₃πr³, which is ⅔πr³. Cube the radius first.' : 'Sphere: V = ⁴⁄₃πr³. Cube the radius (r × r × r), multiply by 4, then divide by 3.',
+      steps: [halfStep(s), 'Cube it: ' + r + ' × ' + r + ' × ' + r + ' = ' + (r * r * r) + '.', hemi ? '× ⅔: ' + (r * r * r) + ' × 2 ÷ 3 = ' + k + '. So V = ' + PI(k) + '.' : '× ⁴⁄₃: ' + (r * r * r) + ' × 4 ÷ 3 = ' + k + '. So V = ' + PI(k) + '.'] };
+  }
+  /* missing height: the tank holds k·π; how tall must the container be? (number answers) */
+  function missing() {
+    var isCone = Math.random() < .45, r = rnd(2, 5), h, k;
+    if (isCone) { do { r = rnd(2, 5); h = rnd(3, 12); } while ((r * r * h) % 3); k = r * r * h / 3; } else { h = rnd(2, 10); k = r * r * h; }
+    var s = { kind: isCone ? 'cone' : 'cyl', r: r, h: h, d: 0, hideH: true };
+    var right = mkN(h, 'cm', true, '', k);
+    var cand = [
+      k % r === 0 ? mkN(k / r, 'cm', false, 'You divided by r. Divide by r² (r × r = ' + (r * r) + ').') : null,
+      isCone ? (k % (r * r) === 0 ? mkN(k / (r * r), 'cm', false, 'You forgot the ⅓. For a cone, multiply by 3 first: 3 × ' + k + ' = ' + (3 * k) + ', then ÷ ' + (r * r) + '.') : null)
+             : (h % 3 === 0 ? mkN(h / 3, 'cm', false, 'You used the cone formula. A cylinder has no ⅓.') : mkN(3 * h, 'cm', false, 'You used the cone formula. A cylinder has no ⅓.')),
+      k % (2 * r) === 0 ? mkN(k / (2 * r), 'cm', false, 'You divided by 2r. Divide by r² (r × r).') : null,
+      mkN(h + 1, 'cm', false, 'Check it: ' + (isCone ? '⅓ × ' : '') + r + '² × ' + (h + 1) + ' is more than ' + k + '.'),
+      h > 1 ? mkN(h - 1, 'cm', false, 'Check it: ' + (isCone ? '⅓ × ' : '') + r + '² × ' + (h - 1) + ' is less than ' + k + '.') : null,
+      mkN(h + 2, 'cm', false, 'Too tall. Check by plugging it back in.')
+    ];
+    var name = isCone ? 'cone' : 'cylinder';
+    return { mission: 'Custom mold for <b>' + pick(CUST) + '</b>', shape: s, say: 'A ' + name + ' holds ' + k + ' pi. The radius is ' + r + '. Find the height.',
+      q: 'This <b>' + name + '</b> must hold exactly ' + PI(k) + '. Its radius is <span class="num">' + r + '</span> cm. How tall should it be?', right: right, choices: fill(right, cand),
+      hint: isCone ? 'Start with ⅓ × r² × h = ' + k + '. Multiply both sides by 3, then divide by r².' : 'Start with r² × h = ' + k + '. Divide both sides by r² = ' + (r * r) + '.',
+      steps: isCone ? ['⅓ × ' + r + '² × h = ' + k + ', so ' + (r * r) + 'h = 3 × ' + k + ' = ' + (3 * k) + '.', 'Divide by ' + (r * r) + ': h = ' + (3 * k) + ' ÷ ' + (r * r) + ' = <b>' + h + '</b>.', 'Check: ⅓ × ' + (r * r) + ' × ' + h + ' = ' + k + '. ✓']
+                     : [r + '² × h = ' + k + ', so ' + (r * r) + 'h = ' + k + '.', 'Divide by ' + (r * r) + ': h = <b>' + h + '</b>.', 'Check: ' + (r * r) + ' × ' + h + ' = ' + k + '. ✓'] };
+  }
+  /* boss questions: compare containers, or how many cones fill a cylinder */
+  function boss() {
+    if (Math.random() < .35) {
+      var r = rnd(2, 5), h = rnd(3, 9), s = { kind: 'cyl', r: r, h: h, d: 0 };
+      var right = mkW('<span class="num">3</span> cones', true);
+      return { mission: 'Foreman Blorp\'s riddle', shape: s, say: 'How many cones of slime fill a cylinder with the same radius and height?',
+        q: 'Foreman Blorp only has a <b>cone</b> scoop with the same radius and height as this cylinder. How many scoops fill the cylinder?', right: right,
+        choices: fill(right, [mkW('<span class="num">2</span> cones', false, 'Close, but a cone holds ⅓ of the cylinder, not ½.'), mkW('<span class="num">4</span> cones', false, 'Too many. One cone is ⅓ of the cylinder, so 3 cones fill it.'), mkW('<span class="num">1</span> cone', false, 'A cone holds less than the cylinder: only ⅓ of it.')]),
+        hint: 'Cone: ⅓πr²h. Cylinder: πr²h. How many thirds make a whole?', steps: ['A cone with the same r and h holds ⅓ of the cylinder.', 'Three thirds make one whole.', 'So it takes <b>3</b> cone scoops.'] };
+    }
+    var A = pick([{ n: 'cylinder', k: function (r, h) { return r * r * h; } }, { n: 'cone', k: function (r, h) { return r * r * h / 3; } }]);
+    var r = pick([3, 3, 6]), sph = 4 * r * r * r / 3, h, k, tries = 0;
+    do { h = rnd(2, 4 * r); k = A.k(r, h); tries++; } while ((!Number.isInteger(k) || (tries < 6 && Math.random() < .5 && k !== sph)) && tries < 40);
+    if (!Number.isInteger(k)) { h = A.n === 'cone' ? 4 * r : 4 * r / 3; k = A.k(r, h); }
+    var s = { kind: A.n === 'cone' ? 'cone' : 'cyl', r: r, h: h, d: 0 }, ans = k === sph ? 'same' : k > sph ? A.n : 'sphere';
+    var opts = [['The ' + A.n, A.n], ['The sphere', 'sphere'], ['They hold the same', 'same'], ['You can not tell', 'cant']];
+    var cmp = 'The ' + A.n + ' holds ' + k + 'π. The sphere holds ⁴⁄₃ × ' + r + '³ = ' + sph + 'π.';
+    var ch = opts.map(function (o) { var ok = o[1] === ans; return mkW(o[0], ok, ok ? '' : o[1] === 'cant' ? 'You can tell! Find both volumes and compare. ' + cmp : 'Find both volumes. ' + cmp); });
+    var right = ch.filter(function (c) { return c.ok; })[0];
+    return { mission: 'Foreman Blorp\'s riddle', shape: s, say: 'Which holds more: this ' + A.n + ' or a sphere with radius ' + r + '?',
+      q: 'Which holds more slime: this <b>' + A.n + '</b> (r = ' + r + ' cm, h = ' + h + ' cm) or a <b>sphere</b> with r = ' + r + ' cm?', right: right, choices: shuffle(ch.slice()),
+      hint: 'Find both volumes in terms of π. Then compare the numbers in front of π.',
+      steps: ['The ' + A.n + ': ' + (A.n === 'cone' ? '⅓ × ' : '') + r + '² × ' + h + ' = ' + k + 'π.', 'The sphere: ⁴⁄₃ × ' + r + '³ = ' + sph + 'π.', k === sph ? 'They are equal: <b>they hold the same</b>.' : '<b>The ' + (k > sph ? A.n : 'sphere') + '</b> holds more.'] };
+  }
+  var SHIFTS = [
+    { id: 'cyl', name: 'Cylinder Shift', d: 'Cans and jars: V = πr²h.', gen: cylinder },
+    { id: 'cone', name: 'Cone Shift', d: 'Party cones and funnels: V = ⅓πr²h.', gen: cone },
+    { id: 'sph', name: 'Sphere Shift', d: 'Slime balls and bowls: V = ⁴⁄₃πr³.', gen: function () { return sphere(Math.random() < .25); } },
+    { id: 'mold', name: 'Custom Molds', d: 'Work backward: find the missing height.', gen: missing },
+    { id: 'boss', name: 'Overtime with Blorp', d: 'Everything mixed, plus Blorp\'s riddles.', gen: function () { return pick([cylinder, cone, function () { return sphere(Math.random() < .3); }, missing, boss, boss])(); } }
+  ];
+
+  /* ================= the factory (canvas) ================= */
+  var cv = $('cv'), cx = cv.getContext('2d'), W = 1280, H = 520, BELT = 430, CX = 640;
+  var save = {}; try { save = JSON.parse(localStorage.getItem('sf-best') || '{}') || {}; } catch (e) { save = {}; }
+  var shift = 0, G = null, PER = 8, THINK = 1000;
+  function persist() { try { localStorage.setItem('sf-best', JSON.stringify(save)); } catch (e) {} }
+  var S = { x: CX, slide: 0, level: 0, target: 0, pour: 0, over: 0, puddle: 0, face: 'idle', faceT: 0, drips: [], bubbles: [], splat: 0, shake: 0, tank: 1, tankT: 1 };
+  function geom(s) {                                // pixel size of a container
+    var maxH = 230, maxW = 210, sc;
+    if (s.kind === 'sph') sc = Math.min(115 / s.r, 26); else if (s.kind === 'hemi') sc = Math.min(110 / s.r, 26); else sc = Math.min(maxH / s.h, (maxW / 2) / s.r, 30);
+    var R = s.r * sc, Hh = s.kind === 'sph' ? 2 * R : s.kind === 'hemi' ? R : s.h * sc;
+    return { R: R, H: Hh, sc: sc };
+  }
+  function shapePath(s, g, x) {                     // outline (for the clip); bottom sits on the belt
+    var b = BELT - 8, top = b - g.H; cx.beginPath();
+    if (s.kind === 'cyl') { cx.moveTo(x - g.R, top); cx.lineTo(x - g.R, b); cx.ellipse(x, b, g.R, g.R * .22, 0, Math.PI, 0, true); cx.lineTo(x + g.R, top); cx.ellipse(x, top, g.R, g.R * .22, 0, 0, Math.PI, true); }
+    else if (s.kind === 'cone') { cx.moveTo(x - g.R, top); cx.lineTo(x, b); cx.lineTo(x + g.R, top); cx.ellipse(x, top, g.R, g.R * .22, 0, 0, Math.PI, true); }
+    else if (s.kind === 'sph') { cx.arc(x, b - g.R, g.R, 0, Math.PI * 2); }
+    else { cx.moveTo(x - g.R, top); cx.arc(x, top, g.R, Math.PI, 0, true); cx.ellipse(x, top, g.R, g.R * .22, 0, 0, Math.PI, true); }
+    cx.closePath();
+  }
+  function levelY(s, g, f) {                        // the slime's surface height for a fraction f of the volume
+    var b = BELT - 8; f = Math.max(0, Math.min(1, f)); var u;
+    if (s.kind === 'cyl') u = f;
+    else if (s.kind === 'cone') u = Math.cbrt(f);                       // point down: volume grows like height³
+    else if (s.kind === 'sph') { var lo = 0, hi = 1; for (var i = 0; i < 30; i++) { var m = (lo + hi) / 2; if (m * m * (3 - 2 * m) < f) lo = m; else hi = m; } u = (lo + hi) / 2; }
+    else { var lo2 = 0, hi2 = 1; for (var j = 0; j < 30; j++) { var m2 = (lo2 + hi2) / 2; if (m2 * m2 * (3 - m2) / 2 < f) lo2 = m2; else hi2 = m2; } u = (lo2 + hi2) / 2; }   // bowl (half sphere, flat side up): V(depth) / V = u²(3 − u) / 2
+    return b - u * g.H;
+  }
+  function label(t, x, y, col, size, align) { cx.font = '700 ' + (size || 20) + 'px "JetBrains Mono",monospace'; cx.textAlign = align || 'center'; cx.textBaseline = 'middle'; cx.lineWidth = 5; cx.strokeStyle = '#0c140d'; cx.strokeText(t, x, y); cx.fillStyle = col; cx.fillText(t, x, y); }
+  function slimeFill(x0, y0, w, h, t) { var g = cx.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, '#a8ff7a'); g.addColorStop(.25, '#7dff5a'); g.addColorStop(1, '#2fa312'); cx.fillStyle = g; cx.fillRect(x0, y0, w, h); }
+  function drawContainer(s, x, t) {
+    var g = geom(s), b = BELT - 8, top = b - g.H;
+    // glass back
+    cx.save(); shapePath(s, g, x); cx.fillStyle = 'rgba(190,230,255,.10)'; cx.fill(); cx.restore();
+    // slime inside
+    var f = Math.min(1, S.level), ly = levelY(s, g, f);
+    if (f > 0) { cx.save(); shapePath(s, g, x); cx.clip(); slimeFill(x - g.R - 4, ly, g.R * 2 + 8, b - ly + 30, t);
+      cx.fillStyle = 'rgba(220,255,200,.65)'; for (var i = 0; i < 6; i++) { var bx = x + Math.sin(i * 2.1 + t * .9) * g.R * .7, by = ly + 14 + ((t * 30 + i * 40) % Math.max(10, b - ly)); if (by < b) { cx.beginPath(); cx.arc(bx, by, 3 + (i % 3), 0, 6.3); cx.fill(); } }
+      cx.fillStyle = '#c6ff9e'; cx.beginPath(); cx.ellipse(x, ly, g.R * 1.1, 6, 0, 0, 6.3); cx.fill(); cx.restore(); }
+    // glass outline + shine
+    cx.save(); shapePath(s, g, x); cx.lineWidth = 4; cx.strokeStyle = 'rgba(220,240,255,.85)'; cx.stroke(); cx.restore();
+    cx.strokeStyle = 'rgba(255,255,255,.35)'; cx.lineWidth = 6; cx.beginPath();
+    if (s.kind === 'sph') cx.arc(x, b - g.R, g.R * .78, Math.PI * 1.1, Math.PI * 1.35); else cx.moveTo(x - g.R * .7, top + 14), cx.lineTo(x - (s.kind === 'cone' ? g.R * .3 : g.R * .7), b - 20);
+    cx.stroke();
+    // overflow: slime heaps over the top and runs down the sides
+    if (S.level > 1) { var o = Math.min(1, (S.level - 1) * 1.6); var ty = s.kind === 'sph' ? b - g.H : top;
+      cx.fillStyle = '#7dff5a'; cx.beginPath(); cx.ellipse(x, ty, g.R * (1 + .25 * o), 14 + 26 * o, 0, Math.PI, 0); cx.fill();
+      for (var k = 0; k < 5; k++) { var sx = x + (k - 2) * g.R * .45, len = (60 + k * 17) * o; cx.fillStyle = k % 2 ? '#5fe63a' : '#8bff6a'; cx.beginPath(); cx.moveTo(sx - 9, ty); cx.quadraticCurveTo(sx - 10, ty + len, sx, ty + len + 10); cx.quadraticCurveTo(sx + 10, ty + len, sx + 9, ty); cx.fill(); } }
+    // measurements
+    if (s.kind === 'sph' || s.kind === 'hemi') {
+      var cy = s.kind === 'sph' ? b - g.R : top;
+      cx.strokeStyle = '#FFC107'; cx.lineWidth = 3; cx.setLineDash([7, 5]); cx.beginPath(); cx.moveTo(s.d ? x - g.R : x, cy); cx.lineTo(x + g.R, cy); cx.stroke(); cx.setLineDash([]);
+      label(s.d ? 'd = ' + s.d + ' cm' : 'r = ' + s.r + ' cm', x + (s.d ? 0 : g.R / 2), cy - (s.kind === 'hemi' ? 30 : 18), '#FFC107', 20);
+    } else {
+      cx.strokeStyle = '#FFC107'; cx.lineWidth = 3; cx.setLineDash([7, 5]); cx.beginPath(); cx.moveTo(s.d ? x - g.R : x, top); cx.lineTo(x + g.R, top); cx.stroke(); cx.setLineDash([]);
+      label(s.d ? 'd = ' + s.d + ' cm' : 'r = ' + s.r + ' cm', x + (s.d ? 0 : g.R / 2), top - 34, '#FFC107', 20);
+      var ax = x + g.R + 26; cx.strokeStyle = '#43f7ff'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(ax, top); cx.lineTo(ax, b); cx.stroke();
+      [top, b].forEach(function (yy, i) { cx.beginPath(); cx.moveTo(ax - 7, yy + (i ? -9 : 9)); cx.lineTo(ax, yy); cx.lineTo(ax + 7, yy + (i ? -9 : 9)); cx.stroke(); });
+      label(s.hideH ? 'h = ?' : 'h = ' + s.h + ' cm', ax + 12, (top + b) / 2, '#43f7ff', 20, 'left');
+    }
+  }
+  function drawBlorp(x, y, t) {                       // Foreman Blorp: a slime blob in a hard hat (original)
+    var mood = S.face, wob = RM ? 0 : Math.sin(t * 3) * 3;
+    cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(x, y + 4, 70, 12, 0, 0, 6.3); cx.fill();
+    var g = cx.createRadialGradient(x - 20, y - 80, 10, x, y - 50, 90); g.addColorStop(0, '#c9ff9e'); g.addColorStop(1, '#3fb21f'); cx.fillStyle = g;
+    cx.beginPath(); cx.moveTo(x - 66, y); cx.quadraticCurveTo(x - 76 - wob, y - 70, x - 30, y - 112); cx.quadraticCurveTo(x, y - 128 + wob, x + 30, y - 112); cx.quadraticCurveTo(x + 76 + wob, y - 70, x + 66, y); cx.closePath(); cx.fill();
+    cx.fillStyle = '#FFC107'; cx.beginPath(); cx.ellipse(x, y - 116, 44, 12, 0, 0, 6.3); cx.fill(); cx.beginPath(); cx.arc(x, y - 118, 32, Math.PI, 0); cx.fill(); cx.fillStyle = '#c98f00'; cx.fillRect(x - 4, y - 150, 8, 30);
+    var ey = y - 74, blink = !RM && (t % 4) < .12;
+    [-20, 20].forEach(function (dx) { cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(x + dx, ey, 13, blink ? 2 : 15, 0, 0, 6.3); cx.fill(); if (!blink) { cx.fillStyle = '#1a2a10'; cx.beginPath(); cx.arc(x + dx + (mood === 'gross' ? 0 : 3), ey + (mood === 'sad' ? 4 : 2), 6, 0, 6.3); cx.fill(); } });
+    cx.strokeStyle = '#1a2a10'; cx.lineWidth = 5; cx.beginPath();
+    if (mood === 'happy') cx.arc(x, y - 46, 20, .15, Math.PI - .15);
+    else if (mood === 'sad') cx.arc(x, y - 30, 16, Math.PI + .3, -.3);
+    else if (mood === 'gross') { cx.moveTo(x - 18, y - 40); cx.quadraticCurveTo(x - 6, y - 50, x, y - 40); cx.quadraticCurveTo(x + 6, y - 30, x + 18, y - 40); }
+    else { cx.moveTo(x - 14, y - 40); cx.lineTo(x + 14, y - 40); }
+    cx.stroke();
+    if (mood === 'gross') { cx.fillStyle = '#9ee8ff'; cx.beginPath(); cx.ellipse(x + 46, y - 96, 6, 9, 0, 0, 6.3); cx.fill(); }      // sweat drop
+    // clipboard arm
+    cx.fillStyle = '#8a5a2a'; cx.fillRect(x - 96, y - 72, 34, 44); cx.fillStyle = '#f4f1ea'; cx.fillRect(x - 92, y - 66, 26, 34);
+  }
+  var T0 = performance.now(), last = T0;
+  function frame(now) {
+    var dt = Math.min(.05, (now - last) / 1000), t = (now - T0) / 1000; last = now;
+    cx.save(); if (S.shake > 0 && !RM) cx.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake); S.shake = Math.max(0, S.shake - dt * 30);
+    // walls, pipes, windows
+    var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1b2c1c'); g.addColorStop(1, '#0f1a10'); cx.fillStyle = g; cx.fillRect(-20, -20, W + 40, H + 40);
+    cx.fillStyle = 'rgba(255,255,255,.03)'; for (var i = 0; i < 12; i++) cx.fillRect(i * 110, 0, 4, BELT);
+    cx.strokeStyle = '#3a4a3c'; cx.lineWidth = 18; cx.beginPath(); cx.moveTo(-10, 60); cx.lineTo(300, 60); cx.lineTo(300, 30); cx.lineTo(CX, 30); cx.lineTo(CX, 70); cx.stroke();
+    cx.strokeStyle = '#56705a'; cx.lineWidth = 4; [80, 220, 420].forEach(function (px) { cx.beginPath(); cx.moveTo(px, 50); cx.lineTo(px, 70); cx.stroke(); });
+    // the slime tank on the left with a gauge
+    cx.fillStyle = '#2b3b2d'; cx.fillRect(60, 110, 170, 280); cx.fillStyle = '#0d150e'; cx.fillRect(74, 124, 142, 252);
+    var tl = 376 - 252 * S.tank; slimeFill(74, tl, 142, 376 - tl, t); cx.fillStyle = 'rgba(220,255,200,.5)'; for (var bb = 0; bb < 5; bb++) { var yy = 370 - ((t * 40 + bb * 50) % 240); if (yy > tl) { cx.beginPath(); cx.arc(100 + bb * 24, yy, 4, 0, 6.3); cx.fill(); } }
+    cx.strokeStyle = '#7d9a80'; cx.lineWidth = 4; cx.strokeRect(74, 124, 142, 252); label('SLIME', 145, 96, '#7dff5a', 22);
+    S.tank += (S.tankT - S.tank) * Math.min(1, dt * 3);
+    // nozzle
+    cx.fillStyle = '#6b7f6d'; cx.fillRect(CX - 26, 66, 52, 40); cx.fillStyle = '#4a5a4c'; cx.beginPath(); cx.moveTo(CX - 20, 106); cx.lineTo(CX + 20, 106); cx.lineTo(CX + 10, 126); cx.lineTo(CX - 10, 126); cx.fill();
+    // belt
+    cx.fillStyle = '#2a2a2a'; cx.fillRect(-20, BELT - 8, W + 40, 34); cx.fillStyle = '#444'; for (var r = 0; r < 26; r++) { var bx = ((r * 60 - t * (S.slide ? 220 : 0)) % (W + 60) + W + 60) % (W + 60) - 30; cx.fillRect(bx, BELT - 6, 30, 4); }
+    cx.fillStyle = '#1a1a1a'; for (var w = 0; w < 14; w++) { cx.beginPath(); cx.arc(w * 98 + 20, BELT + 30, 16, 0, 6.3); cx.fill(); }
+    cx.fillStyle = '#2f3d30'; cx.fillRect(-20, BELT + 26, W + 40, H);
+    // floor puddle from messes
+    if (S.puddle > 0) { cx.fillStyle = 'rgba(125,255,90,.75)'; cx.beginPath(); cx.ellipse(CX, BELT + 50, 90 + S.puddle * 40, 14 + S.puddle * 4, 0, 0, 6.3); cx.fill(); cx.fillStyle = 'rgba(200,255,170,.6)'; cx.beginPath(); cx.arc(CX - 30 + Math.sin(t * 2) * 10, BELT + 46, 5, 0, 6.3); cx.fill(); }
+    // container (slides in and out)
+    if (G && G.q) {
+      if (S.slide) { S.x += S.slide * dt * 900; if ((S.slide > 0 && S.x >= CX && S.inbound) ) { S.x = CX; S.slide = 0; S.inbound = false; } if (S.slide > 0 && S.x > W + 260 && S.out) { S.slide = 0; S.out = false; if (S.after) { var f = S.after; S.after = null; f(); } } }
+      // pour stream + rising level
+      if (S.pour > 0 && G.q) { var ly = levelY(G.q.shape, geom(G.q.shape), Math.min(1, S.level)); cx.fillStyle = '#7dff5a'; cx.fillRect(CX - 8, 126, 16, Math.max(0, ly - 126));
+        S.level = Math.min(S.target, S.level + dt * (RM ? 9 : .55)); S.tankT = Math.max(.15, 1 - S.level * .25);
+        if (S.level >= S.target) { S.pour = 0; if (S.donePour) { var d = S.donePour; S.donePour = null; d(); } } }
+      if (G.q) drawContainer(G.q.shape, S.x, t);
+    }
+    // drips and splats
+    for (var k = S.drips.length - 1; k >= 0; k--) { var p = S.drips[k]; p.t += dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.y > BELT + 50) { S.drips.splice(k, 1); continue; } cx.fillStyle = '#7dff5a'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill(); }
+    if (S.splat > 0) { S.splat -= dt; cx.save(); cx.translate(CX, 190); cx.rotate(-.08); cx.globalAlpha = Math.min(1, S.splat * 2); label(S.word || 'SPLORT!', 0, 0, '#7dff5a', 64); cx.restore(); }
+    if (G && G.done && G.lastOk && S.level >= 1 && S.slide === 0) label('FULL TO THE BRIM!', CX, 160, '#FFC107', 34);
+    drawBlorp(1110, BELT - 8, t);
+    if (S.faceT > 0) { S.faceT -= dt; if (S.faceT <= 0) S.face = 'idle'; }
+    cx.restore();
+    requestAnimationFrame(frame);
+  }
+  function splort(word, n) { if (!G || !G.q) return; S.splat = 1.4; S.word = word; S.shake = 14; var s = G.q.shape, g = geom(s), top = BELT - 8 - g.H; for (var i = 0; i < (RM ? 6 : n || 22); i++) S.drips.push({ x: S.x + (Math.random() - .5) * g.R * 2, y: top - 10, vx: (Math.random() - .5) * 420, vy: -260 - Math.random() * 380, r: 4 + Math.random() * 7, t: 0 }); S.puddle += .5; }
+
+  /* ================= sound ================= */
+  var AC = null; function ac() { if (AC) return AC; try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} return AC; }
+  function quiet() { return window.AFX && AFX.muted; }
+  function tone(f, d, type, v, f2, at) { if (quiet() || !ac()) return; var t0 = AC.currentTime + (at || 0), o = AC.createOscillator(), gg = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + d); gg.gain.setValueAtTime(0, t0); gg.gain.linearRampToValueAtTime(v || .2, t0 + .01); gg.gain.exponentialRampToValueAtTime(.001, t0 + d); o.connect(gg).connect(AC.destination); o.start(t0); o.stop(t0 + d + .05); }
+  function noise(d, v, f, f2, at) { if (quiet() || !ac()) return; var t0 = AC.currentTime + (at || 0), n = Math.floor(AC.sampleRate * d), b = AC.createBuffer(1, n, AC.sampleRate), x = b.getChannelData(0); for (var i = 0; i < n; i++) x[i] = Math.random() * 2 - 1;
+    var s = AC.createBufferSource(), fl = AC.createBiquadFilter(), gg = AC.createGain(); s.buffer = b; fl.type = 'lowpass'; fl.frequency.setValueAtTime(f, t0); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t0 + d); gg.gain.setValueAtTime(v, t0); gg.gain.exponentialRampToValueAtTime(.001, t0 + d); s.connect(fl).connect(gg).connect(AC.destination); s.start(t0); }
+  var SND = {
+    pour: function (d) { noise(d, .12, 900, 400); for (var i = 0; i < Math.floor(d * 6); i++) tone(200 + Math.random() * 300, .12, 'sine', .07, 500 + Math.random() * 400, i / 6); },
+    gloop: function () { tone(180, .25, 'sine', .25, 520); tone(400, .18, 'sine', .12, 160, .12); },
+    splort: function () { noise(.6, .45, 1400, 120); tone(140, .5, 'sawtooth', .12, 50); tone(90, .3, 'square', .08, 60, .1); },
+    burp: function () { if (quiet() || !ac()) return; var t0 = AC.currentTime, o = AC.createOscillator(), gg = AC.createGain(), lf = AC.createOscillator(), lg = AC.createGain(); o.type = 'sawtooth'; o.frequency.value = 95; lf.frequency.value = 22; lg.gain.value = 30; lf.connect(lg).connect(o.frequency); gg.gain.setValueAtTime(.0, t0); gg.gain.linearRampToValueAtTime(.16, t0 + .05); gg.gain.exponentialRampToValueAtTime(.001, t0 + .55); var fl = AC.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 700; o.connect(fl).connect(gg).connect(AC.destination); o.start(t0); lf.start(t0); o.stop(t0 + .6); lf.stop(t0 + .6); },
+    ding: function () { [880, 1320].forEach(function (f, i) { tone(f, .3, 'triangle', .12, null, i * .1); }); },
+    sad: function () { tone(330, .3, 'triangle', .1, 250); tone(250, .4, 'triangle', .1, 180, .25); },
+    belt: function () { noise(.5, .06, 500, 300); }
+  };
+
+  /* ================= game flow ================= */
+  function renderShifts() { $('routes').innerHTML = SHIFTS.map(function (R, i) { var b = save[R.id]; return '<button type="button" class="route" data-r="' + i + '" aria-pressed="' + (i === shift) + '"><b>' + (i + 1) + '. ' + R.name + '</b>' + R.d + (b ? '<span class="best">Best: ' + b + ' points</span>' : '') + '</button>'; }).join(''); }
+  $('routes').addEventListener('click', function (e) { var b = e.target.closest('.route'); if (!b) return; shift = +b.dataset.r; renderShifts(); });
+  function startShift(i) { shift = i; ac(); $('start').hidden = true; $('end').hidden = true; G = { score: 0, streak: 0, n: 0, first: 0, messes: 0, missed: [], q: null, done: false, tries: 0, gid: Math.random() }; S.puddle = 0; S.tankT = 1; next(); }
+  function next() {
+    if (G.n >= PER) { finish(); return; }
+    G.n++; G.tries = 0; G.done = false; G.lastOk = false; var q = SHIFTS[shift].gen(); G.q = q;
+    S.level = 0; S.target = 0; S.pour = 0; S.x = -260; S.slide = 1; S.inbound = true; S.face = 'idle'; S.tankT = 1; SND.belt();
+    $('mission').innerHTML = q.mission + ' · Container ' + G.n + ' of ' + PER; $('q').innerHTML = q.q;
+    $('note').className = 'note'; $('note').innerHTML = '';
+    $('choices').innerHTML = q.choices.map(function (c, i) { return '<button type="button" class="choice" data-i="' + i + '" disabled><span class="k">' + (i + 1) + '</span><span>' + c.h + '</span></button>'; }).join('');
+    hud(); lockFor(THINK, 'Read the order first…');
+  }
+  var lockT = null;
+  function lockFor(ms, msg) { var bs = $('choices').querySelectorAll('.choice'); Array.prototype.forEach.call(bs, function (b) { b.disabled = true; }); $('lock').textContent = msg || ''; clearTimeout(lockT);
+    lockT = setTimeout(function () { $('lock').textContent = ''; Array.prototype.forEach.call(bs, function (b) { if (!b.classList.contains('no') && !G.done) b.disabled = false; }); }, RM ? Math.min(ms, 600) : ms); }
+  function hud() { $('cJob').textContent = Math.min(G.n, PER) + '/' + PER; $('cScore').textContent = G.score; $('cMess').textContent = G.messes; }
+  function note(kind, html) { var n = $('note'); n.className = 'note on ' + kind; n.innerHTML = html;
+    // only scroll as far as needed so the note shows (Chromebook screens are short)
+    requestAnimationFrame(function () { var r = n.getBoundingClientRect(), over = r.bottom - (innerHeight - 12); if (over > 0) scrollBy({ top: Math.min(over, r.top - 8), behavior: RM ? 'auto' : 'smooth' }); }); }
+  function choose(i) {
+    if (!G || G.done || !G.q || S.slide) return; var c = G.q.choices[i], btn = $('choices').querySelector('[data-i="' + i + '"]'); if (!btn || btn.disabled) return;
+    G.tries++; Array.prototype.forEach.call($('choices').querySelectorAll('.choice'), function (b) { b.disabled = true; });
+    try { if (window.ArcadeSend) ArcadeSend.answer(c.ok); } catch (e) {}
+    var g = G, ratio = c.ok ? 1 : (c.k != null && G.q.right.k ? c.k / G.q.right.k : null);
+    function after() {
+      if (G !== g) return;
+      if (c.ok) {
+        G.done = true; G.lastOk = true; btn.classList.add('yes'); var pts = [100, 50, 25][G.tries - 1] || 0;
+        if (G.tries === 1) { G.streak++; G.first++; pts += Math.min(50, (G.streak - 1) * 10); } else G.streak = 0;
+        G.score += pts; hud(); S.face = 'happy'; S.faceT = 2.2; SND.ding(); if (G.streak >= 3 && G.streak % 3 === 0) setTimeout(SND.burp, 400);
+        note('ok', '<b>Full to the brim!</b> +' + pts + ' points' + (G.tries === 1 && G.streak > 1 ? ' (' + G.streak + ' in a row)' : '') + '.' + (G.streak >= 3 && G.streak % 3 === 0 ? ' The slime machine burps with joy.' : ''));
+        setTimeout(function () { if (G !== g) return; S.slide = 1; S.out = true; SND.belt(); S.after = function () { if (G === g) next(); }; }, RM ? 900 : 1500);
+        return;
+      }
+      btn.classList.add('no'); G.streak = 0;
+      var extra = '';
+      if (ratio != null && ratio > 1) { G.messes++; splort(pick(['SPLORT!', 'BLORP!', 'GLORK!', 'SPLOOSH!']), 26); SND.splort(); S.face = 'gross'; S.faceT = 2.5; extra = ' It overflowed by ' + (ratio >= 2 ? Math.round(ratio * 10) / 10 + ' times the right amount' : 'a lot') + '. Foreman Blorp grabs a mop.'; }
+      else if (ratio != null && ratio < 1) { S.face = 'sad'; S.faceT = 2.5; SND.sad(); extra = ' It only filled about ' + Math.max(1, Math.round(ratio * 100)) + '% of the way.'; }
+      else { S.face = 'sad'; S.faceT = 2.5; SND.sad(); }
+      hud();
+      var reset = function () { if (G !== g) return; S.level = 0; S.target = 0; };
+      if (G.tries >= 3) {
+        G.done = true; G.missed.push(G.q.say);
+        var rb = $('choices').querySelector('[data-i="' + G.q.choices.indexOf(G.q.right) + '"]'); if (rb) rb.classList.add('glow');
+        note('bad', '<b>Not yet.</b> ' + c.why + extra + '<br><b>Here is how Foreman Blorp does it:</b><ol class="steps">' + G.q.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+          '<div class="row"><button type="button" class="btn go" id="bOn">Pour the right amount and go on →</button></div>');
+        $('bOn').addEventListener('click', function () { this.disabled = true; reset(); pour(1, function () { if (G !== g) return; S.slide = 1; S.out = true; S.after = function () { if (G === g) next(); }; }); });
+        $('bOn').focus();
+      } else {
+        note('bad', '<b>Not yet.</b> ' + c.why + extra + (G.tries === 2 ? '<br><b>Hint:</b> ' + G.q.hint : ''));
+        setTimeout(reset, 1600); lockFor(1600, 'Think about it, then try again…');
+      }
+    }
+    if (ratio == null) { SND.gloop(); setTimeout(after, 250); return; }
+    pour(Math.min(ratio, 1.6), after);
+  }
+  function pour(to, done) { S.level = 0; S.target = to; S.pour = 1; S.donePour = done; SND.pour(Math.min(2.4, to / .55)); if (RM) { S.level = to; } }
+  $('choices').addEventListener('click', function (e) { var b = e.target.closest('.choice'); if (b) choose(+b.dataset.i); });
+  $('bHint').addEventListener('click', function () { if (!G || !G.q || G.done) return; note('hint', '<b>Hint:</b> ' + G.q.hint); SND.gloop(); });
+  document.addEventListener('keydown', function (e) { if (!$('start').hidden || !$('end').hidden) return; if (/^[1-4]$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); choose(+e.key - 1); } });
+  function finish() {
+    var R = SHIFTS[shift]; G.q = null;
+    if (!save[R.id] || G.score > save[R.id]) save[R.id] = G.score; persist();
+    try { if (window.ArcadeSend) ArcadeSend.round({ level: R.name, score: G.score, details: G.first + '/' + PER + ' first try · ' + G.messes + ' overflows' + (G.missed.length ? ' · needed help: ' + G.missed.slice(0, 4).join(' | ') : '') }); } catch (e) {}
+    try { if (window.AFX && !AFX.muted) AFX.sfx[G.first >= 6 ? 'win' : 'power'](); } catch (e) {}
+    $('endH').textContent = G.first >= 7 ? 'EMPLOYEE OF THE MONTH!' : 'SHIFT COMPLETE!';
+    $('endP').textContent = G.first >= 7 ? 'Every container full to the brim. Foreman Blorp is so proud he jiggled.' : G.messes ? 'The orders went out, but somebody has to mop up ' + G.messes + ' slime spill' + (G.messes === 1 ? '' : 's') + '. Try the shift again.' : 'Nice work. Try the shift again to beat your score.';
+    $('endStats').innerHTML = '<div><b>' + G.score + '</b>points</div><div><b>' + G.first + '/' + PER + '</b>first try</div><div><b>' + G.messes + '</b>overflows</div><div><b>' + (save[R.id] || 0) + '</b>best score</div>';
+    $('endMiss').innerHTML = G.missed.length ? '<p class="missed"><b>Practice these again:</b></p><ul class="missed">' + G.missed.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' : '';
+    $('bNext').hidden = shift >= SHIFTS.length - 1; $('end').hidden = false; $('bAgain').focus();
+  }
+  $('bGo').addEventListener('click', function () { startShift(shift); });
+  $('bAgain').addEventListener('click', function () { startShift(shift); });
+  $('bNext').addEventListener('click', function () { startShift(Math.min(SHIFTS.length - 1, shift + 1)); });
+  function showStart() { $('end').hidden = true; renderShifts(); $('start').hidden = false; $('bGo').focus(); }
+  $('bEndShifts').addEventListener('click', showStart); $('bShifts').addEventListener('click', showStart);
+  try { if (window.AFX && AFX.soundButton) { var sb = AFX.soundButton(); if (sb) { sb.className = (sb.className || '') + ' btn'; $('sndBox').appendChild(sb); } } } catch (e) {}
+  renderShifts(); requestAnimationFrame(frame); $('bGo').focus();
+  if (/[?&]debug\b/.test(location.search)) window.__SF = { SHIFTS: SHIFTS, G: function () { return G; }, S: S, choose: choose, start: startShift, gen: { cylinder: cylinder, cone: cone, sphere: sphere, missing: missing, boss: boss } };
+})();
+</script>
+</body>
+</html>

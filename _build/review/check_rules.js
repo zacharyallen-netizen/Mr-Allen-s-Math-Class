@@ -534,6 +534,17 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/finale-movies\.js\?v=/.test(rr) || !/if \(window\.Finale\) Finale\.play\('rr'/.test(rr) || rr.indexOf("Finale.play('rr'") < rr.indexOf('ArcadeSend.round({ level: G.L.name')) fail('I16', 'root-rocket.html', 'movie after the round is logged');
 }
 
+{ // I17 (Dec 17, 2026): Slime Factory (Unit 9 volume game)
+  const sf = fs.readFileSync(path.join(ROOT, 'grade8/slime-factory.html'), 'utf8');
+  if (!/data-game="Slime Factory" data-unit="9"/.test(sf)) fail('I17', 'slime-factory.html', 'logs as Slime Factory, unit 9');
+  if (!/G\.tries >= 3/.test(sf) || !/ArcadeSend\.round\(\{ level: R\.name, score: G\.score/.test(sf)) fail('I17', 'slime-factory.html', '3 tries, then a scored round');
+  if (!/prefers-reduced-motion/.test(sf)) fail('I17', 'slime-factory.html', 'reduced motion');
+  if (/<input[^>]+type="(text|number)"/.test(sf)) fail('I17', 'slime-factory.html', 'every answer is a tap');
+  if (/blood|vomit|puke|gore|booger|snot|barf/i.test(sf)) fail('I17', 'slime-factory.html', 'gross, not too gross: slime only');
+  const arc = fs.readFileSync(path.join(ROOT, 'grade8/arcade.html'), 'utf8'), u9 = fs.readFileSync(path.join(ROOT, 'grade8/unit9.html'), 'utf8');
+  if (!/href="slime-factory\.html"/.test(arc) || !/href="slime-factory\.html"/.test(u9)) fail('I17', 'arcade.html / unit9.html', 'Slime Factory card on the Arcade and Unit 9');
+}
+
 { // Q1 (Dec 16, 2026): notes review answers
   const u6 = fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes.html'), 'utf8'), u7 = fs.readFileSync(path.join(ROOT, 'grade8/unit7-notes.html'), 'utf8');
   for (const [f, t] of [['unit6-notes.html', u6], ['unit7-notes.html', u7]]) {
