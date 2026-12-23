@@ -304,6 +304,12 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   poured is the volume tapped, so a wrong answer overflows onto the floor or leaves the container part full, and the note names the
   mistake (diameter as radius, forgot to square, forgot ⅓, used r² for a sphere, ...). 3 tries, then the steps. Gross means slime,
   burps and splats only (nothing bodily or bloody). A scored round is logged per shift. Check: `check_rules.js` I17.
+- **I18 (Dec 22, 2026, Zach: "innovative and engaging games ... operations with integers are a big issue, along with operations with fractions").**
+  Six games on one engine (`grade8/game-kit.js` + `.css`): Deep Dive (integers), Potion Lab (+ − fractions), Land Grab (× ÷ fractions, 1 or 2
+  players), Call the Bluff (find the first wrong line; a deck per unit), Rail Rider (Unit 6), Transformation Mini Golf (Unit 8). They teach WHY,
+  so there is no countdown and nothing attacks while a student is thinking. Every step: a Hint, a named mistake, 3 tries, then the right answer
+  is set and the student enters it. A bluffed problem must END in a wrong answer. Under 50% first try sends score 0. Call the Bluff points for
+  being sure are confidence, never money or bets. Check: `check_rules.js` I18, `_build/games_dec22/`.
 - **Q1 (Dec 16, 2026, Zach's answers to the notes review, project doc "Notes review (Dec 16 2026)").** In the notes: the FULL
   standards are listed once at the start ("Standards in these notes", `.std-all`); every later section shows only the code and the
   "I can" line. Keep the math vocabulary (non-repeating, non-terminating, congruent, supplementary, criterion, graphically,

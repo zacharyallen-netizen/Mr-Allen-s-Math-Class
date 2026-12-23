@@ -545,6 +545,16 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/href="slime-factory\.html"/.test(arc) || !/href="slime-factory\.html"/.test(u9)) fail('I17', 'arcade.html / unit9.html', 'Slime Factory card on the Arcade and Unit 9');
 }
 
+{ // I18 (Dec 22, 2026): Deep Dive, Potion Lab, Land Grab, Call the Bluff, Rail Rider, Transformation Mini Golf
+  const R8 = f => fs.readFileSync(path.join(ROOT, 'grade8', f), 'utf8'), kit = R8('game-kit.js'), arc = R8('arcade.html');
+  if (!/api\.miss\(c\.why\) >= 3/.test(kit) || !/pct < 50 \? 0 : sc/.test(kit) || !/prefers-reduced-motion/.test(kit) || !/data-hint/.test(kit)) fail('I18', 'game-kit.js', 'hint, 3 tries, no score for guessing, reduced motion');
+  for (const [f, t] of [['deep-dive', 'Deep Dive'], ['potion-lab', 'Potion Lab'], ['land-grab', 'Land Grab'], ['call-the-bluff', 'Call the Bluff'], ['rail-rider', 'Rail Rider'], ['mini-golf', 'Transformation Mini Golf']]) {
+    const h = R8(f + '.html'); if (h.indexOf('data-game="' + t + '"') < 0 || arc.indexOf('<h3>' + t + '</h3>') < 0) fail('I18', f + '.html', 'the logged name and the Arcade card name must match');
+    if (/<input/.test(h + R8(f + '.js')) || /setInterval/.test(R8(f + '.js'))) fail('I18', f + '.js', 'taps only, no countdown');
+  }
+  if (!/href="rail-rider\.html"/.test(R8('unit6.html')) || !/href="mini-golf\.html"/.test(R8('unit8.html'))) fail('I18', 'unit6 / unit8', 'missing game card');
+}
+
 { // Q1 (Dec 16, 2026): notes review answers
   const u6 = fs.readFileSync(path.join(ROOT, 'grade8/unit6-notes.html'), 'utf8'), u7 = fs.readFileSync(path.join(ROOT, 'grade8/unit7-notes.html'), 'utf8');
   for (const [f, t] of [['unit6-notes.html', u6], ['unit7-notes.html', u7]]) {
