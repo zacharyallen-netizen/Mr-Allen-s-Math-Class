@@ -307,7 +307,7 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   mistake (diameter as radius, forgot to square, forgot ⅓, used r² for a sphere, ...). 3 tries, then the steps. Gross means slime,
   burps and splats only (nothing bodily or bloody). A scored round is logged per shift. Check: `check_rules.js` I17.
 - **I18 (Dec 22, 2026, Zach: "innovative and engaging games ... operations with integers are a big issue, along with operations with fractions").**
-  Six games on one engine (`grade8/game-kit.js` + `.css`): Deep Dive (integers), Potion Lab (+ − fractions), Land Grab (× ÷ fractions, 1 or 2
+  Six games on one engine (`grade8/game-kit.js` + `.css`): Deep Dive (integers; the craft is the Sky Sub, and a balloon carries it above 0: never a bare submarine in the air), Potion Lab (+ − fractions), Land Grab (× ÷ fractions, 1 or 2
   players), Call the Bluff (find the first wrong line; a deck per unit), Rail Rider (Unit 6), Transformation Mini Golf (Unit 8). They teach WHY,
   so there is no countdown and nothing attacks while a student is thinking. Every step: a Hint, a named mistake, 3 tries, then the right answer
   is set and the student enters it. A bluffed problem must END in a wrong answer. Under 50% first try sends score 0. Call the Bluff points for

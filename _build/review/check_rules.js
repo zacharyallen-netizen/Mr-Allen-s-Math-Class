@@ -548,6 +548,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
 }
 
 { // I18 (Dec 22, 2026): Deep Dive, Potion Lab, Land Grab, Call the Bluff, Rail Rider, Transformation Mini Golf
+  if (!/if \(air > 0\) balloon\(air/.test(require('fs').readFileSync(require('path').join(__dirname, '../../grade8/deep-dive.js'), 'utf8'))) fail('I18', 'grade8/deep-dive.js', 'above 0 the Sky Sub hangs from its balloon');
   const R8 = f => fs.readFileSync(path.join(ROOT, 'grade8', f), 'utf8'), kit = R8('game-kit.js'), arc = R8('arcade.html');
   if (!/api\.miss\(c\.why\) >= 3/.test(kit) || !/pct < 50 \? 0 : sc/.test(kit) || !/prefers-reduced-motion/.test(kit) || !/data-hint/.test(kit)) fail('I18', 'game-kit.js', 'hint, 3 tries, no score for guessing, reduced motion');
   for (const [f, t] of [['deep-dive', 'Deep Dive'], ['potion-lab', 'Potion Lab'], ['land-grab', 'Land Grab'], ['call-the-bluff', 'Call the Bluff'], ['rail-rider', 'Rail Rider'], ['mini-golf', 'Transformation Mini Golf']]) {
