@@ -233,7 +233,9 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (!/var THINK_MS = /.test(em) || !/PASS_PCT = 70/.test(em) || !/function lockFor\(/.test(em) || /Still show transformation after wrong answer/.test(em) || !/champion: \[/.test(em) || !/inequalities: \[/.test(em) || !/LEVEL_ORDER = \[0, 1, 2, 4, 5, 3\]/.test(em)) fail('I10', 'grade8/equation_master.html', 'no mashing: retry, think time, 70% gate, new levels');
     { const nn = rd('grade8/nitro-numbers.html');
       if (!/function genInt\(\)/.test(nn) || !/a=b\*q;ans=q;/.test(nn) || !/id:'I',tag:'Integers'/.test(nn) || !/genInt,genSquare,genCube/.test(nn)) fail('I11', 'grade8/nitro-numbers.html', 'integer operations track, even division, in the mix');
-      if (!/function fire\(\)/.test(nn) || !/R\.ammo\+\+/.test(nn) || !/var grow=RM\?0:/.test(nn)) fail('I11', 'grade8/nitro-numbers.html', 'rivals + ammo from right answers; straight road for reduced motion'); }
+      if (!/function fire\(\)/.test(nn) || !/R\.ammo\+\+/.test(nn) || !/var grow=RM\?0:/.test(nn)) fail('I11', 'grade8/nitro-numbers.html', 'rivals + ammo from right answers; straight road for reduced motion');
+      const ng = rd('grade8/nitro-garage.js');
+      if (!/nitro-garage\.js\?v=/.test(nn) || !/id="gtabs"/.test(nn) || (ng.match(/need: 0,[^}]*g: 'cars'/g) || []).length < 1 || (ng.match(/need: 0,[^}]*g: 'trucks'/g) || []).length < 1) fail('I11', 'grade8/nitro-garage.js', 'three garages, each with a ride open at 0 stars'); }
     { const sv = rd('grade8/skills/sbvideo.js'), ap = rd('arcade-pass.js'), as = rd('arcade-send.js');
       if (!/u\.rate = 0\.8\d/.test(sv) || !/wait: true/.test(sv) || /count: 5/.test(sv) || !/var VTXT = /.test(sv) || !/function same\(/.test(sv)) fail('J6', 'grade8/skills/sbvideo.js', 'gentle voice, Your turn waits, easy words, no repeats');
       if (!/PER = 3, MIN = 5/.test(sv) || !/ArcadePass/.test(ap) || !/arcade-pass\.js/.test(as)) fail('J6', 'arcade-pass.js', '3 videos = 5 minutes of Arcade time, shown on the Arcade and games');

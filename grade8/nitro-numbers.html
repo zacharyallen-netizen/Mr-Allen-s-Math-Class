@@ -77,6 +77,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,syste
 .seg button span{font:500 13px/1.3 Inter,sans-serif;color:var(--dim)}
 .seg button.on{border-color:var(--gold);box-shadow:0 0 16px rgba(255,193,7,.3)}
 .garage{display:flex;gap:10px;flex-wrap:wrap}
+.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.gtabs button{background:rgba(16,12,44,.85);border:2px solid var(--line);border-radius:10px;color:#fff;font:700 14px/1.2 Inter,sans-serif;padding:10px 14px;min-height:44px;cursor:pointer}
+.gtabs button:hover{border-color:#fff}.gtabs button.on{border-color:var(--gold);color:var(--gold)}
 .skin{width:118px;background:rgba(16,12,44,.85);border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;color:#fff;text-align:center}
 .skin canvas{display:block;margin:0 auto;width:100px;height:56px}
 .skin b{display:block;font:800 13px/1.2 Orbitron,sans-serif;margin-top:4px}
@@ -149,7 +152,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,syste
     <div class="inner">
       <a class="back" href="arcade.html">← Back to the Arcade</a>
       <div class="logo">NITRO NUMBERS</div>
-      <p class="tagline">Race your hover car through the gate with the right answer. Fast answers mean big points. Five right in a row turns on the multiplier.</p>
+      <p class="tagline">Race your ride through the gate with the right answer. Fast answers mean big points. Five right in a row turns on the multiplier.</p>
 
       <div class="step">1 · Pick a track</div>
       <div class="tracks" id="tracks"></div>
@@ -158,6 +161,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,syste
       <div class="seg" id="speeds"></div>
 
       <div class="step">3 · Pick a ride</div>
+      <div class="gtabs" id="gtabs" role="group" aria-label="Pick a garage"></div>
       <div class="garage" id="garage"></div>
 
       <div class="how"><b>How to play.</b> Each gate has 3 answers. Tap the right answer, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. You can also steer with <kbd>←</kbd> <kbd>→</kbd> and press <kbd>Space</kbd> to boost. Answer before the gate reaches you. Boost early for bonus points. A miss comes back later in the race so you can get it right. Earn stars to unlock new rides.</div>
@@ -193,6 +197,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,syste
   </div>
 </div>
 
+<script src="nitro-garage.js?v=20261223a"></script>
 <script>
 (function(){
 'use strict';
@@ -388,6 +393,8 @@ var SKINS=[
   {id:'royal',name:'Royal',need:10,a:'#FFC107',b:'#1E2D4F',m:'manta'},
   {id:'prism',name:'Prism',need:15,a:'prism',b:'#140c30',m:'saucer'}
 ];
+/* Dec 23, 2026: two more garages (Muscle & Sports Cars, Trucks & Monster Trucks) come from nitro-garage.js. Looks only. */
+var NG=window.NITRO_GARAGE;if(NG)SKINS=SKINS.concat(NG.rides);
 var GATES=15,LANE_C=['#00f0ff','#ff4dd6','#FFC107'];
 var sel={track:DATA.track||'A',speed:DATA.speed||'race',skin:DATA.skin||'comet'};
 function totalStars(){var s=0;for(var k in DATA.best)s+=DATA.best[k].stars||0;return s;}
@@ -537,6 +544,7 @@ function drawGate(g){
 function shipRR(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
 var SHIP_JETS={wedge:[[-0.36,0.16,0.1],[0.36,0.16,0.1]],muscle:[[-0.4,0.24,0.12],[0.4,0.24,0.12]],pods:[[-0.62,0.2,0.12],[0.62,0.2,0.12]],manta:[[0,0.22,0.15]],saucer:[[-0.3,0.2,0.08],[0,0.24,0.1],[0.3,0.2,0.08]]};
 function drawShip(ctx,cxp,cyp,s,sk,tilt,t,flame){
+  if(sk.g&&NG)return NG.draw(ctx,cxp,cyp,s,sk,tilt,t,flame);
   var a=sk.a==='prism'?'hsl('+((t*120)%360)+',100%,60%)':sk.a,m=sk.m||'wedge',lw=Math.max(2,s*0.045);
   ctx.save();ctx.translate(cxp,cyp);ctx.rotate(tilt*0.18);ctx.lineJoin='round';ctx.lineCap='round';
   // hover glow on the road
@@ -740,7 +748,7 @@ function endRace(){
   $('rMissList').innerHTML=li||'<li>None. You got every gate right!</li>';
   var un=SKINS.filter(function(s){return s.need>before&&s.need<=after;});
   $('rUnlock').style.display=un.length?'block':'none';
-  $('rUnlock').textContent=un.length?('New ride unlocked: '+un.map(function(s){return s.name;}).join(', ')+'! Pick it in the garage.'):'';
+  $('rUnlock').textContent=un.length?('New ride'+(un.length>1?'s':'')+' unlocked: '+un.map(function(s){return s.name;}).join(', ')+'! Pick it in the garage.'):'';
   setTimeout(function(){stars>=2?SFX.win():SFX.over();},100);
   try{if(window.ArcadeSend)ArcadeSend.round({level:R.tr.level+' · '+speed().name,score:R.score,details:R.right+'/'+GATES+' right · best streak '+R.best+(R.blasted?' · '+R.blasted+' rivals blasted':'')+(R.missed.length?' · missed: '+Object.keys(seen).slice(0,6).map(function(f){return f.split(' = ')[0].split(' is ')[0].split(':')[0];}).join(', '):'')});}catch(e){}
   buildMenu();
@@ -804,12 +812,15 @@ function buildMenu(){
     h+='<button class="trk'+(t.id===sel.track?' on':'')+'" data-t="'+t.id+'" style="--c:'+t.c+'"><div class="t1">'+t.tag+'</div><div class="t2">'+t.name+'</div><div class="t3">'+t.sub+'</div><div class="ex">'+t.ex+'</div><div class="t4"><span>'+st+'</span><span>'+(b.score?'Best '+b.score:'')+'</span></div></button>';});
   $('tracks').innerHTML=h;
   h='';SPEEDS.forEach(function(s){h+='<button data-s="'+s.id+'" class="'+(s.id===sel.speed?'on':'')+'"><b>'+s.name+'</b><span>'+s.sub+'</span></button>';});$('speeds').innerHTML=h;
-  var ts=totalStars();h='';SKINS.forEach(function(s){var lk=ts<s.need;h+='<button class="skin'+(s.id===sel.skin?' on':'')+(lk?' locked':'')+'" data-k="'+s.id+'"'+(lk?' aria-disabled="true"':'')+'><canvas width="200" height="112"></canvas><b>'+s.name+'</b><span>'+(lk?'Earn '+s.need+' ★ (you have '+ts+')':'Ready')+'</span></button>';});
+  var ts=totalStars();var gar=NG?(DATA.garage||skin().g||'hover'):'hover',LIST=SKINS.filter(function(s){return (s.g||'hover')===gar;});
+  $('gtabs').innerHTML=NG?NG.tabs.map(function(g){return '<button type="button" data-g="'+g[0]+'" aria-pressed="'+(g[0]===gar)+'" class="'+(g[0]===gar?'on':'')+'">'+g[1].replace(/&/g,'&amp;')+'</button>';}).join(''):'';
+  h='';LIST.forEach(function(s){var lk=ts<s.need;h+='<button class="skin'+(s.id===sel.skin?' on':'')+(lk?' locked':'')+'" data-k="'+s.id+'"'+(lk?' aria-disabled="true"':'')+'><canvas width="200" height="112"></canvas><b>'+s.name+'</b><span>'+(lk?'Earn '+s.need+' ★ (you have '+ts+')':'Ready')+'</span></button>';});
   $('garage').innerHTML=h;
-  var cs=$('garage').querySelectorAll('canvas');SKINS.forEach(function(s,i){var c=cs[i].getContext('2d');c.fillStyle='#0d0a26';c.fillRect(0,0,200,112);drawShip(c,100,52,70,s,0,G.t,0.3);});
+  var cs=$('garage').querySelectorAll('canvas');LIST.forEach(function(s,i){var c=cs[i].getContext('2d');c.fillStyle='#0d0a26';c.fillRect(0,0,200,112);drawShip(c,100,52,70,s,0,G.t,0.3);});
 }
 $('tracks').addEventListener('click',function(e){var b=e.target.closest('.trk');if(!b)return;sel.track=b.dataset.t;DATA.track=sel.track;save();buildMenu();});
 $('speeds').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.speed=b.dataset.s;DATA.speed=sel.speed;save();buildMenu();});
+$('gtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;DATA.garage=b.dataset.g;save();buildMenu();var n=$('gtabs').querySelector('.on');if(n)n.focus({preventScroll:true});});
 $('garage').addEventListener('click',function(e){var b=e.target.closest('.skin');if(!b||b.classList.contains('locked'))return;sel.skin=b.dataset.k;DATA.skin=sel.skin;save();buildMenu();});
 function start(){au();newRace();G.state='race';show(null);$('fb').className='';$('q').textContent='';$('qtag').textContent='';
   var bs=document.querySelectorAll('.ab');for(var i=0;i<3;i++){bs[i].querySelector('.v').textContent='';bs[i].disabled=true;}}

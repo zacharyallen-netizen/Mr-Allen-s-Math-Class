@@ -116,6 +116,8 @@ I11. Nitro Numbers (Nov 18, 2026): the Integer Expressway track (and the Grand P
     0 as a number in the problem, and ÷ always comes out even (no remainder). Wrong gates are sign mistakes with a note. Rival
     cars and the blaster only ADD points: ammo comes from right answers, and rivals never change right/wrong, stars or accuracy.
     The road bends and rolls, but it is always straight under the ship; reduced motion = a straight road.
+    Rides (Dec 23, 2026): three garages (Hover Cars, Muscle & Sports Cars, Trucks & Monster Trucks), each with one ride open at 0
+    stars. Rides are looks only: never speed, points or questions. Original designs in a classic style; no real makes or badges.
 ## J. Skill Builders
 J1. Every Skill Builders lesson has a video (sbvideo.js): built from the lesson itself, original host (Digit), computer voice
     with math read in words, original music, captions always on, and a Your turn question with think time before the answer.
