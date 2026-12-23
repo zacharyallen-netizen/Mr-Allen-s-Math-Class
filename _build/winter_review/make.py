@@ -1,5 +1,5 @@
 """Winter Break Review (Nov 16, 2026, Zach: a winter-break assignment that reviews the problem areas from grades and the
-NC Check-In, with ample practice and EOG tie-ins; plus one for the students who need more support = "Version 2").
+NC Check-In, with ample practice and EOG tie-ins; plus "Version 2").
 Writes grade8/winter-break-review.html and grade8/winter-break-review-v2.html (practice-engine pages: one problem at a time,
 Hint, named mistakes, 3 tries, step-by-step, Send my work). Each section starts with a short review box (sec.intro):
 the rule, a worked example, "On the EOG" and "In Math 1". Every answer is checked below with exact math.

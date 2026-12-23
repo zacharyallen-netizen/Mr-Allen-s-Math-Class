@@ -89,7 +89,7 @@
 
   <!-- ============ LEADERBOARD (Nov 16, 2026) ============ -->
   <div class="lb" id="lb">
-    <div class="lb-top"><h2>HIGH SCORES</h2><p>Top 5 for each game. Names show as first name and last initial.<br>To get on the board, type your full first and last name when a game asks.</p></div>
+    <div class="lb-top"><h2>HIGH SCORES</h2><p>Top 5 for each game. Players show as initials only.<br>To get on the board, type your full first and last name when a game asks.</p></div>
     <div class="lb-row" id="lbRow"><div class="lb-msg">Loading high scores…</div></div>
   </div>
 
@@ -339,10 +339,11 @@
 <script src="../arcade-pass.js?v=20261118a"></script>
 <script>
 /* Arcade leaderboard: asks the Student Work web app (?leaders=1) for the top 5 per game.
-   The script only sends first name + last initial, and only for full names. */
+   Only initials are shown (Dec 22, 2026), and only for full names. */
 (function () {
   var row = document.getElementById('lbRow');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function initials(n) { return String(n || '').trim().split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase() + '.'; }).join(' '); }
   function msg(t) { row.innerHTML = '<div class="lb-msg">' + t + '</div>'; }
   // the cards on this page, in page order, so boards follow the same order and link to the game
   var cards = [].slice.call(document.querySelectorAll('a.card')).map(function (a) { var h = a.querySelector('h3'); return { name: h ? h.textContent.trim() : '', href: a.getAttribute('href') }; });
@@ -359,7 +360,7 @@
     row.innerHTML = names.map(function (g) {
       var c = cards.find(function (x) { return norm(x.name) === norm(g); });
       return '<a class="lb-card"' + (c ? ' href="' + esc(c.href) + '"' : '') + '><h3 title="' + esc(g) + '">' + esc(g) + '</h3><ol>' +
-        d.games[g].map(function (r, i) { return '<li><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="sc">' + Number(r.score).toLocaleString() + '</span></li>'; }).join('') + '</ol></a>';
+        d.games[g].map(function (r, i) { return '<li><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(initials(r.name)) + '</span><span class="sc">' + Number(r.score).toLocaleString() + '</span></li>'; }).join('') + '</ol></a>';
     }).join('');
   };
   var cfg = window.TRACKER_CONFIG || {}, timer;

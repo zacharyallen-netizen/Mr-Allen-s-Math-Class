@@ -93,19 +93,18 @@ function setupArcadeSheet() {
    The Arcade page asks:  <web app URL>?leaders=1&callback=fn
    Only rows with a score and a FULL name (first and last, letters only,
    2+ letters each) count. Each student's best score per game; top 5.
-   Names leave the sheet as "First L." only (the website is public).
+   Names leave the sheet as initials ("J. M.") only (the website is public).
    Cached for 5 minutes.
    ─────────────────────────────────────────────────────────────── */
 function fullName_(s) {
   var w = String(s || '').replace(/\s+/g, ' ').trim().split(' ');
   if (w.length < 2) return null;
   for (var i = 0; i < w.length; i++) if (!/^[A-Za-z][A-Za-z'\-]+$/.test(w[i])) return null;
-  var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); };
-  return { key: w.join(' ').toLowerCase(), show: cap(w[0]) + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.' };
+  return { key: w.join(' ').toLowerCase(), show: w[0].charAt(0).toUpperCase() + '. ' + w[w.length - 1].charAt(0).toUpperCase() + '.' };
 }
 /* Nov 17, 2026 (Zach: "a safeguard to make sure students do not enter anything offensive"): a name shows on the
    High Scores boards and the Top Students line ONLY if it matches a student on the Roster tab of the Student Work
-   sheet (Student, or a name in "Also typed as"). The roster's spelling is what shows, as "First L.". Anything else
+   sheet (Student, or a name in "Also typed as"). The roster's spelling is what shows, as initials ("J. M."). Anything else
    (made-up, rude or misspelled names, the teacher) never appears. Misspelled real names: add the spelling to
    "Also typed as". If the Roster tab is empty, full names are used, and a short word list blocks rude ones. */
 var ROSTER_ = null;
@@ -176,7 +175,7 @@ function leadersOut_(p) {
                         + Arcade rounds finished (up to 20 per play)
                         + Fluency Lab tests finished
    Only students on the Roster tab count (see who_ above); names leave the
-   sheet as "First L.". To keep a student off the ticker, type their name on the
+   sheet as initials ("J. M."). To keep a student off the ticker, type their name on the
    "Hide from ticker" tab of the Student Work sheet. Cached 10 minutes.
    Run  setupTicker  once to make that tab (it is also made the first time
    the ticker runs).

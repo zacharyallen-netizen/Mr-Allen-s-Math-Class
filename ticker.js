@@ -7,7 +7,7 @@
    tests, practice pages, games or the calm pages), or on any page with
    ?ticker=1. The numbers come from the Student Work script
    (<ENDPOINT>?ticker=1, code in _build/student_work/ArcadeLog.gs); names
-   arrive as "First L." only. If the script is not set up or has no data
+   show as initials only (Dec 22, 2026). If the script is not set up or has no data
    yet, nothing is shown. Pauses on hover; no motion for students whose
    computer asks for reduced motion. ✕ hides it until the tab is closed.
    ─────────────────────────────────────────────────────────────── */
@@ -32,8 +32,9 @@
   else { var c = document.createElement('script'); c.src = root + 'tracker-config.js'; c.onload = ask; document.head.appendChild(c); }
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function initials(n) { return String(n || '').trim().split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase() + '.'; }).join(' '); }   // no student names on public pages
   function list(a, unit) {
-    return a.map(function (p, i) { return '<b>' + (i + 1) + '.</b> ' + esc(p.name) + ' <i>' + p.v + ' ' + unit(p.v) + '</i>'; }).join('<span class="tk-dot">·</span>');
+    return a.map(function (p, i) { return '<b>' + (i + 1) + '.</b> ' + esc(initials(p.name)) + ' <i>' + p.v + ' ' + unit(p.v) + '</i>'; }).join('<span class="tk-dot">·</span>');
   }
   function draw(d) {
     if (!d || !d.ok) return;

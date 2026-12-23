@@ -24,7 +24,7 @@ with sync_playwright() as pw:
         p.goto(URL); p.wait_for_timeout(300)
         check('Version 2' in p.inner_text('header'), 'labelled Version 2')
         body = p.inner_text('body').lower()
-        check(not any(w in body for w in [' ec ', 'exceptional', ' iep', 'modified', 'accommodat', 'simplified']), 'no EC/other labels in visible text')
+        check(not any(w in body for w in [' ec ', 'exceptional', ' iep', 'modified', 'accommodat', 'simplified']), 'no extra labels in visible text')
         for tab in ['tS', 'tN', 'tP']:
             p.click(f'.step[data-tab="{tab}"]'); p.wait_for_timeout(120)
             sw = p.evaluate('document.documentElement.scrollWidth')

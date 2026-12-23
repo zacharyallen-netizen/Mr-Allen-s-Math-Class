@@ -96,8 +96,8 @@ I4. Neon Integer Assault (rebuilt Nov 16, 2026, Zach: "a mashup of Space Invader
     The Ammo dump power (OBLITERATE) never counts a wrong hit. The boss is original (no Death Star or other film designs).
 I6. Integer Knockout trash talk is playful and about the student's MATH only (signs, facts, speed, zero), never about who they are
     (looks, family, intelligence as a person). Boxers are original and battle-worn; nothing from Punch-Out!!.
-I7. Arcade High Scores: only entries with a full first and last name count, and the public page shows first name + last
-    initial only (never full names, periods or anything else from the sheet).
+I7. Arcade High Scores: only entries with a full first and last name count, and the public page shows
+    initials only since Dec 22, 2026 (never names, periods or anything else from the sheet).
 I5. Equation Master monsters are evil looking and attack every few seconds; Space (or the Block button) blocks. Space never
     presses an answer button. Unblocked attacks and wrong steps hurt the hero (knocked down at 0, gets back up); the beast
     roars, grunts and wails; death = slow motion, cut in two, goo, eyeballs; 6 weapons unlock by beasts defeated (saved per
@@ -122,7 +122,7 @@ J1. Every Skill Builders lesson has a video (sbvideo.js): built from the lesson 
 J2. Winter Break Review pages: every section opens with a Quick review (rule, example, On the EOG, In Math 1); only class-level data
     (no student names) appears on the site; the Version 2 page is labeled only "Version 2".
 J3. Top Students ticker + High Scores (Nov 17, 2026): a name shows only if it matches the Roster tab (Student or "Also typed as"),
-    as "First L." from the roster spelling (no roster: full names minus a rude-word list); the "Hide from ticker" tab removes a
+    as initials from the roster spelling (no roster: full names minus a rude-word list); the "Hide from ticker" tab removes a
     student; minutes count only active work (capped per play/page); it shows only on the 8th grade hub pages, never on tests, practice or games.
 J4. Site videos (site-video.js, Nov 17, 2026): the website tour (home page) and the student folder / I Can Tracker video
     (Grading & Standards #trackers) are on-page videos with Digit, voice, music and captions always on; screenshots come only from
@@ -146,7 +146,7 @@ L1. Copyright notice (Dec 9, 2026, Zach: "copyright my entire website"): every p
     Class. All rights reserved. · Terms of Use" (`copyright.js`, loaded by site-bar.js and brand.js; hub pages show it inside their
     own .site-footer; full-screen games get a small pinned line; never on ?paper=1 / ?key=1 / ?mini=1 or in print, so PDFs are
     unchanged). `terms.html` says who owns the site and what needs permission. The year grows by itself (2026–20xx).
-    Dec 15, 2026 (Zach: "Privacy is ok"): the line also links `privacy.html` (what stays on the device, what Send sends, First L.
+    Dec 15, 2026 (Zach: "Privacy is ok"): the line also links `privacy.html` (what stays on the device, what Send sends, initials
     on the boards, never collected, Desmos); keep it true when a page starts sending or showing something new.
     Every 3 different videos watched to the end = 5 minutes of Arcade time (arcade-pass.js, honor system, never locks).
 L2. Less to wade through (Dec 11, 2026, Zach: "Students and parents get overwhelmed easily and are prone to giving up"):
@@ -269,7 +269,7 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   not on games, music, or reset room").** `digit-helper.js` runs only on pages its `ALLOW` list names (notes, practice, pre-tests,
   EOG sets, Targeted Practice, Skill Builders lessons, tutorials, reviews, targets) and never on `DENY` (benchmark reviews, hubs,
   Arcade) or any other page. The privacy page must say that Save my work sends answers as you go, that Ask Digit opens with the
-  school Google account, and the Terms must say the boards show first name + last initial. Calculator tips (EOG / EOC practice)
+  school Google account, and the Terms must say the boards show initials only. Calculator tips (EOG / EOC practice)
   show the math the way Desmos shows it (`PM()`), never carets or typed fractions; number-line labels on Targeted Practice stack
   their fractions (`lab()` in homework-graph.js). Settings, Privacy and Terms are in the menu search. Check: `check_rules.js` P2.
 
@@ -323,3 +323,7 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   and exterior-angle labels get extra room. Hand-drawn SVG diagrams in the notes follow the same rule. In the Volume notes, π
   answers are tap choices, so the tip there never tells students to type π. Check: `check_rules.js` Q2.
 
+## R. Student privacy (Dec 22, 2026)
+- **R1 (Zach: "remove the student names from the public pages").** The Arcade High Scores and the Top Students line show initials only ("J. M.").
+  The page makes the initials itself, whatever the script sends, and ArcadeLog.gs sends only initials. This public repo never says which group of
+  students a page or version was made for. Check: `check_rules.js` R1.

@@ -243,7 +243,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   const ik = rd('grade8/integer-knockout.html');
   if (!/var TRASH = /.test(ik) || /Little Mac|Glass Joe|Punch-Out|Bald Bull|King Hippo|Soda Popinski|Mr\. Sandman|Doc Louis/i.test(ik.replace(/\/\*[\s\S]*?\*\//g, ''))) fail('I6', 'grade8/integer-knockout.html', 'math trash talk, nothing from a real boxing game');
   const al = rd('_build/student_work/ArcadeLog.gs'), ar = rd('grade8/arcade.html');
-  if (!/function fullName_\(/.test(al) || !/show: cap\(w\[0\]\) \+ ' ' \+ w\[w\.length - 1\]\.charAt\(0\)/.test(al) || !/id="lbRow"/.test(ar)) fail('I7', 'grade8/arcade.html', 'high scores: full names only, shown as First L.');
+  if (!/function fullName_\(/.test(al) || !/show: w\[0\]\.charAt\(0\)\.toUpperCase\(\) \+ '\. '/.test(al) || !/id="lbRow"/.test(ar)) fail('I7', 'grade8/arcade.html', 'high scores: full names only, shown as initials');
   const ni = rd('grade8/neon-integer-assault.html');
   if (/box\.correct \? colors\.green/.test(ni)) fail('I4', 'grade8/neon-integer-assault.html', 'right answers must not glow green');
   if (!/function makeInvaders\(/.test(ni) || !/function makeCentipede\(/.test(ni) || !/function balance\(/.test(ni) || !/function GW\(\)/.test(ni) || /window\.innerWidth/.test(ni.slice(ni.indexOf('const canvas')))) fail('I4', 'grade8/neon-integer-assault.html', 'invaders + centipede, every answer kept shootable, game sized beside the side menu');
@@ -306,7 +306,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   { const u = rd('grade8/units3-4.html'), i = u.indexOf('id="pretest"'), j = u.indexOf('<!--units34-more-->');   /* K4 */
     if (i < 0 || j < i || /<!--unit-extras-->/.test(u) || (u.match(/class="mx-best"/g) || []).length < 4) fail('K4', 'grade8/units3-4.html', 'activities after the Pre-Test & Tutorial, each group with Best use (python3 _build/unit_extras.py)');
     if (!/together:\s*\[/.test(rd('site-config.js')) || !/SITE_CONFIG \|\| \{\}\)\.together/.test(rd('side-nav.js')) || !/SITE_CONFIG \|\| \{\}\)\.together/.test(rd('grade8/index.html'))) fail('K4', 'site-config.js', 'together setting read by side-nav.js and the 8th Grade home'); }
-  for (const f of ['grade8/winter-break-review.html', 'grade8/winter-break-review-v2.html']) { const w = rd(f); if (!/"intro":/.test(w) || (w.match(/wb-box/g) || []).length < 7 || /\bEC\b/.test(w)) fail('J2', f, 'Quick review boxes, no EC label'); }
+  for (const f of ['grade8/winter-break-review.html', 'grade8/winter-break-review-v2.html']) { const w = rd(f); if (!/"intro":/.test(w) || (w.match(/wb-box/g) || []).length < 7 || new RegExp("\\bE" + "C\\b").test(w)) fail('J2', f, 'Quick review boxes, no extra labels'); }
   /* J7 (Nov 23, 2026): Winter Break pages: a to-scale picture on every angle problem, math keys for every typed-answer section, keys kept on in the workspace */
   for (const f of ['grade8/winter-break-review.html', 'grade8/winter-break-review-v2.html']) {
     const w = rd(f), P = JSON.parse((w.match(/window\.PRACTICE = (\{.*\});<\/script>/) || [])[1] || '{}');
@@ -479,7 +479,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/var ALLOW = \/\(notes\|practice\|pretest/.test(dh) || !/DENY = \/\(benchmark_review\|eog_hub\|arcade\)/.test(dh) || !/if \(!allowed\(\)\)/.test(dh)) fail('P2', 'digit-helper.js', 'the allow-list is missing (Digit must not show on games, music, Reset Room or hubs)');
   const pv = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8'), tm = fs.readFileSync(path.join(ROOT, 'terms.html'), 'utf8');
   if (/Nothing is sent until you press/.test(pv) || !/Save my work/.test(pv) || !/Ask Digit/.test(pv)) fail('P2', 'privacy.html', 'must describe Save my work and Ask Digit truthfully');
-  if (/No student names or scores are published/.test(tm) || !/last initial/.test(tm)) fail('P2', 'terms.html', 'must say the boards show first name + last initial');
+  if (/No student names or scores are published/.test(tm) || !/is initials with a score/.test(tm)) fail('P2', 'terms.html', 'must say the boards show initials');
   for (const f of ['grade8/eog_practice.html', 'math1/eoc_practice.html']) { const t = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (!/function PM\(s\)/.test(t) || /<code class="(k|dz)">[^<]*(\^|sqrt)[^<]*<\/code>/.test(t)) fail('P2', f, 'calculator tips must show rendered math (PM)'); }
   if (!/function lab\(x, y, t\)/.test(fs.readFileSync(path.join(ROOT, 'grade8/homework-graph.js'), 'utf8'))) fail('P2', 'homework-graph.js', 'number-line labels must stack fractions');
   const si = fs.readFileSync(path.join(ROOT, 'search-index.js'), 'utf8');
@@ -553,6 +553,13 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (/<input/.test(h + R8(f + '.js')) || /setInterval/.test(R8(f + '.js'))) fail('I18', f + '.js', 'taps only, no countdown');
   }
   if (!/href="rail-rider\.html"/.test(R8('unit6.html')) || !/href="mini-golf\.html"/.test(R8('unit8.html'))) fail('I18', 'unit6 / unit8', 'missing game card');
+}
+
+{ // R1 (Dec 22, 2026): no student names on public pages, no notes about student groups in the public repo
+  const R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  if (!/esc\(initials\(p\.name\)\)/.test(R('ticker.js')) || !/esc\(initials\(r\.name\)\)/.test(R('grade8/arcade.html'))) fail('R1', 'ticker.js / arcade.html', 'show initials only');
+  const group = new RegExp('\\bE' + 'C\\b|need more ' + 'support');
+  for (const f of ['CLAUDE.md', 'HOW_TO_UPDATE.txt', '_build/review/RULES.md', '_build/winter_review/make.py', 'grade8/skills/sb.js', 'grade8/skill-builders.html']) if (group.test(R(f))) fail('R1', f, 'do not say who a page or version was made for');
 }
 
 { // Q1 (Dec 16, 2026): notes review answers
