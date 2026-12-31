@@ -287,6 +287,12 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   all original (no Doom names, art, sounds or monsters), with no guns, no aiming and no violence. Students choose Automatic or Arrow keys
   (phones get buttons), and reduced motion never glides or shakes. The round is logged when a room is cleared, before the door walk.
   Check: `check_rules.js` I13.
+- **I19 (Dec 31, 2026, Zach: a cartoon version, then "add it as an extra").** `grade8/squeaky/`: Squeaky Cheeks: Cartoon and First-Person
+  Pooter are EXTRA games; the two older Squeaky Cheeks games stay as they are. Same math, fart menu and room goals. Guests and objects never
+  react to a tap; only a toot does, and one toot sets off at most one object. No prize hats. Notorious foods come ONLY from right answers in
+  a row (3, 5, 7, 10); a wrong answer restarts the count but never takes away gas or beans. First-Person Pooter uses the same five rooms as
+  the cartoon Squeaky Cheeks. The round is logged when a room is cleared. Built by `_build/squeaky_cartoon.py`; never edited by hand.
+  Check: `check_rules.js` I19.
 - **I14 (Dec 17, 2026, Zach: "incorporate Systems of Equations into the UFO Blaster game as a higher level" and "upgrade the graphics").**
   `grade8/ufo-plus.js` adds Sector 2: Crossfire (6 levels): two squadrons on two lines, then "how many times do the paths cross?" (tap)
   and the crossing point as two NUMBER boxes, every wrong answer names the mistake, 3 tries then the point is shown and checked.

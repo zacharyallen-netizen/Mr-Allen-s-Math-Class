@@ -514,6 +514,20 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (!/href="squeaky-cheeks\.html"/.test(ar) || !/href="squeaky-mansion\.html"/.test(ar) || !/<h3>Squeaky Cheeks: The Mansion<\/h3>/.test(ar)) fail('I13', 'arcade.html', 'both Squeaky Cheeks games need a card (the card name is the High Scores name)');
 }
 
+{ // I19 (Dec 31, 2026): Squeaky Cheeks: Cartoon + First-Person Pooter (extras; same math; foods from right answers in a row; no tapping)
+  const R = f => fs.readFileSync(path.join(ROOT, 'grade8/' + f), 'utf8'), sq = R('squeaky-cheeks.html'), ar = R('arcade.html');
+  const cut = (t, a, b) => { const i = t.indexOf(a), j = t.indexOf(b, i); return i < 0 || j < 0 ? '' : t.slice(i, j); };
+  for (const [f, n] of [['squeaky/classic-cartoon.html', 'Squeaky Cheeks: Cartoon'], ['squeaky/first-person-pooter.html', 'First-Person Pooter']]) {
+    const t = R(f);
+    for (const [a, b] of [['function genInt(lv){', 'const PAIRS='], ['function genFrac(lv){', 'const gen=lv'], ['function submit(){', 'function addBeans'], ['function offerBonus(){', 'function skipBonus'], ['const FARTS=[', 'const FART=']])
+      if (!cut(sq, a, b) || cut(sq, a, b) !== cut(t, a, b)) fail('I19', f, 'the math and fart menu must match Squeaky Cheeks: ' + a);
+    if (!t.includes('data-game="' + n + '"') || !ar.includes('<h3>' + n + '</h3>') || !ar.includes('href="' + f + '"')) fail('I19', f, 'the logged name and the Arcade card name must match');
+    if (!/FOOD\.at\(G\.streak\)/.test(t) || !/G\.wrong\+\+;G\.streak=0/.test(t) || !/slice\(0,1\)/.test(t)) fail('I19', f, 'foods come from right answers in a row; one toot sets off at most one object');
+    if (/function poke|save\.hats/.test(t)) fail('I19', f, 'no tapping guests, no prize hats');
+    if (!/prefers-reduced-motion/.test(t) || !/ArcadeSend\.round\(/.test(t)) fail('I19', f, 'reduced motion and round logging');
+  }
+}
+
 { // I14 (Dec 17, 2026): UFO Blaster Sector 2 (systems) is an add-on; Sector 1 unchanged
   const ub = fs.readFileSync(path.join(ROOT, 'grade8/ufo_blaster.html'), 'utf8'), up = fs.readFileSync(path.join(ROOT, 'grade8/ufo-plus.js'), 'utf8');
   if (!/ufo-plus\.js\?v=/.test(ub)) fail('I14', 'ufo_blaster.html', 'must load ufo-plus.js');
