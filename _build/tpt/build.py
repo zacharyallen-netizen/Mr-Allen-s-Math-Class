@@ -59,7 +59,7 @@ GAMES = {  # name: (title, unit label, one-line blurb for the listing)
     'nitro-numbers': ('Nitro Numbers', 'Fact fluency', 'Neon hover racer: steer through the gate with the right answer (times tables, integers, squares and roots).'),
     'integer-knockout': ('Integer Knockout', 'Integer fluency', 'Arcade boxing: every punch is an integer answer; a coach explains the rule you missed.'),
     'squeaky-cheeks': ('Squeaky Cheeks', 'Integer & fraction fluency', 'Silly party game: answer integer and fraction problems to power up the gas meter and clear the room (PG toot humor).'),
-    'squeaky-mansion': ('Squeaky Cheeks: The Mansion', 'Integer & fraction fluency', 'The same toot-powered math in a first-person mansion: clear a room and the door opens to the next (Automatic or arrow-key moving).'),
+    'squeaky-mansion': ('First-Person Pooter: Retro', 'Integer & fraction fluency', 'The same toot-powered math in a first-person mansion: clear a room and the door opens to the next (Automatic or arrow-key moving).'),
     'neon-integer-assault': ('Neon Integer Assault', 'Integer equations', 'Invaders and a number centipede: shoot the target that solves the equation.'),
     'warp-courier': ('Warp Courier', 'Unit 2 · Scientific notation', 'Space delivery on a power-of-10 highway: a wrong exponent lands the ship 10 or 100 times off.'),
     'specimen-19': ('Specimen-19', 'Unit 2 · Scientific notation', 'Scientific-notation RPG: convert and compute through the lab.'),

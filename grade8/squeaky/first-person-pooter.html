@@ -7,7 +7,7 @@
 <meta name="description" content="Answer math problems and toot your way through five crowded rooms. A silly first-person math game: integers and fractions.">
 <link href="../../fonts/fonts.css" rel="stylesheet">
 <style>
-/* Squeaky Cheeks: The Mansion (Dec 16, 2026). Same game as Squeaky Cheeks, seen in first person.
+/* First-Person Pooter (first version Dec 16, 2026). Same game as Squeaky Cheeks, seen in first person.
    Layout: first-person room (canvas, left) + "gas station" math panel (right); stacks on phones.
    Look: chunky low-res pixels, warm cartoon colors, stink green as the signature. */
 :root{
@@ -279,7 +279,7 @@ const SND=Object.assign({},SX.SND,{
   win(){if(!live())return;const t=AC.currentTime;[392,523,659,784,1047].forEach((f,i)=>osc('square',f,t+i*.12,.2,.06,{lp:2500}));osc('sawtooth',90,t+.7,1.1,.2,{lp:500,sput:20,vib:5,vd:10})}
 });
 function renderSound(){$('#bSound').textContent=muted?'Sound off':'Sound on';$('#bSound').setAttribute('aria-pressed',String(!muted))}
-/* ================= the mansion (world) ================= */
+/* ================= the building (world) ================= */
 /* First-person view drawn the old way: a flat grid map, one ray per screen column for the walls,
    textured floor and ceiling, and guests as flat cut-outs that always face you. Everything is
    drawn by this file (no picture files) and everything here is original. */
@@ -392,7 +392,7 @@ function render3d(dt){
   if(G&&(wallT-=dt)<=0){let busy=false;for(const o of ITEMS[G.n-1])if(o.wall){busy=busy||o.s.a>=0;GL.upload(o.wall,paintHang(o))}wallT=busy?.04:.2}
   GL.render({x:P.x,y:P.y,a:P.a,z:EYE,doors,doorPic:k=>{const [a,b]=k.slice(1).split('_').map(Number);let open=0;if(G)for(const e of exitsOf[G.n-1])if(e.cx===a&&e.cy===b&&e.hold>0)open=1;return 'e'+zoneX[a]+open}});
 }
-/* where a spot in the mansion lands on the screen (big-canvas pixels) */
+/* where a spot in the building lands on the screen (big-canvas pixels) */
 function proj(wx,wy,elev){
   const rx=wx-P.x,ry=wy-P.y,inv=1/(cam.plx*cam.dy-cam.dx*cam.ply),tx=inv*(cam.dy*rx-cam.dx*ry),ty=inv*(-cam.ply*rx+cam.plx*ry);
   if(ty<.12)return null;const sx=(VW/2)*(1+tx/ty),u=UNIT/ty,sy=VH/2+u*EYE-u*(elev||0);

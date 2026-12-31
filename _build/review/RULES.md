@@ -282,7 +282,7 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   results AFTER the round is logged, and the Orion-7 ending follows the game's own good / bad result. Check: `check_rules.js` I12.
 - **I13 (Dec 16, 2026, Zach: "taking Squeaky Cheeks and putting the game in a Doom like graphic world. No guns or violence, same premise.
   After one room is cleared a door could open to the next. Upgrade the noises, more active character responses"; "Second version";
-  "Options for arrows and automatic").** `grade8/squeaky-mansion.html` is a SECOND game next to Squeaky Cheeks; the first game is never
+  "Options for arrows and automatic").** `grade8/squeaky-mansion.html` is a SECOND game next to Squeaky Cheeks (called **First-Person Pooter: Retro** since Dec 31, 2026; never "The Mansion" on a student screen); the first game is never
   changed or removed by it. Same math, gas meter, beans, fart menu, room goals and answer boxes as the first game. First-person view that is
   all original (no Doom names, art, sounds or monsters), with no guns, no aiming and no violence. Students choose Automatic or Arrow keys
   (phones get buttons), and reduced motion never glides or shakes. The round is logged when a room is cleared, before the door walk.
