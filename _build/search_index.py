@@ -108,6 +108,16 @@ for t, d, p, tag in [('Website tour video', '2 minutes with Digit: how the site 
                      ('Desmos Graphing Calculator', 'Use only when the problem says Calculator OK.', 'https://www.desmos.com/calculator', 'Calculator'),
                      ('Desmos Scientific Calculator', 'Use only when the problem says Calculator OK.', 'https://www.desmos.com/scientific', 'Calculator')]:
     ent['x:' + t] = [t, d, p, '', tag]
+# Jan 1, 2027: Math 1 pages (side-nav.js shows these only in the Math 1 menu)
+M1 = ['Equations, Inequalities & Reasoning', 'Functions & Linear Functions', 'Linear Systems', 'Sequences & Exponential Functions', 'Statistics', 'Quadratic Expressions & Equations', 'Quadratic Functions', 'Coordinate Geometry']
+KW = ['literal equations exponent rules inequality', 'slope domain range notation graph', 'substitution elimination graphing systems', 'arithmetic geometric growth decay', 'histogram box plot outlier residual', 'factoring zeros polynomial', 'parabola vertex graph', 'midpoint distance slope parallel perpendicular area']
+for n, (t, k) in enumerate(zip(M1, KW), 1):
+    for what, path in [('', f'unit{n}.html'), ('Notes', f'unit{n}-notes.html'), ('Practice', f'unit{n}-practice.html'), ('Pre-Test', f'M1_Unit{n}_PreTest.html')]:
+        ent['m1:' + path] = [f'Math 1 Unit {n} {what}'.strip() + ': ' + t, 'NC Math 1', 'math1/' + path, k, 'Math 1']
+for t, d, path in [('Math 1 Arcade', 'A game for every Math 1 unit.', 'arcade.html'), ('NC Math 1 Study Guide', 'Review all 8 units.', 'nc_math1_study_guide.html'), ('EOC Practice', '50 questions, every one explained.', 'eoc_practice.html'),
+                   ('Equation Master: Math 1', 'Unit 1 game', 'equation-master.html'), ('Function Invaders', 'Unit 2 game', 'function-invaders.html'), ('Drone Intercept', 'Unit 3 game', 'drone-intercept.html'), ('Number Stations', 'Unit 4 game', 'number-stations.html'),
+                   ('Data Dive', 'Unit 5 game', 'data-dive.html'), ('Factor Forge', 'Unit 6 game', 'factor-forge.html'), ('Firework Finale', 'Unit 7 game', 'firework-finale.html'), ('Island Survey', 'Unit 8 game', 'island-survey.html')]:
+    ent['m1:' + path] = [t, d, 'math1/' + path, 'math 1', 'Math 1']
 # Dec 16, 2026: Settings and Privacy
 ent['x:settings'] = ['Settings', 'Español, help me read (dyslexia font, bigger text, reading ruler, tap to hear) and the Digit helper.', 'index.html#settings', 'settings espanol español spanish language translate dyslexia dyslexic font size bigger text read aloud ruler digit helper accessibility', 'Help']
 ent['x:privacy'] = ['Privacy', 'What this website remembers, what it sends to Mr. Allen, and what it never collects.', 'privacy.html', 'privacy data names', 'Info']

@@ -347,11 +347,12 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   answers are tap choices, so the tip there never tells students to type π. Check: `check_rules.js` Q2.
 
 ## S. New year look and side bar (Jan 1, 2027)
-- **S1 (Zach: one tab for each part of the site).** Side bar tabs, in order: My Progress (first, Zach, same day), Units & Materials (units, Graphing Practice under Unit 6, Vocabulary,
-  Vocab Flashcards & Blitz, Anchor Charts, Formula Sheet, Interactive Tools, Materials Index last), Skill Builders, Math Fluency, Additional Practice
-  and Review (Welcome Back + Winter Break), NC Check-Ins & EOG, Math in Science, Financial Literacy, Grading & Standards, Durable Skills, then Arcade, Music & Reset Room,
-  Math 1, Calculators, Class Info as before. This replaces "four groups" in K1 and the Learn group in L2(b). The 8th Grade home has nine doors with the
-  same names. Every tab must fit on a 1366 x 650 screen without scrolling. Check: `check_rules.js` K1, K3, L2.
+- **S1 (Zach, Jan 1, 2027: the menu order).** The 8th Grade menu and the Math 1 menu follow this order, not numbered (Math 1 leaves out My Progress and Skill Builders, which it does not have; never make new
+  Math 1 material to fill a tab unless Zach approves): My Progress, Units & Materials,
+  Skill Builders, Math Fluency, Additional Practice and Review, NC Check-Ins & EOG (EOC for Math 1), Arcade, Music & Reset Room, Grading & Standards, Durable Skills,
+  Calculators, Math in Science, Financial Literacy, Class Info. The 8th Grade doors follow the same order. Math 1 is not in the 8th Grade menu or its search; it opens only
+  from the home page. The home page (and the Math 1 password page) has no menu, because students pick a course first. In the 8th Grade menu, Units & Materials holds the
+  units, Graphing Practice under Unit 6, Vocabulary, Vocab Flashcards & Blitz, Anchor Charts, Formula Sheet, Interactive Tools and Materials Index last.
 - **S2 (Zach: the math facts page "is a little buried").** A thin scrolling line with math history and fun facts on the MAIN pages only (not notes,
   practice, tests or games), under Top Students as its own line, with a Hide button that is remembered. One list of facts: math-facts.html. Check: K5.
 - **S3 (Zach picked "Look A": sleek; "colors that go with the theme already established").** Hub pages use navy, gold, white and the two matching blues
@@ -367,4 +368,4 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **S5 (Zach, Jan 1, 2027: one menu, not a side bar plus a pop-up).** On laptops (1200px and wider) the navy menu is always there; tap a tab and its links open
   under it, one tab at a time, nothing pops up over the page. Phones and small windows keep a Menu button or the slim bar, and the games keep the slim bar; there the
   same menu slides over the page, with the same names, order, icons and colors. Settings and Music are at the bottom.
-- **S6 (Zach, Jan 1, 2027).** The home page has no Quick Links list; the menu already has those pages. The two course cards, the tour video and Math Connections stay.
+- **S6 (Zach, Jan 1, 2027).** The home page has no Quick Links and no Math Connections (the menus have those pages): the two course cards, the tour video and a Settings button.

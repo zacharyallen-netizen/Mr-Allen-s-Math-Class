@@ -64,31 +64,49 @@
     { id: 'ck', icon: 'check', label: 'NC Check-Ins & EOG', title: 'NC Check-Ins & EOG', desc: 'Get ready for the state tests.',
       links: [X('NC Check-Ins / Benchmarks', 'grade8/benchmarks.html', 'state practice tests'), X('EOG Prep', 'grade8/8th_grade_eog_hub.html', 'the end-of-year state test')],
       sec: ['grade8/benchmark', 'grade8/checkin', 'grade8/8th_grade_eog', 'grade8/eog', 'grade8/q1_benchmark'] },
+    { id: 'ar', icon: 'game', label: 'Arcade, Music & Reset Room', title: 'Arcade, Music & Reset Room', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
+      links: [X('Math Arcade', 'grade8/arcade.html', 'every math game'), X('Reset Room', 'grade8/reset-room.html', 'calm-down activities'), { t: 'Chill Math Music', n: 'small player that keeps playing', music: true }],
+      sec: ['grade8/arcade', 'grade8/reset-room', 'grade8/ripples', 'grade8/drift'] },
+    { id: 'gs', icon: 'ruler', label: 'Grading & Standards', title: 'Grading & Standards', desc: 'How your grade works, the 1–5 scale, and the I can targets for every standard.',
+      links: [X('Grading & Standards', 'grade8/grading.html', 'how your grade works'), X('I Can Targets', 'grade8/targets/index.html', 'small steps for every standard')], sec: ['grade8/grading', 'grade8/targets/'] },
+    { id: 'ds', icon: 'sprout', label: 'Durable Skills', title: 'Durable Skills', desc: 'Good work habits: sticking with it, working with others and self-control.',
+      links: [X('Durable Skills', 'grade8/durable-skills.html', 'what each level looks like, and a self-check')], sec: ['grade8/durable'] },
+    { id: 'ca', icon: 'calc', label: 'Calculators', title: 'Calculators', desc: 'Use these only when the problem says "Calculator OK".',
+      links: [{ t: 'Desmos Scientific Calculator', n: 'new tab ↗', h: 'https://www.desmos.com/scientific', nt: 1 }, { t: 'Desmos Graphing Calculator', n: 'new tab ↗', h: 'https://www.desmos.com/calculator', nt: 1 }] },
     { id: 'sc', icon: 'flask', label: 'Math in Science', title: 'Math in Science', desc: 'See how 8th grade math explains science. Short lessons, labs and games.',
       links: [X('All lessons, labs and games', 'grade8/math-science/index.html')].concat(['How Big Is an Atom?', 'Mass In, Mass Out', 'Patterns in the Periodic Table', 'Outbreak: Linear or Not?', 'Energy Pyramid: Powers of 10', 'Survival Tables', 'Deep Time', 'Fault Lines', 'Is It Safe to Drink?', 'Warming Trend', 'Solar Payback']
         .map(function (t, i) { return X('Lesson ' + (i + 1), 'grade8/math-science/lesson' + (i + 1) + '.html', t); })), sec: ['grade8/math-science'] },
     { id: 'fi', icon: 'coin', label: 'Financial Literacy', title: 'Math in Financial Literacy', desc: 'Use 8th grade math to budget, save and borrow wisely. Short lessons and games.',
       links: [X('All lessons and games', 'grade8/math-finlit/index.html')].concat(['Budgeting with Functions', 'The Cost of Credit', 'Simple vs. Compound Interest', 'Comparing Loan Offers', 'Saving Toward a Goal', 'Risk and Return', 'Does Education Pay?', 'Dream Life Break-Even']
         .map(function (t, i) { return X('Lesson ' + (i + 1), 'grade8/math-finlit/lesson' + (i + 1) + '.html', t); })), sec: ['grade8/math-finlit'] },
-    { id: 'gs', icon: 'ruler', label: 'Grading & Standards', title: 'Grading & Standards', desc: 'How your grade works, the 1–5 scale, and the I can targets for every standard.',
-      links: [X('Grading & Standards', 'grade8/grading.html', 'how your grade works'), X('I Can Targets', 'grade8/targets/index.html', 'small steps for every standard')], sec: ['grade8/grading', 'grade8/targets/'] },
-    { id: 'ds', icon: 'sprout', label: 'Durable Skills', title: 'Durable Skills', desc: 'Good work habits: sticking with it, working with others and self-control.',
-      links: [X('Durable Skills', 'grade8/durable-skills.html', 'what each level looks like, and a self-check')], sec: ['grade8/durable'] },
-    { id: 'ar', icon: 'game', label: 'Arcade, Music & Reset Room', title: 'Arcade, Music & Reset Room', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
-      links: [X('Math Arcade', 'grade8/arcade.html', 'every math game'), X('Reset Room', 'grade8/reset-room.html', 'calm-down activities'), { t: 'Chill Math Music', n: 'small player that keeps playing', music: true }],
-      sec: ['grade8/arcade', 'grade8/reset-room', 'grade8/ripples', 'grade8/drift'] },
-    { id: 'm1', icon: 'm1', label: 'Math 1', title: 'NC Math 1', desc: 'For students in NC Math 1. Your teacher gives you the password.', links: [X('NC Math 1 home', 'math1/index.html'), X('Math 1 Arcade', 'math1/arcade.html', 'a game for every Math 1 unit')], sec: ['math1/'] },
-    { id: 'ca', icon: 'calc', label: 'Calculators', title: 'Calculators', desc: 'Use these only when the problem says "Calculator OK".',
-      links: [{ t: 'Desmos Scientific Calculator', n: 'new tab ↗', h: 'https://www.desmos.com/scientific', nt: 1 }, { t: 'Desmos Graphing Calculator', n: 'new tab ↗', h: 'https://www.desmos.com/calculator', nt: 1 }] },
     { id: 'ci', icon: 'info', label: 'Class Info', title: 'Class Info', desc: 'Syllabus, Google Classroom links and family resources. New here? Watch the website tour.',
       links: [X('Class Information', 'class-information.html'), X('Website tour video', 'index.html#video-tour', '2 minutes with Digit'), X('Home page', 'index.html')], sec: ['class-information'] }
   ];
+  /* Jan 1, 2027 (Zach): the 8th Grade menu has no Math 1 (Math 1 opens only from the home page), and Math 1 has its own menu in the
+     same order, without the tabs it has nothing for. Shared pages (Fluency Lab, Skill Builders, Arcade ...) keep the menu of the course the student came
+     from. The home page and the Math 1 password page have no menu: the student picks a course first. */
+  var BARE = rel === 'index.html' || rel === 'math1/gate.html', course = 'g8';
+  try { if (/^math1\//.test(rel) && !BARE) course = 'm1'; else if (!BARE && !/^grade8\/(index|unit\d|units\d)/.test(rel)) course = sessionStorage.getItem('sn-course') === 'm1' && sessionStorage.getItem('m1ok') === '1' ? 'm1' : 'g8';
+    if (!BARE) sessionStorage.setItem('sn-course', course); } catch (e) { }
+  if (BARE) return;
+  if (course === 'm1') (function () {
+    var M = ['Equations, Inequalities & Reasoning', 'Functions & Linear Functions', 'Linear Systems', 'Sequences & Exponential Functions', 'Statistics', 'Quadratic Expressions & Equations', 'Quadratic Functions', 'Coordinate Geometry'];
+    var per = function (path, t) { return M.map(function (m, i) { return X((t || 'Unit ') + (i + 1), 'math1/' + path.replace('#', i + 1), m); }); };
+    var by = {}; S.forEach(function (x) { by[x.id] = x; });
+    var put = function (id, o) { for (var k in o) by[id][k] = o[k]; };
+    put('le', { desc: 'Your units. Each unit page has the notes, practice, pre-test and a game.', links: [X('NC Math 1 home', 'math1/index.html')].concat(per('unit#.html'), [X('NC Math 1 Study Guide', 'math1/nc_math1_study_guide.html', 'review all 8 units')]), sec: ['math1/'] });
+    put('pr', { desc: 'Extra practice for every unit.', links: per('unit#-practice.html', 'Practice: Unit '), sec: [] });
+    put('ck', { label: 'NC Check-Ins & EOC', title: 'NC Check-Ins & EOC', desc: 'Get ready for the Math 1 state test (the EOC).', links: [X('EOC Practice', 'math1/eoc_practice.html', '50 questions, every one explained'), X('NC Math 1 Study Guide', 'math1/nc_math1_study_guide.html', 'review all 8 units')], sec: [] });
+    by.ar.links = [X('Math 1 Arcade', 'math1/arcade.html', 'a game for every unit')].concat(by.ar.links.slice(1));
+    by.ar.sec = by.ar.sec.concat(['math1/arcade', 'math1/equation-master', 'math1/function-invaders', 'math1/drone-intercept', 'math1/number-stations', 'math1/data-dive', 'math1/factor-forge', 'math1/firework-finale', 'math1/island-survey']);
+    put('gs', { desc: 'How your grade works and what the 1–5 scale means.', links: [X('Grading & Standards', 'grade8/grading.html', 'how your grade works')] });
+    S = S.filter(function (x) { return x.id !== 'gr' && x.id !== 'sk'; });   // Math 1 has no tracker, Ask Digit or Skill Builders (Zach: leave out what it does not have; no new Math 1 material without his OK)
+  })();
   /* Dec 13, 2026: the 7th grade site moved to its own repo (7th-Grade-Math); nothing 7th grade is on this site. */
-  var cur = null, best = 0;   // the home page is no tab
+  var cur = null, best = 0;
   S.forEach(function (s) { (s.links || []).forEach(function (l) { if (l.h === rel) { cur = s.id; best = 999; } }); });
   if (!cur) S.forEach(function (s) { (s.sec || []).forEach(function (p) { if (rel.indexOf(p) === 0 && p.length > best) { best = p.length; cur = s.id; } }); });
 
-  if (rel === 'index.html') cur = null;
   function svg(p, sz) { return '<svg viewBox="0 0 24 24" width="' + (sz || 22) + '" height="' + (sz || 22) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"/></svg>'; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function url(h) { return /^https?:/.test(h) ? h : root + h; }
@@ -192,17 +210,18 @@
   var sIn = sr.querySelector('.srch input'), sRes = sr.querySelector('.res'), IDX = null, waiting = false;
   function loadIdx(cb) {
     if (IDX) return cb(); if (window.SITE_SEARCH) { IDX = window.SITE_SEARCH; return cb(); }
-    if (waiting) return; waiting = true; var sc2 = document.createElement('script'); sc2.src = root + 'search-index.js?v=' + (window.__SNV || '20270102d');
+    if (waiting) return; waiting = true; var sc2 = document.createElement('script'); sc2.src = root + 'search-index.js?v=' + (window.__SNV || '20270102e');
     sc2.onload = function () { IDX = window.SITE_SEARCH || []; waiting = false; cb(); }; document.head.appendChild(sc2);
   }
   function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9√π ]+/g, ' '); }
   function find() {
     var q = norm(sIn.value).trim(); if (!q) { sRes.innerHTML = ''; return; }
     var words = q.split(/\s+/).filter(Boolean);
-    var hits = IDX.map(function (r) {
+    var hits = IDX.filter(function (r) { return course === 'm1' || r[2].indexOf('math1/') !== 0; }).map(function (r) {
       var T = norm(r[0]), D = norm(r[1] + ' ' + (r[3] || '')), sc = 0;
       for (var i = 0; i < words.length; i++) { var w = words[i], st = w.replace(/s$/, ''); if (T.indexOf(st) >= 0) sc += T.indexOf(st) === 0 ? 4 : 3; else if (D.indexOf(st) >= 0) sc += 1; else return null; }
       if (r[4] === 'PDF' || r[4] === 'Answer key') sc -= 1.5;
+      if (r[2].indexOf('math1/') === 0) sc += 3;
       return { r: r, sc: sc };
     }).filter(Boolean).sort(function (a, b) { return b.sc - a.sc || a.r[0].length - b.r[0].length; }).slice(0, 12);
     sRes.innerHTML = hits.length ? hits.map(function (h) { var r = h.r; return '<a role="listitem" href="' + url(r[2]) + '">' + esc(r[0]) + (r[4] ? '<em>' + esc(r[4]) + '</em>' : '') + '<small>' + esc(r[1]) + '</small></a>'; }).join('')
