@@ -41,6 +41,9 @@
      top of the drawer searches search-index.js (built by _build/search_index.py). */
   var X = function (t, h, n, sub) { return { t: t, h: h, n: n, sub: sub }; };
   var S = [
+    { id: 'gr', icon: 'star', label: 'My Progress', title: 'My Progress', desc: 'How grades work: the 1–5 scale, your Standards and Targets Tracker, the I Can targets, and how to raise a score.',
+      links: [{ t: 'Ask Digit', dg: 1 }, X('Grading & Standards', 'grade8/grading.html'), X('Video: your folder and your tracker', 'grade8/grading.html#video-trackers', '2 minutes with Digit'),
+        X('Durable Skills', 'grade8/durable-skills.html', 'good work habits')], sec: ['grade8/grading', 'grade8/targets/', 'grade8/durable'] },
     { id: 'le', icon: 'book', label: 'Units & Materials', title: 'Units & Materials', desc: 'Your units. Each unit page has the notes, practice, Targeted Practice (homework) and pre-test in order, plus games for that unit.',
       links: [{ t: 'This unit', h: 'grade8/index.html', tu: 1 }, { t: 'Ask Digit', dg: 1 }, X('8th Grade home', 'grade8/index.html')]
         .concat(U.reduce(function (a, u) { a.push(X(u[1], 'grade8/' + u[0], u[2])); if (u[1] === 'Unit 6') a.push(X('Graphing Practice', 'grade8/graphing.html', 'for Unit 6', 1)); return a; }, []))
@@ -66,9 +69,6 @@
     { id: 'fi', icon: 'coin', label: 'Financial Literacy', title: 'Math in Financial Literacy', desc: 'Use 8th grade math to budget, save and borrow wisely. Short lessons and games.',
       links: [X('All lessons and games', 'grade8/math-finlit/index.html')].concat(['Budgeting with Functions', 'The Cost of Credit', 'Simple vs. Compound Interest', 'Comparing Loan Offers', 'Saving Toward a Goal', 'Risk and Return', 'Does Education Pay?', 'Dream Life Break-Even']
         .map(function (t, i) { return X('Lesson ' + (i + 1), 'grade8/math-finlit/lesson' + (i + 1) + '.html', t); })), sec: ['grade8/math-finlit'] },
-    { id: 'gr', icon: 'star', label: 'Progress', title: 'My Progress', desc: 'How grades work: the 1–5 scale, your Standards and Targets Tracker, the I Can targets, and how to raise a score.',
-      links: [{ t: 'Ask Digit', dg: 1 }, X('Grading & Standards', 'grade8/grading.html'), X('Video: your folder and your tracker', 'grade8/grading.html#video-trackers', '2 minutes with Digit'),
-        X('Durable Skills', 'grade8/durable-skills.html', 'good work habits')], sec: ['grade8/grading', 'grade8/targets/', 'grade8/durable'] },
     { id: 'ar', icon: 'game', label: 'Arcade, Music & Reset Room', title: 'Arcade, Music & Reset Room', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
       links: [X('Math Arcade', 'grade8/arcade.html', 'every math game'), X('Reset Room', 'grade8/reset-room.html', 'calm-down activities'), { t: 'Chill Math Music', n: 'small player that keeps playing', music: true }],
       sec: ['grade8/arcade', 'grade8/reset-room', 'grade8/ripples', 'grade8/drift'] },
@@ -181,7 +181,7 @@
   var sIn = sr.querySelector('.srch input'), sRes = sr.querySelector('.res'), IDX = null, waiting = false;
   function loadIdx(cb) {
     if (IDX) return cb(); if (window.SITE_SEARCH) { IDX = window.SITE_SEARCH; return cb(); }
-    if (waiting) return; waiting = true; var sc2 = document.createElement('script'); sc2.src = root + 'search-index.js?v=' + (window.__SNV || '20270102a');
+    if (waiting) return; waiting = true; var sc2 = document.createElement('script'); sc2.src = root + 'search-index.js?v=' + (window.__SNV || '20270102b');
     sc2.onload = function () { IDX = window.SITE_SEARCH || []; waiting = false; cb(); }; document.head.appendChild(sc2);
   }
   function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9√π ]+/g, ' '); }

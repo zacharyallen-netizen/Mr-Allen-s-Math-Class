@@ -330,6 +330,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   { const ml = rd('math-line.js'), md = rd('math-line-data.js'), mf = rd('math-facts.html');
     if (!/math-line\.js\?v=/.test(rd('site-bar.js')) || !/class="ml-x"/.test(ml) || !/class="ml-tab"/.test(ml) || !/prefers-reduced-motion/.test(ml) || /pretest|notes/.test((ml.match(/var SHOW = .*/) || [''])[0])) fail('K5', 'math-line.js', 'loaded by site-bar.js, can be folded, no motion for reduced motion, main pages only');
     const D = JSON.parse((md.match(/MATH_LINE = (\{.*\});/) || [])[1] || '{}'); if (!D.facts || D.facts.length < 30 || D.hist.length !== (mf.match(/\{m:\s*\d+,\s*d:/g) || []).length || !/#fact-/.test(mf)) fail('K5', 'math-line-data.js', 'out of date (node _build/math_line/make.js)'); }
+  { const sn = rd('side-nav.js'), h = rd('grade8/index.html'); if (!/var S = \[\s*\{ id: 'gr', icon: 'star', label: 'My Progress'/.test(sn) || h.indexOf('door d-progress') > h.indexOf('door d-learn')) fail('S1', 'side-nav.js', 'My Progress is the first tab and the first door'); }
   /* S3 (Jan 1, 2027): Look A title panels, site colors only */
   { const css = rd('site.css'), look = css.slice(css.indexOf('Look A: Sleek')), dir = path.join(ROOT, 'images', 'hero'), ok = ['#FFC107', '#7DB4FF', '#FFFFFF', '#3156B8', '#14203F'];
     for (const m of look.match(/images\/hero\/[\w-]+\.svg/g) || []) if (!fs.existsSync(path.join(ROOT, m))) fail('S3', 'site.css', 'missing ' + m);
