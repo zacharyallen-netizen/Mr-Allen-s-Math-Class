@@ -286,6 +286,8 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   changed or removed by it. Same math, gas meter, beans, fart menu, room goals and answer boxes as the first game. First-person view that is
   all original (no Doom names, art, sounds or monsters), with no guns, no aiming and no violence. Students choose Automatic or Arrow keys
   (phones get buttons), and reduced motion never glides or shakes. The round is logged when a room is cleared, before the door walk.
+  **Jan 1, 2027 (Zach: "remove the old style versions from the Arcade and only feature the two new versions"):** Squeaky Cheeks and
+  First-Person Pooter: Retro have no Arcade card. Their pages stay in the repo so old links still work.
   Check: `check_rules.js` I13.
 - **I19 (Dec 31, 2026, Zach: a cartoon version, then "add it as an extra").** `grade8/squeaky/`: Squeaky Cheeks: Cartoon and First-Person
   Pooter are EXTRA games; the two older Squeaky Cheeks games stay as they are. Same math, fart menu and room goals. Guests and objects never

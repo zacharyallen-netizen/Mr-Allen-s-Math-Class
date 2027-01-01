@@ -512,7 +512,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   if (sm.indexOf('ArcadeSend.round(') > sm.indexOf("$('#bNextRoom').addEventListener")) fail('I13', 'squeaky-mansion.html', 'log the round when the room is cleared');
   const ar = fs.readFileSync(path.join(ROOT, 'grade8/arcade.html'), 'utf8');
   if (/The Mansion|whole mansion/.test(sm.replace(/\/\*[\s\S]*?\*\//g, '') + ar)) fail('I13', 'squeaky-mansion.html', 'the name is First-Person Pooter: Retro on every student screen');
-  if (!/href="squeaky-cheeks\.html"/.test(ar) || !/href="squeaky-mansion\.html"/.test(ar) || !/<h3>First-Person Pooter: Retro<\/h3>/.test(ar)) fail('I13', 'arcade.html', 'both Squeaky Cheeks games need a card (the card name is the High Scores name)');
+  if (/href="squeaky-(cheeks|mansion)\.html"/.test(ar)) fail('I13', 'arcade.html', 'the two pixel Squeaky games are off the Arcade (Zach, Jan 1, 2027); their pages stay so old links work');
 }
 
 { // I19 (Dec 31, 2026): Squeaky Cheeks: Cartoon + First-Person Pooter (extras; same math; foods from right answers in a row; no tapping)
