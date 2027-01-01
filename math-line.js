@@ -29,14 +29,14 @@
   function draw() {
     var L = items(), st = document.createElement('style'); st.textContent =
       '#math-line{position:relative;z-index:49;font:500 14px/1.2 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E2D4F}' +
-      '#math-line .ml-bar{display:flex;align-items:center;height:32px;background:#FFF6D6;border-bottom:1px solid #EBCB6B;overflow:hidden}' +
-      '#math-line .ml-h{flex:none;display:flex;align-items:center;height:100%;padding:0 12px;background:#FFE08A;color:#1E2D4F;font:700 13px "Source Serif 4",Georgia,serif;text-decoration:none}#math-line .ml-h:hover{background:#FFC107}' +
+      '#math-line .ml-bar{display:flex;align-items:center;height:32px;background:#22356A;border-bottom:1px solid #14203F;overflow:hidden}' +
+      '#math-line .ml-h{flex:none;display:flex;align-items:center;height:100%;padding:0 12px;background:#3156B8;color:#fff;font:700 13px "Source Serif 4",Georgia,serif;text-decoration:none}#math-line .ml-h:hover{background:#3F68D2}' +
       '#math-line .ml-win{flex:1;min-width:0;overflow:hidden;white-space:nowrap}' +
       '#math-line .ml-run{display:inline-block;white-space:nowrap;animation:ml-move var(--ml-dur,120s) linear infinite}#math-line:hover .ml-run,#math-line:focus-within .ml-run{animation-play-state:paused}' +
-      '#math-line .ml-i{color:#1E2D4F;text-decoration:none;padding:7px 26px 7px 18px;display:inline-block}#math-line .ml-i:hover b,#math-line .ml-i:focus-visible b{text-decoration:underline}#math-line .ml-i:focus-visible{outline:2px solid #1E2D4F;outline-offset:-3px}' +
-      '#math-line em{font-style:normal;font-weight:700;color:#7A5300;margin-right:8px}#math-line b{font-weight:700}#math-line .ml-i span{color:#46506A;margin-left:4px}#math-line sup{font-size:.72em;line-height:0}' +
-      '#math-line button{flex:none;height:32px;min-width:44px;border:0;background:none;color:#1E2D4F;font:600 13px Inter,system-ui,sans-serif;padding:0 12px;cursor:pointer}#math-line button:hover{background:#FFE08A}#math-line button:focus-visible{outline:2px solid #1E2D4F;outline-offset:-3px}' +
-      '#math-line .ml-tab{display:none;position:absolute;right:14px;top:0;height:26px;border:1px solid #EBCB6B;border-top:0;border-radius:0 0 9px 9px;background:#FFF6D6;font-size:12.5px}' +
+      '#math-line .ml-i{color:#fff;text-decoration:none;padding:7px 26px 7px 18px;display:inline-block}#math-line .ml-i:hover b,#math-line .ml-i:focus-visible b{text-decoration:underline}#math-line .ml-i:focus-visible{outline:2px solid #FFC107;outline-offset:-3px}' +
+      '#math-line em{font-style:normal;font-weight:700;color:#FFC107;margin-right:8px}#math-line b{font-weight:700}#math-line .ml-i span{color:#CBD6EE;margin-left:4px}#math-line sup{font-size:.72em;line-height:0}' +
+      '#math-line button{flex:none;height:32px;min-width:44px;border:0;background:none;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:0 12px;cursor:pointer}#math-line button:hover{background:#3156B8}#math-line button:focus-visible{outline:2px solid #FFC107;outline-offset:-3px}' +
+      '#math-line .ml-tab{display:none;position:absolute;right:14px;top:0;height:26px;border:0;border-radius:0 0 9px 9px;background:#3156B8;font-size:12.5px}' +
       '#math-line.min{height:0}#math-line.min .ml-bar{display:none}#math-line.min .ml-tab{display:block}' +
       '#math-line.still .ml-run{animation:none;display:block}#math-line.still .ml-i{display:none;overflow:hidden;text-overflow:ellipsis}#math-line.still .ml-i.on{display:block}#math-line:not(.still) .ml-next{display:none}' +
       '@keyframes ml-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (max-width:640px){#math-line .ml-h{font-size:0;padding:0 9px}#math-line .ml-h::after{content:"\\2728";font-size:14px}#math-line button{padding:0 9px}}@media print{#math-line{display:none}}';

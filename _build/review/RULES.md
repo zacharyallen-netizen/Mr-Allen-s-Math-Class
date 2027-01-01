@@ -346,6 +346,18 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   and exterior-angle labels get extra room. Hand-drawn SVG diagrams in the notes follow the same rule. In the Volume notes, π
   answers are tap choices, so the tip there never tells students to type π. Check: `check_rules.js` Q2.
 
+## S. New year look and side bar (Jan 1, 2027)
+- **S1 (Zach: one tab for each part of the site).** Side bar tabs, in order: Units & Materials (units, Graphing Practice under Unit 6, Vocabulary,
+  Vocab Flashcards & Blitz, Anchor Charts, Formula Sheet, Interactive Tools, Materials Index last), Skill Builders, Math Fluency, Additional Practice
+  and Review (Welcome Back + Winter Break), NC Check-Ins & EOG, Math in Science, Financial Literacy, then My Progress, Arcade, Music & Reset Room,
+  Math 1, Calculators, Class Info as before. This replaces "four groups" in K1 and the Learn group in L2(b). The 8th Grade home has nine doors with the
+  same names. Every tab must fit on a 1366 x 650 screen without scrolling. Check: `check_rules.js` K1, K3, L2.
+- **S2 (Zach: the math facts page "is a little buried").** A thin scrolling line with math history and fun facts on the MAIN pages only (not notes,
+  practice, tests or games), under Top Students as its own line, with a Hide button that is remembered. One list of facts: math-facts.html. Check: K5.
+- **S3 (Zach picked "Look A": sleek; "colors that go with the theme already established").** Hub pages use navy, gold, white and the two matching blues
+  (#3156B8, #7DB4FF) only. No rainbow of section colors. The title panel's picture fits the topic and is true to its numbers (`_build/hero/make.py`),
+  and never sits behind the words. Check: `check_rules.js` S3.
+
 ## R. Student privacy (Dec 22, 2026)
 - **R1 (Zach: "remove the student names from the public pages").** The Arcade High Scores and the Top Students line show initials only ("J. M.").
   The page makes the initials itself, whatever the script sends, and ArcadeLog.gs sends only initials. This public repo never says which group of

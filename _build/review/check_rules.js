@@ -330,6 +330,11 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   { const ml = rd('math-line.js'), md = rd('math-line-data.js'), mf = rd('math-facts.html');
     if (!/math-line\.js\?v=/.test(rd('site-bar.js')) || !/class="ml-x"/.test(ml) || !/class="ml-tab"/.test(ml) || !/prefers-reduced-motion/.test(ml) || /pretest|notes/.test((ml.match(/var SHOW = .*/) || [''])[0])) fail('K5', 'math-line.js', 'loaded by site-bar.js, can be folded, no motion for reduced motion, main pages only');
     const D = JSON.parse((md.match(/MATH_LINE = (\{.*\});/) || [])[1] || '{}'); if (!D.facts || D.facts.length < 30 || D.hist.length !== (mf.match(/\{m:\s*\d+,\s*d:/g) || []).length || !/#fact-/.test(mf)) fail('K5', 'math-line-data.js', 'out of date (node _build/math_line/make.js)'); }
+  /* S3 (Jan 1, 2027): Look A title panels, site colors only */
+  { const css = rd('site.css'), look = css.slice(css.indexOf('Look A: Sleek')), dir = path.join(ROOT, 'images', 'hero'), ok = ['#FFC107', '#7DB4FF', '#FFFFFF', '#3156B8', '#14203F'];
+    for (const m of look.match(/images\/hero\/[\w-]+\.svg/g) || []) if (!fs.existsSync(path.join(ROOT, m))) fail('S3', 'site.css', 'missing ' + m);
+    if (!/--art/.test(look)) fail('S3', 'site.css', 'title panel pictures');
+    for (const f of fs.readdirSync(dir)) for (const c of fs.readFileSync(path.join(dir, f), 'utf8').match(/#[0-9A-Fa-f]{6}/g) || []) if (ok.indexOf(c.toUpperCase()) < 0) fail('S3', 'images/hero/' + f, 'color outside the theme: ' + c); }
   /* L1 (Dec 9, 2026): the ownership notice on every page: copyright.js is loaded by site-bar.js and brand.js, links to terms.html, and stays off paper copies */
   {
     const c = rd('copyright.js');
