@@ -29,6 +29,7 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
 #stars span.on{color:var(--gold);text-shadow:0 0 10px rgba(255,193,7,.8)}
 /* stage */
 #stage{position:relative;flex:1;min-height:200px}
+#c3{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #prob{position:absolute;left:50%;top:10px;transform:translateX(-50%);text-align:center;pointer-events:none;width:min(92%,640px)}
 #ptext{display:inline-block;padding:8px 18px;border-radius:14px;background:rgba(8,6,24,.82);border:2px solid rgba(255,255,255,.25);font:800 clamp(28px,6vw,52px)/1.1 'JetBrains Mono',monospace;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.4)}
@@ -69,6 +70,11 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
 #star:disabled{opacity:.35;cursor:default;border-color:#665}
 #star.armed{background:var(--gold);color:#1E2D4F;box-shadow:0 0 22px rgba(255,193,7,.8)}
 @media (max-width:640px){#pad{grid-template-columns:1fr 1fr}#star{grid-column:span 2;min-height:44px}.pb{min-height:66px}#hud{grid-template-columns:1fr 1fr}#mid{grid-column:span 2;order:-1;display:flex;gap:14px;justify-content:center;align-items:center}}
+/* Jan 2027 look */
+.is3d #hud{background:linear-gradient(180deg,#0b1024,#111935)}.is3d .hp{height:20px;border:0;border-radius:6px;background:#2b3354;transform:skewX(-14deg)}.is3d .bar.r .hp{transform:skewX(14deg)}.is3d .hp i{background:linear-gradient(90deg,#15b765,#5ff0a4)}.is3d .bar.r .hp i{background:linear-gradient(90deg,#ff7a5c,#ff2e4d)}
+.is3d #ptext{background:rgba(9,13,34,.9);border:0;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.16)}.is3d #timer{background:rgba(9,13,34,.8);height:12px}
+.is3d #pad{background:#0b1024}.is3d .pb{border:0;background:linear-gradient(180deg,#2f4a9c,#22367a);box-shadow:0 5px 0 #14224f}.is3d .pb:nth-child(even){background:linear-gradient(180deg,#a82c4c,#7f1f3a);box-shadow:0 5px 0 #4f1023}.is3d .pb:hover{filter:brightness(1.12)}.is3d .pb:active{transform:translateY(4px);box-shadow:0 1px 0 #14224f}.is3d .pb .k,.is3d .pb .pn{color:#dfe6ff}.is3d .pb .k{border-color:rgba(255,255,255,.45)}.is3d .pb.no{box-shadow:0 0 0 2px #ff3d5e}.is3d .pb.yes{box-shadow:0 0 0 3px #4dff9a,0 0 22px rgba(77,255,154,.6)}
+.is3d .opp{background:#141d3f}.is3d .opp canvas{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 42%,#26346e),#10183a 75%)}.is3d #over{background:radial-gradient(ellipse at 50% 0%,rgba(80,120,255,.3),transparent 60%),rgba(9,13,32,.95)}
 /* menu / end */
 #over{position:fixed;inset:0;left:var(--pad,0px);top:var(--top);z-index:20;background:radial-gradient(ellipse at 50% 0%,rgba(255,61,94,.25),transparent 60%),rgba(5,4,18,.94);overflow:auto;padding:18px 14px 70px}
 .card{max-width:900px;margin:0 auto;text-align:center}
@@ -104,8 +110,11 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
 <script src="../tracker-config.js"></script>
 <script src="../arcade-send.js" data-game="Integer Knockout" data-unit="F"></script>
 <script src="../site-bar.js"></script>
-<script src="arcade-fx.js?v=20261111a"></script>
+<script src="arcade-fx.js?v=20270101a"></script>
 <script src="finale-movies.js?v=20261217a"></script>
+<script src="lib-three.min.js?v=180"></script>
+<script src="look3d.js?v=20270101a"></script>
+<script src="knockout-3d.js?v=20270101a"></script>
 
 <div id="app">
   <div id="hud">
@@ -114,6 +123,7 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
     <div class="bar r"><div class="nm" id="oppName" style="color:#ff9a8a">OPPONENT</div><div class="hp" id="hpOpp"><i></i></div><div class="pips" id="pipsOpp">DOWNS <b></b><b></b><b></b></div></div>
   </div>
   <div id="stage">
+    <canvas id="c3" hidden></canvas>
     <canvas id="cv"></canvas>
     <div id="prob"><div id="ptext"></div><div id="timer"><i></i></div></div>
     <div id="talk" hidden></div>
@@ -445,9 +455,9 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
     hud();
   }
   function landHit(dmg, star) {
-    G.anim = { kind: star ? 'uppercut' : 'hit', t: 0 };
+    var hs = G.glove ? G.glove.side : 1; G.anim = { kind: star ? 'uppercut' : 'hit', t: 0, side: -hs || 1 }; if (K3) K3.hit(star, hs);
     sfx(star ? 'boom' : 'thud', star ? 1.2 : 0.8);
-    fx(function (A) { var r = $('cv').getBoundingClientRect(); var x = r.left + r.width / 2, y = r.top + r.height * 0.4; A.text(x + ri(-60, 60), y - 40, star ? 'STAR UPPERCUT!' : pick(['POW!', 'BAM!', 'WHAM!', 'SMACK!']), { color: star ? '#FFC107' : '#fff', size: star ? 40 : 30 }); A.sparks(x, y, { color: star ? '#FFC107' : '#fff', count: star ? 40 : 18 }); if (star && !reduce) A.shake($('stage'), 10, 300); });
+    fx(function (A) { var r = $('cv').getBoundingClientRect(); var x = r.left + r.width / 2, y = r.top + r.height * (K3 ? 0.62 : 0.4); A.text(x + ri(-60, 60), y - 40, star ? 'STAR UPPERCUT!' : pick(['POW!', 'BAM!', 'WHAM!', 'SMACK!']), { color: star ? '#FFC107' : '#fff', size: star ? 40 : 30 }); A.sparks(x, y, { color: star ? '#FFC107' : '#fff', count: star ? 40 : 18 }); if (star && !reduce) A.shake($('stage'), 10, 300); });
     hud();
     if (G.opp <= 0) { setTimeout(oppDown, 350); return; }
     if (Math.random() < (star ? 1 : 0.25)) talk('hurt', star);
@@ -456,7 +466,7 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
   function counter(dmg, why) {
     if (G.over) return;
     G.you = Math.max(0, G.you - dmg);
-    G.anim = { kind: 'punch', t: 0 }; G.youHit = 1;
+    G.anim = { kind: 'punch', t: 0 }; G.youHit = 1; if (K3) K3.ouch();
     sfx('boom', 0.7);
     fx(function (A) { if (!reduce) A.flash('#ff3d5e', 0.25); var r = $('cv').getBoundingClientRect(); A.text(r.left + r.width / 2, r.top + r.height * 0.7, '−' + dmg, { color: '#ff3d5e', size: 28 }); if (!reduce) A.shake($('stage'), 8, 250); });
     if (why === 'slow') {
@@ -505,12 +515,14 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
 
   /* ---------------- drawing ---------------- */
   var cv = $('cv'), cx = cv.getContext('2d'), CW = 0, CH = 0, crowd = [];
+  /* Jan 2027: 3D ring (knockout-3d.js). K3 is null on a device without WebGL; then the 2D drawing below is used. */
+  var K3 = window.KNOCK_3D && KNOCK_3D.init($('c3')) ? KNOCK_3D : null; if (K3) { $('c3').hidden = false; document.body.classList.add('is3d'); }
   function size() {
     var de = document.documentElement, pad = parseFloat(getComputedStyle(de).paddingLeft) || 0;
     de.style.setProperty('--pad', pad + 'px');
     de.style.setProperty('--top', (document.getElementById('sb-nav') ? 56 : (matchMedia('(max-width: 760px)').matches ? 58 : 0)) + 'px');
     var r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    CW = r.width; CH = r.height; cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    CW = r.width; CH = r.height; cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); if (K3 && CW > 0 && CH > 0) K3.size(CW, CH);
     crowd = []; for (var i = 0; i < 140; i++) crowd.push({ x: Math.random(), y: Math.random() * 0.32, h: Math.random() * 360, f: Math.random() });
   }
   function ring(t) {
@@ -610,7 +622,7 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now, t = now / 1000;
     if (CW) {
-      ring(t);
+      if (K3) cx.clearRect(0, 0, CW, CH); else ring(t);
       if (G) {
         if (!G.paused) {
           if (G.state === 'q') {
@@ -628,9 +640,10 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
         if (G.state === 'q' && pose.kind === 'idle') { var k = (G.t / G.T); if (k > 0.55) pose = { kind: 'wind', k: Math.min(1, (k - 0.55) / 0.45), t: 0 }; }
         var S = Math.min(1.35, CW / 720, CH / 400);
         TALK.open = talkT > 0 && talkT > (talkT0() - 1.3);
-        boxer(cx, G.o, CW / 2, CH * 0.5, S, pose, t);
-        if (pose.kind === 'wind' && pose.k > 0.6 && Math.sin(t * 30) > 0) { cx.fillStyle = '#ffd166'; cx.font = '900 ' + Math.round(40 * S) + 'px Inter'; cx.textAlign = 'center'; cx.fillText('!', CW / 2 + 110 * S, CH * 0.5 - 110 * S); }
-        player(t);
+        if (K3) K3.render({ dt: G.paused ? 0 : dt, o: G.o, i: G.oi, pose: pose, talk: TALK.open, glove: G.glove, star: G.armed || (G.glove && G.glove.star), youHit: G.youHit, youFall: G.youFall, cheer: /down|ko/.test(pose.kind), moving: $('over').hidden && !G.paused });
+        else boxer(cx, G.o, CW / 2, CH * 0.5, S, pose, t);
+        if (pose.kind === 'wind' && pose.k > 0.6 && Math.sin(t * 30) > 0) { cx.fillStyle = '#ffd166'; cx.font = '900 ' + Math.round(40 * S) + 'px Inter'; cx.textAlign = 'center'; cx.fillText('!', CW / 2 + 110 * S, CH * 0.5 - (K3 ? 40 : 110) * S); }
+        if (!K3) player(t); else if (G.youHit > 0) { var vg = cx.createRadialGradient(CW / 2, CH / 2, CH * 0.25, CW / 2, CH / 2, CW * 0.6); vg.addColorStop(0, 'rgba(255,30,60,0)'); vg.addColorStop(1, 'rgba(255,30,60,' + (G.youHit * 0.7) + ')'); cx.fillStyle = vg; cx.fillRect(0, 0, CW, CH); }
         $('timer').firstElementChild.style.width = (G.state === 'q' ? Math.max(0, 100 * (1 - G.t / G.T)) : 0) + '%';
       }
     }
@@ -644,7 +657,7 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
     $('opps').innerHTML = OPP.map(function (o, i) {
       return '<button type="button" class="opp' + (i === sel ? ' on' : '') + '" data-i="' + i + '" style="--c:' + o.c + '"><canvas width="240" height="170"></canvas><div class="t1">' + (i + 1) + ' · ' + o.tag + '</div><div class="t2">' + o.name + '</div><div class="t3">' + o.d + '</div><div class="bst">' + (best[i] ? 'Best: ' + best[i].toLocaleString() : '') + '</div></button>';
     }).join('');
-    [].forEach.call($('opps').querySelectorAll('canvas'), function (c, i) { var g = c.getContext('2d'); TALK.open = false; boxer(g, OPP[i], 120, 112, 0.62, { kind: 'idle', t: 0 }, 0); });
+    [].forEach.call($('opps').querySelectorAll('canvas'), function (c, i) { var g = c.getContext('2d'); TALK.open = false; if (K3 && K3.portrait(OPP[i], g, 240, 170)) return; boxer(g, OPP[i], 120, 112, 0.62, { kind: 'idle', t: 0 }, 0); });
   }
   $('opps').addEventListener('click', function (e) { var b = e.target.closest('.opp'); if (!b) return; sel = +b.dataset.i; drawOpps(); sfx('coin'); });
   function startFight(i) {
@@ -652,7 +665,7 @@ html,body{margin:0;height:100%;background:#07051a;color:var(--ink);font-family:I
     $('over').hidden = true; size(); newFight(i);
     $('ptext').innerHTML = 'ROUND 1'; $('note').hidden = true;
     ding();
-    fx(function (A) { var r = $('cv').getBoundingClientRect(); A.text(r.left + r.width / 2, r.top + r.height * 0.45, G.o.name.toUpperCase(), { color: G.o.c, size: 34 }); setTimeout(function () { A.text(r.left + r.width / 2, r.top + r.height * 0.45, 'FIGHT!', { color: '#fff', size: 64 }); }, 900); });
+    fx(function (A) { var r = $('cv').getBoundingClientRect(); A.text(r.left + r.width / 2, r.top + r.height * (K3 ? 0.78 : 0.45), G.o.name.toUpperCase(), { color: G.o.c, size: 34 }); setTimeout(function () { A.text(r.left + r.width / 2, r.top + r.height * (K3 ? 0.78 : 0.45), 'FIGHT!', { color: '#fff', size: 64 }); }, 900); });
     talkT = 0; $('talk').hidden = true; setTimeout(function () { talk('intro', true); }, 300);
     setTimeout(nextProblem, 1500);
   }

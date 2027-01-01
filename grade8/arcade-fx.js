@@ -28,7 +28,7 @@
   function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function tick(now) {
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
     cx.clearRect(0, 0, innerWidth, innerHeight);
     for (var i = P.length - 1; i >= 0; i--) {
       var p = P[i]; p.t += dt; var k = p.t / p.life; if (k >= 1) { P.splice(i, 1); continue; }

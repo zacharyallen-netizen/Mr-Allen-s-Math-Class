@@ -3,338 +3,303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎮 The Arcade — Mr. Allen's 8th Grade Math</title>
+<title>The Arcade — Mr. Allen's 8th Grade Math</title>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <style>
-  :root{--navy:#1E2D4F;--gold:#FFC107;--bg:#0a1228;--card:#15264a;--cyan:#00f0ff;--mag:#ff4dd6;--grn:#00ff88;--orange:#ff7a3c;--purple:#9d4dff;--bdr:#2a3f6a;--dim:#94a3c4}
+  /* Arcade page, Jan 2027 (Zach: match the site's look, real game pictures, less reading, motion, fewer NEW badges, fluency games first) */
+  :root{--navy:#1E2D4F;--gold:#FFC107;--gold-line:#E0A800;--gold-text:#8A6100;--line:#E3E5EA;--muted:#56607A;--serif:"Source Serif 4",Georgia,serif}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter',sans-serif;background:var(--bg);color:#e6ecff;font-size:17px;line-height:1.5;
-    background-image:radial-gradient(circle at 15% 8%,rgba(0,240,255,0.08) 0,transparent 40%),
-                      radial-gradient(circle at 85% 75%,rgba(255,77,214,0.08) 0,transparent 40%),
-                      linear-gradient(180deg,#0a1228 0,#06091a 100%);}
-  .pixel{font-family:'Press Start 2P',monospace}
-  nav{background:rgba(10,18,40,.95);backdrop-filter:blur(8px);padding:10px 14px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--gold)}
-  .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .nav-title{font-family:'Arvo',serif;font-size:.9em;font-weight:700;color:var(--gold);margin-right:auto}
-  .nav-title span{color:#fff}
-  a.nb{font-size:.75em;font-weight:700;padding:7px 12px;background:rgba(255,255,255,.08);border:2px solid var(--bdr);border-radius:4px;color:#e6ecff;text-decoration:none;transition:.2s}
-  a.nb:hover{border-color:var(--cyan);color:var(--cyan)}
-  a.nb.active{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-  .wrap{max-width:1200px;margin:0 auto;padding:22px 16px 60px}
-  .hdr{text-align:center;background:linear-gradient(135deg,var(--navy),#0d1f3f);border-radius:14px;padding:28px 26px;margin-bottom:8px;border:3px solid var(--gold);position:relative;overflow:hidden}
-  .hdr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(0,240,255,.03) 3px,rgba(0,240,255,.03) 4px);pointer-events:none}
-  .hdr h1{font-family:'Press Start 2P',monospace;font-size:1.5em;color:var(--gold);text-shadow:2px 2px 0 var(--mag),4px 4px 0 var(--cyan);margin-bottom:12px;line-height:1.3;position:relative}
-  .hdr p{color:#b8c8e8;font-size:.98em;max-width:640px;margin:0 auto;position:relative}
-  .hdr .tags{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative}
-  .hdr .tags span{font-size:.78em;padding:4px 10px;background:rgba(255,193,7,.12);border:1px solid var(--gold);color:var(--gold);border-radius:5px;font-weight:700}
-
-  .section{margin-top:34px}
-  .section-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-  .section-hdr h2{font-family:'Arvo',serif;font-size:1.15em;color:var(--gold)}
-  .section-hdr p{font-size:.85em;color:var(--dim);margin-left:auto;text-align:right}
-  .section-hdr .bar{flex:0 0 4px;align-self:stretch;background:var(--cyan);border-radius:2px}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-  .card{display:block;background:var(--card);border:2px solid var(--bdr);border-radius:12px;padding:18px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative}
-  .card:hover{transform:translateY(-4px);border-color:var(--card-glow,var(--cyan));box-shadow:0 8px 24px rgba(0,0,0,.35)}
-  .card .emoji{font-size:2.2em;line-height:1;margin-bottom:8px}
-  .card h3{font-family:'Arvo',serif;color:#fff;font-size:1.05em;margin-bottom:5px}
-  .card .tag{display:inline-block;background:rgba(255,255,255,.08);color:var(--card-glow,var(--cyan));border:1px solid var(--card-glow,var(--cyan));padding:2px 8px;border-radius:4px;font-size:.7em;font-weight:700;letter-spacing:.03em;margin-bottom:8px}
-  .card p{color:var(--dim);font-size:.88em;line-height:1.45}
-  .card .newbadge{position:absolute;top:12px;right:12px;font-size:.65em;font-weight:800;background:var(--mag);color:#1B0A2A;padding:3px 8px;border-radius:10px;letter-spacing:.03em}
-  /* readable tag text (≥4.5:1) for the darker card colors; the border keeps the card's own color */
-  .card[style*="#0056B3" i] .tag{color:#7DB3FF}
-  .card[style*="#9d4dff" i] .tag{color:#C39BFF}
-  .card[style*="#22AC00" i] .tag{color:#5CD63A}
-  .card[style*="#ff2e97" i] .tag{color:#FF7AB8}
-  .card[style*="#ff3860" i] .tag{color:#FF8095}
-  .card[style*="#ff4dd6" i] .tag{color:#FF85E3}
-
-
-  /* ===== Leaderboard (Nov 16, 2026): top 5 per game from the Arcade Results sheet ===== */
-  .lb{margin-top:18px;background:linear-gradient(180deg,#101d3d,#0b1530);border:3px solid var(--gold);border-radius:14px;padding:16px 16px 12px;box-shadow:0 0 30px rgba(255,193,7,.12)}
-  .lb-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-  .lb-top h2{font-family:'Press Start 2P',monospace;font-size:1em;color:var(--gold);text-shadow:2px 2px 0 var(--mag)}
-  .lb-top p{font-size:.82em;color:var(--dim);margin-left:auto}
-  .lb-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
-  .lb-row::-webkit-scrollbar{height:8px}.lb-row::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:4px}
-  .lb-card{flex:0 0 220px;scroll-snap-align:start;background:rgba(0,0,0,.25);border:2px solid var(--bdr);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit}
-  .lb-card:hover{border-color:var(--cyan)}
-  .lb-card h3{font-family:'Arvo',serif;font-size:.92em;color:#fff;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lb-card ol{list-style:none;margin:0;padding:0}
-  .lb-card li{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.88em;border-top:1px dashed rgba(255,255,255,.08)}
-  .lb-card li:first-child{border-top:0}
-  .lb-card .rk{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 .62em 'Press Start 2P',monospace;background:#22325a;color:#cfd8f6}
-  .lb-card li:nth-child(1) .rk{background:#FFC107;color:#1E2D4F}.lb-card li:nth-child(2) .rk{background:#cfd6e4;color:#1E2D4F}.lb-card li:nth-child(3) .rk{background:#d08a4a;color:#1E2D4F}
-  .lb-card .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .lb-card .sc{font-family:'Press Start 2P',monospace;font-size:.62em;color:var(--grn)}
-  .lb-msg{color:var(--dim);font-size:.9em;padding:8px 2px}
-  .footer-note{text-align:center;margin-top:40px;padding:16px;color:var(--dim);font-size:.85em;border-top:1px solid var(--bdr)}
+  body{font-family:Inter,system-ui,sans-serif;background:#16223F;color:#fff;font-size:16px;line-height:1.5;min-height:100vh;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(180deg,#22345E 0,#16223F 620px);background-size:44px 44px,44px 44px,100% 100%}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 20px 90px}
+  /* title with a slow-moving strip of game pictures behind it */
+  .hdr{position:relative;overflow:hidden;border-radius:16px;border-bottom:5px solid var(--gold);background:var(--navy);min-height:212px;display:flex;align-items:center}
+  .reel{position:absolute;inset:0;display:flex;gap:10px;width:max-content;animation:reel 90s linear infinite}
+  .reel img{height:100%;width:auto;aspect-ratio:8/5;object-fit:cover;display:block}
+  .hdr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1E2D4F 30%,rgba(30,45,79,.86) 52%,rgba(30,45,79,.12) 88%)}
+  .hdr>div:last-child{position:relative;z-index:1;padding:28px 32px;max-width:600px}
+  .hdr h1{font:600 clamp(38px,6vw,60px)/1.05 var(--serif);color:var(--gold);letter-spacing:-.01em}
+  .hdr p{font-size:18px;color:#E4EAF8;margin-top:10px}
+  @keyframes reel{to{transform:translateX(-50%)}}
+  .section{margin-top:40px}
+  .section-hdr{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .section-hdr h2{font:600 28px/1.15 var(--serif);color:#fff}
+  .section-hdr p{color:#C9D2E6;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .card{position:relative;display:block;background:#fff;color:var(--navy);border-radius:14px;overflow:hidden;text-decoration:none;padding-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .22s cubic-bezier(.2,.9,.3,1.3),box-shadow .22s}
+  .pic{display:block;position:relative;overflow:hidden;aspect-ratio:8/5;background:#0F1830;margin-bottom:13px}
+  .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease-out}
+  .play{position:absolute;left:50%;top:50%;transform:translate(-50%,30%) scale(.8);opacity:0;background:var(--gold);color:var(--navy);font:800 17px/1 Inter,sans-serif;padding:13px 26px;border-radius:999px;box-shadow:0 5px 0 var(--gold-line),0 12px 28px rgba(0,0,0,.45);transition:transform .2s,opacity .16s}
+  .card:hover,.card:focus-visible{transform:translateY(-7px);box-shadow:0 0 0 3px var(--gold),0 20px 38px rgba(0,0,0,.45)}
+  .card:hover .pic img,.card:focus-visible .pic img{transform:scale(1.09)}
+  .card:hover .play,.card:focus-visible .play{opacity:1;transform:translate(-50%,-50%)}
+  .card:active{transform:translateY(-2px)}
+  .card .tag{display:block;margin:0 16px;font-size:13.5px;font-weight:700;color:var(--gold-text)}
+  .card h3{margin:2px 16px 4px;font:600 20px/1.2 var(--serif);color:var(--navy)}
+  .card p{margin:0 16px;color:var(--muted);font-size:15px;line-height:1.4}
+  .card .nb-new{position:absolute!important;top:10px;right:10px;z-index:2;margin:0!important}
+  .js .card.wait{opacity:0;transform:translateY(26px)}
+  .js .card.in{animation:rise .5s cubic-bezier(.2,.8,.3,1) backwards}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}}
+  /* high scores */
+  .lb{margin-top:24px;background:#fff;color:var(--navy);border-radius:14px;border-top:5px solid var(--gold);padding:16px 18px 12px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .lb-top{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:12px}
+  .lb-top h2{font:600 24px/1.15 var(--serif)}
+  .lb-top p{font-size:14.5px;color:var(--muted)}
+  .lb-row{display:flex;gap:12px;overflow-x:auto;padding:3px 3px 10px;scroll-snap-type:x proximity}
+  .lb-row::-webkit-scrollbar{height:9px}.lb-row::-webkit-scrollbar-thumb{background:#B9C2D6;border-radius:5px}
+  .lb-card{flex:0 0 208px;scroll-snap-align:start;background:#F3F5FA;border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit;transition:box-shadow .15s}
+  a.lb-card[href]:hover{box-shadow:0 0 0 3px var(--gold)}
+  .lb-card h3{font:600 16px/1.3 var(--serif);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-card ol{list-style:none}
+  .lb-card li{display:flex;align-items:center;gap:9px;padding:3px 0;font-size:15px}
+  .lb-card .rk{flex:0 0 23px;height:23px;border-radius:50%;display:grid;place-items:center;font:700 12.5px "JetBrains Mono",monospace;background:#DDE3F0;color:var(--navy)}
+  .lb-card li:nth-child(1) .rk{background:#FFC107}.lb-card li:nth-child(2) .rk{background:#C3CBDB}.lb-card li:nth-child(3) .rk{background:#E2A36A}
+  .lb-card .nm{flex:1;font-weight:600}.lb-card .sc{font:700 14px "JetBrains Mono",monospace;color:#1B6B3A}
+  .lb-msg{color:var(--muted);font-size:15px;padding:6px 2px}
+  @media (max-width:640px){.wrap{padding:16px 14px 90px}.hdr{min-height:170px}.hdr>div:last-child{padding:20px}.hdr::after{background:linear-gradient(90deg,#1E2D4F 20%,rgba(30,45,79,.72))}.grid{grid-template-columns:1fr 1fr;gap:12px}.card p{display:none}.card h3{font-size:16.5px;margin:2px 11px 0}.card .tag{margin:0 11px;font-size:12.5px}.pic{margin-bottom:9px}.card{padding-bottom:12px}}
+  @media (prefers-reduced-motion:reduce){.reel,.js .card.in{animation:none}.card,.pic img,.play{transition:none}.card:hover{transform:none}.card:hover .pic img{transform:none}}
 </style>
 </head>
 <body>
 <script src="../site-bar.js"></script>
 
 <div class="wrap">
-  <div class="hdr">
-    <h1>🎮 THE ARCADE</h1>
-    <p>Story and adventure games for every unit, plus EOG review games. Pick a mission and level up your skills.</p>
-    <div class="tags">
-      <span>35 GAMES/ACTIVITIES</span>
-      <span>UNITS 1–9 + EOG REVIEW</span>
-      <span>PLAY ANYTIME</span>
-    </div>
-  </div>
-
+  <header class="hdr"><div class="reel" aria-hidden="true"><img src="arcade-pics/ufo_blaster.webp" alt="" width="336" height="210"><img src="arcade-pics/nitro-numbers.webp" alt="" width="336" height="210"><img src="arcade-pics/classic-cartoon.webp" alt="" width="336" height="210"><img src="arcade-pics/integer-knockout.webp" alt="" width="336" height="210"><img src="arcade-pics/museum-of-angles.webp" alt="" width="336" height="210"><img src="arcade-pics/first-person-pooter.webp" alt="" width="336" height="210"><img src="arcade-pics/warp-courier.webp" alt="" width="336" height="210"><img src="arcade-pics/ufo_blaster.webp" alt="" width="336" height="210"><img src="arcade-pics/nitro-numbers.webp" alt="" width="336" height="210"><img src="arcade-pics/classic-cartoon.webp" alt="" width="336" height="210"><img src="arcade-pics/integer-knockout.webp" alt="" width="336" height="210"><img src="arcade-pics/museum-of-angles.webp" alt="" width="336" height="210"><img src="arcade-pics/first-person-pooter.webp" alt="" width="336" height="210"><img src="arcade-pics/warp-courier.webp" alt="" width="336" height="210"></div><div><h1>The Arcade</h1><p>Pick a game. Play a round. Get better at math.</p></div></header>
 
   <!-- ============ LEADERBOARD (Nov 16, 2026) ============ -->
   <div class="lb" id="lb">
-    <div class="lb-top"><h2>HIGH SCORES</h2><p>Top 5 for each game. Players show as initials only.<br>To get on the board, type your full first and last name when a game asks.</p></div>
+    <div class="lb-top"><h2>High Scores</h2><p>Want on the board? Type your first and last name when a game asks. Only your initials show here.</p></div>
     <div class="lb-row" id="lbRow"><div class="lb-msg">Loading high scores…</div></div>
   </div>
 
-  <!-- ============ STORY / ADVENTURE GAMES ============ -->
-  <div class="section">
-    <div class="section-hdr">
-      <div class="bar" style="background:var(--orange)"></div>
-      <h2>🎮 Story &amp; Adventure Games</h2>
-      <p>Standalone · by unit</p>
-    </div>
+  <section class="section" id="fluency">
+    <div class="section-hdr"><h2>Fluency Games</h2><p>Integers, fractions and math facts</p></div>
     <div class="grid">
-      <a class="card" style="--card-glow:#22AC00" href="Casino_Irrationale.html">
-        <div class="emoji">🎰</div>
-        <span class="tag">Unit 1</span>
-        <h3>Casino Irrationale</h3>
-        <p>Rational vs. irrational numbers — place your bets and sort the numbers correctly.</p>
-      </a>
-      <a class="card" style="--card-glow:#43f7ff" href="root-rocket.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🚀</div>
-        <span class="tag">Unit 1</span>
-        <h3>Root Rocket</h3>
-        <p>Land your rocket on the hidden pad at a square root. Trap it between two whole numbers, estimate to the tenth, and stick the landing. Cube roots on Commander.</p>
-      </a>
-      <a class="card" style="--card-glow:#ff4dd6" href="nitro-numbers.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🏎️</div>
+      <a class="card" href="nitro-numbers.html" data-new="2027-01-02">
+        <span class="pic"><img src="arcade-pics/nitro-numbers.webp" alt="" width="560" height="350" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Fact Fluency</span>
         <h3>Nitro Numbers</h3>
-        <p>Neon racer. Pick a hover car, muscle car, or monster truck. Steer through the gate with the right answer: times tables (1 to 10, −10 to 10, −20 to 20), squares and cubes, and their roots.</p>
+        <p>Race through the gate with the right answer. Jump ramps and dodge cones.</p>
       </a>
-      <a class="card" style="--card-glow:#ff3d5e" href="integer-knockout.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🥊</div>
-        <span class="tag">Integer Fluency</span>
+      <a class="card" href="integer-knockout.html" data-new="2027-01-02">
+        <span class="pic"><img src="arcade-pics/integer-knockout.webp" alt="" width="560" height="350" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Integers</span>
         <h3>Integer Knockout</h3>
-        <p>Arcade boxing. Every punch is an answer: add, subtract, multiply and divide integers from −20 to 20 (watch out for ÷ 0). Knock out five opponents.</p>
+        <p>Throw the punch with the right answer. Beat five boxers.</p>
       </a>
-      <a class="card" style="--card-glow:#ffe21f" href="neon-integer-assault.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">⚡</div>
-        <span class="tag">Integer Fluency</span>
+      <a class="card" href="neon-integer-assault.html">
+        <span class="pic"><img src="arcade-pics/neon-integer-assault.webp" alt="" width="560" height="350" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Integers</span>
         <h3>Neon Integer Assault</h3>
-        <p>Invaders march down and a number centipede winds through the mushrooms. Shoot only the numbers that answer the integer equations. Five waves.</p>
+        <p>Shoot the numbers that answer the equations.</p>
       </a>
-      <a class="card" style="--card-glow:#ffc83d" href="squeaky/classic-cartoon.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🥦</div>
-        <span class="tag">Integer &amp; Fraction Fluency</span>
-        <h3>Squeaky Cheeks: Cartoon</h3>
-        <p>Squeaky Cheeks with a new cartoon look. Get answers right in a row to eat gassier food, from broccoli to chili. Five rooms.</p>
-      </a>
-      <a class="card" style="--card-glow:#79cfc6" href="squeaky/first-person-pooter.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">👟</div>
-        <span class="tag">Integer &amp; Fraction Fluency</span>
-        <h3>First-Person Pooter</h3>
-        <p>The same five cartoon rooms, seen through your own eyes. Clear a room and the big door opens to the next one.</p>
-      </a>
-      <a class="card" style="--card-glow:#ffd166" href="deep-dive.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🌊</div>
-        <span class="tag">Integer Fluency</span>
+      <a class="card" href="deep-dive.html">
+        <span class="pic"><img src="arcade-pics/deep-dive.webp" alt="" width="560" height="350" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Integers</span>
         <h3>Deep Dive</h3>
-        <p>Run the Sky Sub, a submarine that can fly, with floats and weights. See why taking off weights makes it rise, and why a negative times a negative is positive.</p>
+        <p>Use floats and weights to move the Sky Sub.</p>
       </a>
-      <a class="card" style="--card-glow:#b8f25c" href="potion-lab.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">⚗️</div>
-        <span class="tag">Fraction Fluency</span>
+      <a class="card" href="squeaky/classic-cartoon.html" data-new="2026-12-31">
+        <span class="pic"><img src="arcade-pics/classic-cartoon.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Integers &amp; Fractions</span>
+        <h3>Squeaky Cheeks: Cartoon</h3>
+        <p>Solve, build up gas, and clear the room.</p>
+      </a>
+      <a class="card" href="squeaky/first-person-pooter.html" data-new="2026-12-31">
+        <span class="pic"><img src="arcade-pics/first-person-pooter.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Integers &amp; Fractions</span>
+        <h3>First-Person Pooter</h3>
+        <p>Clear the same rooms through your own eyes.</p>
+      </a>
+      <a class="card" href="potion-lab.html">
+        <span class="pic"><img src="arcade-pics/potion-lab.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Fractions</span>
         <h3>Potion Lab</h3>
-        <p>Add and subtract fractions. Cut the ingredients into same-size pieces first, or the potion blows up.</p>
+        <p>Add and subtract fractions to mix a potion.</p>
       </a>
-      <a class="card" style="--card-glow:#f2b632" href="land-grab.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🌾</div>
-        <span class="tag">Fraction Fluency</span>
+      <a class="card" href="land-grab.html">
+        <span class="pic"><img src="arcade-pics/land-grab.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Fractions</span>
         <h3>Land Grab</h3>
-        <p>Multiply and divide fractions to claim more land. Play the computer or a friend.</p>
+        <p>Multiply and divide fractions to win land.</p>
       </a>
-      <a class="card" style="--card-glow:#ff9f5a" href="call-the-bluff.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🦊</div>
-        <span class="tag">All Units</span>
-        <h3>Call the Bluff</h3>
-        <p>Slick the fox shows you his work. Is it right, or did he slip in a mistake? A deck for every unit.</p>
+    </div>
+  </section>
+
+  <section class="section" id="units">
+    <div class="section-hdr"><h2>Unit Games</h2><p>In order, Unit 1 to Unit 9</p></div>
+    <div class="grid">
+      <a class="card" href="Casino_Irrationale.html">
+        <span class="pic"><img src="arcade-pics/Casino_Irrationale.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Unit 1</span>
+        <h3>Casino Irrationale</h3>
+        <p>Place your bets: rational or irrational?</p>
       </a>
-      <a class="card" style="--card-glow:#00ff88" href="specimen-19.html">
-        <div class="emoji">🧪</div>
+      <a class="card" href="root-rocket.html">
+        <span class="pic"><img src="arcade-pics/root-rocket.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">Unit 1</span>
+        <h3>Root Rocket</h3>
+        <p>Estimate square roots to land your rocket.</p>
+      </a>
+      <a class="card" href="specimen-19.html">
+        <span class="pic"><img src="arcade-pics/specimen-19.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 2</span>
         <h3>Specimen-19</h3>
-        <p>Scientific notation RPG. Convert and compute through the lab.</p>
+        <p>Use scientific notation to escape the lab.</p>
       </a>
-      <a class="card" style="--card-glow:#00f0ff" href="orion-7.html">
-        <div class="emoji">🛰️</div>
+      <a class="card" href="orion-7.html">
+        <span class="pic"><img src="arcade-pics/orion-7.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 2</span>
         <h3>Orion-7: The Anomaly</h3>
-        <p>Sci-fi adventure — operations with scientific notation in deep space.</p>
+        <p>Save the station with scientific notation.</p>
       </a>
-      <a class="card" style="--card-glow:#7a2bff" href="warp-courier.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🚀</div>
+      <a class="card" href="warp-courier.html">
+        <span class="pic"><img src="arcade-pics/warp-courier.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 2</span>
         <h3>Warp Courier</h3>
-        <p>Fly packages on the Power Highway. Pick the right scientific notation and land on the planet. A wrong exponent lands you 10 times too far.</p>
+        <p>Pick the right power of 10 to reach the planet.</p>
       </a>
-      <a class="card" style="--card-glow:#ff7a3c" href="exponent-dash.html">
-        <div class="emoji">🎯</div>
+      <a class="card" href="exponent-dash.html">
+        <span class="pic"><img src="arcade-pics/exponent-dash.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 2</span>
         <h3>Target Dash (Exponent Rules)</h3>
-        <p>Quick-fire exponent properties — product, quotient, power-to-power, zero, negative.</p>
+        <p>Beat the clock with exponent rules.</p>
       </a>
-      <a class="card" style="--card-glow:#9d4dff" href="exponent-solitaire.html">
-        <div class="emoji">🃏</div>
+      <a class="card" href="exponent-solitaire.html">
+        <span class="pic"><img src="arcade-pics/exponent-solitaire.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 2</span>
         <h3>Exponent Solitaire</h3>
-        <p>A solitaire-style challenge built around exponent rules.</p>
+        <p>Solitaire with exponent rules.</p>
       </a>
-      <a class="card" style="--card-glow:#ff3860" href="equation_master.html">
-        <div class="emoji">⚔️</div>
+      <a class="card" href="equation_master.html">
+        <span class="pic"><img src="arcade-pics/equation_master.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 3</span>
         <h3>Equation Master</h3>
-        <p>Solve equations step-by-step — choose the right move at each stage.</p>
+        <p>Pick the right step to beat the beast.</p>
       </a>
-      <a class="card" style="--card-glow:#00f0ff" href="zero-pair-run.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🧊</div>
+      <a class="card" href="zero-pair-run.html">
+        <span class="pic"><img src="arcade-pics/zero-pair-run.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 3</span>
         <h3>Tiles for Miles</h3>
-        <p>Pick the next flowchart step, then undo it on both sides and watch the algebra tiles cancel.</p>
+        <p>Solve equations with algebra tiles.</p>
       </a>
-      <a class="card" style="--card-glow:#ff4dd6" href="laser-vault.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🔐</div>
+      <a class="card" href="laser-vault.html">
+        <span class="pic"><img src="arcade-pics/laser-vault.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 4</span>
         <h3>Laser Vault</h3>
-        <p>Break into a maze of laser-locked doors. Find the angle (vertical angles, parallel lines, triangles), aim the turret, and hit the crystal to open a path.</p>
+        <p>Find the angle to open each laser door.</p>
       </a>
-      <a class="card" style="--card-glow:#00ff88" href="angle-pulse.html">
-        <div class="emoji">📐</div>
+      <a class="card" href="angle-pulse.html">
+        <span class="pic"><img src="arcade-pics/angle-pulse.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 4</span>
         <h3>Angle Pulse</h3>
-        <p>Angle relationships, parallel lines and transversals, triangle angle sums.</p>
+        <p>Spot angle pairs before time runs out.</p>
       </a>
-      <a class="card" style="--card-glow:#ffc107" href="museum-of-angles.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🖼️</div>
+      <a class="card" href="museum-of-angles.html">
+        <span class="pic"><img src="arcade-pics/museum-of-angles.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Units 4 &amp; 8</span>
         <h3>Museum of Angles</h3>
-        <p>A treasure hunt through a gallery of original art: find angle pairs, triangle angles, similar triangles, and transformations.</p>
+        <p>Hunt for angles hidden in the art.</p>
       </a>
-      <a class="card" style="--card-glow:#0056B3" href="drone_shortcut.html">
-        <div class="emoji">🚁</div>
+      <a class="card" href="drone_shortcut.html">
+        <span class="pic"><img src="arcade-pics/drone_shortcut.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 5</span>
         <h3>Drone Shortcut</h3>
-        <p>Fly a delivery drone across the city. Use a² + b² = c² to find the shortest flight before the battery runs out.</p>
+        <p>Use a² + b² = c² to fly the shortest path.</p>
       </a>
-      <a class="card" style="--card-glow:#00f0ff" href="ufo_blaster.html">
-        <div class="emoji">🛸</div>
+      <a class="card" href="ufo_blaster.html" data-new="2027-01-02">
+        <span class="pic"><img src="arcade-pics/ufo_blaster.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 6</span>
         <h3>UFO Blaster</h3>
-        <p>Slope-Intercept Defense — shoot the equations that match each graphed line. New Sector 2: find where two flight paths cross (systems of equations).</p>
+        <p>Type the line that hits every UFO.</p>
       </a>
-      <a class="card" style="--card-glow:#ffd36e" href="rail-rider.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🚂</div>
+      <a class="card" href="rail-rider.html">
+        <span class="pic"><img src="arcade-pics/rail-rider.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 6</span>
         <h3>Rail Rider</h3>
-        <p>Set the slope and y-intercept so your track reaches every station. Then find where two tracks cross.</p>
+        <p>Set the slope so your track hits every station.</p>
       </a>
-      <a class="card" style="--card-glow:#ffe21f" href="line_detective.html">
-        <div class="emoji">🔍</div>
+      <a class="card" href="line_detective.html">
+        <span class="pic"><img src="arcade-pics/line_detective.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 6</span>
         <h3>Line Detective</h3>
-        <p>Graph the suspects, investigate the clues, and crack every slope-intercept case.</p>
+        <p>Graph the suspects and crack the case.</p>
       </a>
-      <a class="card" style="--card-glow:#ff4dd6" href="linear_equation_art_studio.html">
-        <div class="emoji">🎨</div>
+      <a class="card" href="linear_equation_art_studio.html">
+        <span class="pic"><img src="arcade-pics/linear_equation_art_studio.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 6</span>
         <h3>Linear Equation Art Studio</h3>
-        <p>Build artwork by entering equations in slope-intercept form and watch the math turn into geometry.</p>
+        <p>Make art with lines.</p>
       </a>
-      <a class="card" style="--card-glow:#00f0ff" href="unit6-notes-slope-intercept.html">
-        <div class="emoji">📐</div>
+      <a class="card" href="unit6-notes-slope-intercept.html">
+        <span class="pic"><img src="arcade-pics/unit6-notes-slope-intercept.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 6</span>
         <h3>Slope-Intercept Interactive</h3>
-        <p>Drag sliders to see how m and b change a line — build your intuition before you graph by hand.</p>
+        <p>See how m and b change a line.</p>
       </a>
-      <a class="card" style="--card-glow:#22AC00" href="unit7-project.html">
-        <div class="emoji">📊</div>
+      <a class="card" href="unit7-project.html">
+        <span class="pic"><img src="arcade-pics/unit7-project.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 7</span>
         <h3>Survey, Graph &amp; Analyze</h3>
-        <p>Interactive project — collect data, build a scatterplot, and analyze the association.</p>
+        <p>Run your own survey and graph it.</p>
       </a>
-      <a class="card" style="--card-glow:#22AC00" href="trendline_lab.html">
-        <div class="emoji">📈</div>
+      <a class="card" href="trendline_lab.html">
+        <span class="pic"><img src="arcade-pics/trendline_lab.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 7</span>
         <h3>Trendline Lab</h3>
-        <p>Sort scatter plots, spot outliers, drag a line of best fit, and use it to make predictions.</p>
+        <p>Drag the line of best fit.</p>
       </a>
-      <a class="card" style="--card-glow:#9d4dff" href="transformation-quest.html">
-        <div class="emoji">🔁</div>
+      <a class="card" href="transformation-quest.html">
+        <span class="pic"><img src="arcade-pics/transformation-quest.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 8</span>
         <h3>Transformation Quest</h3>
-        <p>Translations, reflections, rotations, dilations on the coordinate plane.</p>
+        <p>Slide, flip and turn shapes to match.</p>
       </a>
-      <a class="card" style="--card-glow:#5CD63A" href="mini-golf.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">⛳</div>
+      <a class="card" href="mini-golf.html">
+        <span class="pic"><img src="arcade-pics/mini-golf.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 8</span>
         <h3>Transformation Mini Golf</h3>
-        <p>Slide, flip, turn and resize the shape into the hole. Predict each shot, and try to make par.</p>
+        <p>Move the shape into the hole.</p>
       </a>
-      <a class="card" style="--card-glow:#6bff3a" href="slime-factory.html">
-        <span class="newbadge">NEW</span>
-        <div class="emoji">🧪</div>
+      <a class="card" href="slime-factory.html">
+        <span class="pic"><img src="arcade-pics/slime-factory.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">Unit 9</span>
         <h3>Slime Factory</h3>
-        <p>Fill cylinders, cones and spheres to the brim. Pick the wrong volume and the slime overflows all over the floor.</p>
+        <p>Pour the right volume or make a mess.</p>
       </a>
     </div>
-  </div>
+  </section>
 
-  <!-- ============ EOG TEST PREP GAMES ============ -->
-  <div class="section">
-    <div class="section-hdr">
-      <div class="bar" style="background:var(--gold)"></div>
-      <h2>🎯 EOG Test Prep Games</h2>
-      <p>Practice for every test skill</p>
-    </div>
+  <section class="section" id="all-units">
+    <div class="section-hdr"><h2>All Units</h2><p>Review everything</p></div>
     <div class="grid">
-      <a class="card" style="--card-glow:#FFC107" href="eog_practice.html">
-        <div class="emoji">🎯</div>
+      <a class="card" href="call-the-bluff.html">
+        <span class="pic"><img src="arcade-pics/call-the-bluff.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
+        <span class="tag">All Units</span>
+        <h3>Call the Bluff</h3>
+        <p>Is the fox right, or did he slip in a mistake?</p>
+      </a>
+      <a class="card" href="eog_practice.html">
+        <span class="pic"><img src="arcade-pics/eog_practice.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><span class="play" aria-hidden="true">Play</span></span>
         <span class="tag">All Units</span>
         <h3>EOG Practice</h3>
-        <p>Every test skill, sorted by topic, with step-by-step help and Desmos tips.</p>
+        <p>Practice every test skill, one topic at a time.</p>
       </a>
     </div>
-  </div>
+  </section>
 
-  <div class="footer-note">Mr. Allen's Math Class · 🎮 The Arcade</div>
 </div>
 
 
 
+<script>
+/* cards rise in as you scroll to them (off for reduced motion, and never hides a card if this script does not run) */
+(function(){var d=document,c=[].slice.call(d.querySelectorAll('.card'));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('js');
+var o=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);e.target.style.animationDelay=(n++*55)+'ms';e.target.classList.remove('wait');e.target.classList.add('in');setTimeout(function(){e.target.classList.remove('in');e.target.style.animationDelay='';},900);});},{rootMargin:'0px 0px -30px 0px'});
+c.forEach(function(k){if(k.getBoundingClientRect().top>innerHeight)k.classList.add('wait');o.observe(k);});addEventListener('beforeprint',function(){c.forEach(function(k){k.classList.remove('wait');});});})();
+</script>
 <script src="../tracker-config.js"></script>
 <script src="../arcade-pass.js?v=20261118a"></script>
 <script>

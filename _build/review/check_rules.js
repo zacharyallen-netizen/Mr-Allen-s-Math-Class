@@ -529,6 +529,18 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
   }
 }
 
+{ // I20 (Jan 1, 2027): Arcade page look + 3D pictures for three games
+  const R = f => fs.readFileSync(path.join(ROOT, 'grade8/' + f), 'utf8'), ar = R('arcade.html');
+  if (!(ar.indexOf('id="fluency"') > 0 && ar.indexOf('id="fluency"') < ar.indexOf('id="units"') && ar.indexOf('id="units"') < ar.indexOf('id="all-units"'))) fail('I20', 'arcade.html', 'Fluency Games first, then Unit Games, then All Units');
+  const cs = ar.match(/<a class="card"[\s\S]*?<\/a>/g) || [];
+  cs.forEach(c => { const m = c.match(/src="(arcade-pics\/[^"]+)"/); if (!m || !fs.existsSync(path.join(ROOT, 'grade8', m[1]))) fail('I20', 'arcade.html', 'every card needs a real game picture: ' + c.slice(0, 80)); });
+  if (/newbadge/.test(ar) || cs.filter(c => /data-new=/.test(c)).length > 8) fail('I20', 'arcade.html', 'few NEW badges, only through data-new');
+  const un = ar.slice(ar.indexOf('id="units"'), ar.indexOf('id="all-units"')).match(/class="tag">Units? (\d)/g).map(x => +x.slice(-1)); if (un.some((v, i) => i && v < un[i - 1])) fail('I20', 'arcade.html', 'unit games in unit order');
+  for (const [f, j] of [['nitro-numbers.html', 'nitro-3d.js'], ['integer-knockout.html', 'knockout-3d.js'], ['ufo_blaster.html', 'ufo-3d.js']]) { const t = R(f), d = R(j); if (!t.includes('<script src="' + j + '?v=') || !t.includes('lib-three.min.js') || !t.includes('look3d.js')) fail('I20', f, 'loads its 3D picture'); if (/ArcadeSend|\.score\s*[+*-]?=|millenn?ium|tardis|star ?wars|star ?trek/i.test(d)) fail('I20', j, 'looks only: no scoring, no movie names'); }
+  if (!/flat=1/.test(R('look3d.js')) || !/prefers-reduced-motion/.test(R('look3d.js'))) fail('I20', 'look3d.js', '2D backup and reduced motion');
+  const nn = R('nitro-numbers.html'), st = nn.slice(nn.indexOf('function startStunt'), nn.indexOf('function newRace()')); if (!/R\.gate=null/.test(st) || /R\.(right|streak|missed|n)\b\s*(\+\+|=)/.test(st)) fail('I20', 'nitro-numbers.html', 'stunt stretches never touch right/wrong, streak or gates');
+}
+
 { // I14 (Dec 17, 2026): UFO Blaster Sector 2 (systems) is an add-on; Sector 1 unchanged
   const ub = fs.readFileSync(path.join(ROOT, 'grade8/ufo_blaster.html'), 'utf8'), up = fs.readFileSync(path.join(ROOT, 'grade8/ufo-plus.js'), 'utf8');
   if (!/ufo-plus\.js\?v=/.test(ub)) fail('I14', 'ufo_blaster.html', 'must load ufo-plus.js');

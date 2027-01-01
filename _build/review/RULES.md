@@ -295,6 +295,14 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
   a row (3, 5, 7, 10); a wrong answer restarts the count but never takes away gas or beans. First-Person Pooter uses the same five rooms as
   the cartoon Squeaky Cheeks. The round is logged when a room is cleared. Built by `_build/squeaky_cartoon.py`; never edited by hand.
   Check: `check_rules.js` I19.
+- **I20 (Jan 1, 2027, Zach: "give the Arcade a Glow Up ... the games to remain the same, simply polish the graphics").** Arcade page: the site's own look
+  (navy, gold, white cards, Source Serif), a real picture of each game (`grade8/arcade-pics/NAME.webp`), one short line per card, Fluency Games first, then
+  Unit Games in unit order, then All Units. No featured game and no filter buttons (he said no). NEW badges only through `data-new` (they go away after 14 days).
+  Nitro Numbers, Integer Knockout and UFO Blaster are drawn in 3D (`lib-three.min.js`, `look3d.js`, `nitro-rides.js`, `nitro-3d.js`, `knockout-3d.js`,
+  `ufo-3d.js`). Those files only draw: questions, checking, scoring and logging stay in the game pages. Each game must still run without WebGL (`?flat=1`).
+  Nitro stunt stretches (ramps, obstacles, coins) never show during a question and never change right/wrong, stars, accuracy or streak. No ships or
+  characters from movies or shows.
+  Check: `check_rules.js` I20.
 - **I14 (Dec 17, 2026, Zach: "incorporate Systems of Equations into the UFO Blaster game as a higher level" and "upgrade the graphics").**
   `grade8/ufo-plus.js` adds Sector 2: Crossfire (6 levels): two squadrons on two lines, then "how many times do the paths cross?" (tap)
   and the crossing point as two NUMBER boxes, every wrong answer names the mistake, 3 tries then the point is shown and checked.
