@@ -101,7 +101,8 @@ for blk in g.split('<div class="vcard" ')[1:]:
 
 # a few hand entries students search for
 for t, d, p, tag in [('Website tour video', '2 minutes with Digit: how the site works.', 'index.html#video-tour', 'Video'),
-                     ('Student folder & tracker video', 'What is in your folder and how to raise a score.', 'grade8/grading.html#video-trackers', 'Video'),
+                     ('Student folder & tracker video', 'What is in your folder and how to raise a score.', 'grade8/index.html#video-trackers', 'Video'),
+                     ('Open my folder', 'Your scores, your tracker and your self-assessments in Google Drive. Tap the folder with your name.', 'grade8/index.html#my-folder', 'Progress'),
                      ('Chill Math Music', 'Focus music for work time.', 'grade8/drift.html', 'Break'),
                      ('Desmos Graphing Calculator', 'Use only when the problem says Calculator OK.', 'https://www.desmos.com/calculator', 'Calculator'),
                      ('Desmos Scientific Calculator', 'Use only when the problem says Calculator OK.', 'https://www.desmos.com/scientific', 'Calculator')]:

@@ -4,8 +4,8 @@ const { chromium } = require('playwright'), path = require('path'), B = process.
 const J = [
   ['home', 1100, 'index.html', { course: '.course-card.g8', facts: '#math-line .ml-bar' }],
   ['g8', 1900, 'grade8/index.html', { doors: '#this-unit,.doors', units: '#learn .units-grid' }, p => p.click('[data-door="learn"]').then(() => p.evaluate(() => scrollTo(0, 0)))],
-  ['nav', 800, 'grade8/index.html', {}, p => p.click('#side-nav .rail [data-open="le"]')],
-  ['settings', 800, 'grade8/index.html', { gear: '#side-nav .rail .set', panel: '.ss-panel,#site-settings [role=dialog]' }, p => p.click('#side-nav .rail .set')],
+  ['nav', 800, 'grade8/index.html', {}, p => p.click('#side-nav .sec[data-id="le"] .sh')],
+  ['settings', 800, 'grade8/index.html', { gear: '#side-nav .set2', panel: '.ss-panel,#site-settings [role=dialog]' }, p => p.click('#side-nav .set2')],
   ['unit', 1400, 'grade8/unit3.html', { goals: '.unit-goals' }],
   ['notes', 1100, 'grade8/unit3-notes.html', { bar: '.nf-top' }],
   ['practice', 900, 'grade8/unit3-practice-1.html', { row: '#s0p1 .pr-row', fb: '#s0p1 .pr-fb' }, async p => { await p.fill('#s0p1 input', '7'); await p.click('#s0p1 .pr-btn'); }],

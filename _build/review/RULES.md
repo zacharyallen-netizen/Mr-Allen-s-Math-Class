@@ -349,7 +349,7 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 ## S. New year look and side bar (Jan 1, 2027)
 - **S1 (Zach: one tab for each part of the site).** Side bar tabs, in order: My Progress (first, Zach, same day), Units & Materials (units, Graphing Practice under Unit 6, Vocabulary,
   Vocab Flashcards & Blitz, Anchor Charts, Formula Sheet, Interactive Tools, Materials Index last), Skill Builders, Math Fluency, Additional Practice
-  and Review (Welcome Back + Winter Break), NC Check-Ins & EOG, Math in Science, Financial Literacy, then Arcade, Music & Reset Room,
+  and Review (Welcome Back + Winter Break), NC Check-Ins & EOG, Math in Science, Financial Literacy, Grading & Standards, Durable Skills, then Arcade, Music & Reset Room,
   Math 1, Calculators, Class Info as before. This replaces "four groups" in K1 and the Learn group in L2(b). The 8th Grade home has nine doors with the
   same names. Every tab must fit on a 1366 x 650 screen without scrolling. Check: `check_rules.js` K1, K3, L2.
 - **S2 (Zach: the math facts page "is a little buried").** A thin scrolling line with math history and fun facts on the MAIN pages only (not notes,
@@ -362,3 +362,8 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **R1 (Zach: "remove the student names from the public pages").** The Arcade High Scores and the Top Students line show initials only ("J. M.").
   The page makes the initials itself, whatever the script sends, and ArcadeLog.gs sends only initials. This public repo never says which group of
   students a page or version was made for. Check: `check_rules.js` R1.
+- **S4 (Zach, Jan 1, 2027: My Progress must be easy to understand).** My Progress holds only three things: Ask Digit (what to work on next), Open my folder
+  (Google Drive), and the video about the folder and tracker. Grading & Standards and Durable Skills have their own side bar tabs and doors.
+- **S5 (Zach, Jan 1, 2027: one menu, not a side bar plus a pop-up).** On laptops (1200px and wider) the navy menu is always there; tap a tab and its links open
+  under it, one tab at a time, nothing pops up over the page. Phones and small windows keep a Menu button or the slim bar, and the games keep the slim bar; there the
+  same menu slides over the page, with the same names, order, icons and colors. Settings and Music are at the bottom.
