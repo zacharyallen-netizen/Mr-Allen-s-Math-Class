@@ -320,6 +320,12 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (!/math-keys\.js\?v=/.test(w) || !/SW_KEYS = 'always'/.test(w)) fail('J7', f, 'math-keys.js + SW_KEYS always');
   }
   if (!/SW_KEYS === 'always'/.test(rd('grade8/step-work.js'))) fail('J7', 'grade8/step-work.js', 'SW_KEYS = always keeps the workspace keys on screen');
+  /* J8 (Jan 1, 2027): Welcome Back Review */
+  { const w = rd('grade8/welcome-back.js'), h = rd('grade8/welcome-back-review.html'), P = JSON.parse((rd('grade8/welcome-back-bonus.html').match(/window\.PRACTICE = (\{.*\});<\/script>/) || [])[1] || '{}');
+    const qs = (w.match(/\{ k: 'q',.*/g) || []); if (qs.length !== 13 || qs.some(q => !/hint: '/.test(q) || !/why: /.test(q))) fail('J8', 'grade8/welcome-back.js', '13 questions, each with a hint and its steps');
+    if (!/not graded/.test(w) || !/Mr\. Allen will see/.test(w) || !/winter-break-review\.html/.test(w) || !/winter-break-review-v2\.html/.test(w) || !/welcome-back-bonus\.html/.test(w)) fail('J8', 'grade8/welcome-back.js', 'break questions say who sees them and are not graded; the end links both Winter Break pages and the bonus');
+    if (!/score-send\.js/.test(h) || !/Welcome Back Review also asks/.test(rd('privacy.html'))) fail('J8', 'grade8/welcome-back-review.html', 'Send my work + the privacy page line');
+    if (!P.data || P.data.secs.length !== 7 || P.data.secs.some(s => !s.hint || s.probs.length !== 3 || (/8\.G\.5/.test(s.std) && s.probs.some(p => !p.fig)))) fail('J8', 'grade8/welcome-back-bonus.html', '7 sections of 3, hints, a picture on every angle problem'); }
   /* L1 (Dec 9, 2026): the ownership notice on every page: copyright.js is loaded by site-bar.js and brand.js, links to terms.html, and stays off paper copies */
   {
     const c = rd('copyright.js');

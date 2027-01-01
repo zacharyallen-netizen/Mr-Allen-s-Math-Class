@@ -48,9 +48,10 @@
     { id: 'pr', icon: 'puzzle', label: 'Practice', title: 'Practice & Review', desc: 'Stuck on a skill, or getting ready for a test? Short lessons, flashcards and test practice.',
       links: [X('Skill Builders', 'grade8/skill-builders.html', 'short lessons and videos'), X('Vocab Flashcards & Blitz', 'grade8/vocab-flashcards.html', 'learn the words, then race the Blitz'),
         X('Fluency Lab', 'grade8/Fluency-Lab-Package/fluency-lab/index.html', 'math facts to automatic'), X('Graphing Practice', 'grade8/graphing.html'),
+        X('Welcome Back Review', 'grade8/welcome-back-review.html', 'start here after the break'), X('Welcome Back Bonus Review', 'grade8/welcome-back-bonus.html'),
         X('Winter Break Review', 'grade8/winter-break-review.html'), X('Winter Break Review — Version 2', 'grade8/winter-break-review-v2.html'),
         X('NC Check-Ins / Benchmarks', 'grade8/benchmarks.html', 'state practice tests'), X('EOG Prep', 'grade8/8th_grade_eog_hub.html', 'the end-of-year state test')],
-      sec: ['grade8/skill', 'grade8/vocab-flash', 'grade8/Fluency-Lab', 'grade8/graphing', 'grade8/winter', 'grade8/benchmark', 'grade8/checkin', 'grade8/8th_grade_eog', 'grade8/eog', 'grade8/q1_benchmark'] },
+      sec: ['grade8/skill', 'grade8/vocab-flash', 'grade8/Fluency-Lab', 'grade8/graphing', 'grade8/winter', 'grade8/welcome-back', 'grade8/benchmark', 'grade8/checkin', 'grade8/8th_grade_eog', 'grade8/eog', 'grade8/q1_benchmark'] },
     { id: 'gr', icon: 'star', label: 'Progress', title: 'My Progress', desc: 'How grades work: the 1–5 scale, your Standards and Targets Tracker, the I Can targets, and how to raise a score.',
       links: [{ t: 'Ask Digit', dg: 1 }, X('Grading & Standards', 'grade8/grading.html'), X('Video: your folder and your tracker', 'grade8/grading.html#video-trackers', '2 minutes with Digit'),
         X('Durable Skills', 'grade8/durable-skills.html', 'good work habits')], sec: ['grade8/grading', 'grade8/targets/', 'grade8/durable'] },
@@ -157,7 +158,7 @@
   var sIn = sr.querySelector('.srch input'), sRes = sr.querySelector('.res'), IDX = null, waiting = false;
   function loadIdx(cb) {
     if (IDX) return cb(); if (window.SITE_SEARCH) { IDX = window.SITE_SEARCH; return cb(); }
-    if (waiting) return; waiting = true; var sc2 = document.createElement('script'); sc2.src = root + 'search-index.js?v=' + (window.__SNV || '20261216a');
+    if (waiting) return; waiting = true; var sc2 = document.createElement('script'); sc2.src = root + 'search-index.js?v=' + (window.__SNV || '20270101a');
     sc2.onload = function () { IDX = window.SITE_SEARCH || []; waiting = false; cb(); }; document.head.appendChild(sc2);
   }
   function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9√π ]+/g, ' '); }

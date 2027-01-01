@@ -142,6 +142,11 @@ J7. Winter Break Review notation + pictures (Nov 23, 2026, Zach: "buttons for no
     every device (window.SW_KEYS = 'always'), the exponent "Find the value" problems have a workspace that fills the box with the
     VALUE, and every angle problem has a to-scale picture (_build/winter_review/figs.py; no right-angle mark or measure on an
     unknown). The paper copies drop the key rows.
+J8. (Jan 1, 2027, Zach: a fun, interactive back-to-school review, one problem at a time, 25 minutes or less, with a "how was your break" questionnaire
+  and another review for students who finished the Winter Break Review). `welcome-back-review.html` shows one screen at a time; every question has a hint
+  and a note on every wrong choice; the 7 stops cover the 7 Winter Break skills. The break questions are taps only, can be skipped, are never graded, tell the
+  student that Mr. Allen sees them, and are sent in their own row. The last screen links both Winter Break pages and the bonus. Angle pictures are to scale.
+  Check: `check_rules.js` J8; play-through: `_build/welcome_back/test.js`.
 
 ## L. Ownership
 L1. Copyright notice (Dec 9, 2026, Zach: "copyright my entire website"): every page ends with "© 2026 Zach Allen · Mr. Allen's Math
