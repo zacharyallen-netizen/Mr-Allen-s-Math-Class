@@ -339,6 +339,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (ids !== 'gr le sk fl pr ck ar gs ds ca sc fi ci' || /math1\//.test(L)) fail('S1', 'side-nav.js', 'tab order, and no Math 1 in the 8th Grade menu: ' + ids);
     if (!/if \(BARE\) return;/.test(sn) || !/rel === 'index\.html' \|\| rel === 'math1\/gate\.html'/.test(sn)) fail('S1', 'side-nav.js', 'no menu on the home page');
     const dr = (rd('grade8/index.html').match(/class="door d-\w+/g) || []).map(x => x.slice(14)).join(' '); if (dr !== 'progress learn skill fluency practice check break grade durable sci fin') fail('S1', 'grade8/index.html', 'doors follow the menu order: ' + dr); }
+  if (!/id="math-motion"/.test(rd('index.html')) || !/home-motion\.js/.test(rd('index.html')) || !/prefers-reduced-motion/.test(rd('home-motion.js')) || !/Pause/.test(rd('home-motion.js'))) fail('S6', 'index.html', 'the moving math picture, with Pause and reduced motion');
   if (/Quick Links|Math Connections/.test(rd('index.html')) || !/math-facts\.html/.test(rd('math-line.js') + rd('side-nav.js'))) fail('S6', 'index.html', 'no Quick Links list (the menu has those pages); math facts stay reachable');
   /* S3 (Jan 1, 2027): Look A title panels, site colors only */
   { const css = rd('site.css'), look = css.slice(css.indexOf('Look A: Sleek')), dir = path.join(ROOT, 'images', 'hero'), ok = ['#FFC107', '#7DB4FF', '#FFFFFF', '#3156B8', '#14203F'];
