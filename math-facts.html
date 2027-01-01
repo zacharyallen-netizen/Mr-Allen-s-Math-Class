@@ -939,6 +939,14 @@ const H = renderToday(NOW);
 renderMonths(NOW, H);
 renderFilters();
 renderFact();
+/* math-facts.html#fact-12 opens that fact (the math facts line, math-line.js, links here) */
+function fromHash(jump){
+  const m = /^#fact-(\d+)$/.exec(location.hash), i = m ? Number(m[1]) - 1 : -1;
+  if (!FACTS[i]) return;
+  setFilter("all"); state.pos = i; renderFact();
+  if (jump) $("fact").scrollIntoView({block: "center"});
+}
+fromHash(true); window.addEventListener("load", () => fromHash(true)); window.addEventListener("hashchange", () => fromHash(true));
 
 /* for automated checks only */
 window.__mf = { HISTORY, FACTS, historyFor, parseValue, parsePair, birthdayChance, factorialBig, state };

@@ -141,3 +141,30 @@ td{border:1px solid var(--line);padding:9px 12px;font-size:15px}
   .units-grid{grid-template-columns:1fr}
 }
 @media print{.site-footer,.topic-nav,.back-link{display:none!important}}
+
+/* ==========================================================================
+   New year polish (Jan 1, 2027, Zach: "a modest general glow-up ... nothing structural or design related, just aesthetics").
+   Same layout, colors and fonts: softer background, rounder cards with depth, clearer hover, smoother motion.
+   ========================================================================== */
+:root{--radius:14px;--lift:0 1px 2px rgba(30,45,79,.05),0 6px 18px rgba(30,45,79,.07);--lift-2:0 2px 4px rgba(30,45,79,.06),0 16px 34px rgba(30,45,79,.15)}
+/* no background on html: the home and unit pages put their art behind the page (z-index -1) */
+body{background:linear-gradient(180deg,#E6EDF9 0,rgba(247,247,244,0) 360px) no-repeat,var(--bg)}
+.hero h1,.home-header h1,.page-hdr h1{letter-spacing:-.018em}
+.unit-card,.course-card,.card-link,.section,.doc-card{box-shadow:var(--lift);transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s,border-color .2s}
+.unit-card::before,.course-card::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#FFC107,#E0A800);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+.unit-card:hover,.course-card:hover,.card-link:hover,.doc-card:hover{transform:translateY(-3px);box-shadow:var(--lift-2);border-color:#D9C581}
+.unit-card:hover::before,.course-card:hover::before,.unit-card:focus-visible::before,.course-card:focus-visible::before{transform:none}
+.unit-num{display:inline-block;background:#FFF3C4;border-radius:999px;padding:5px 10px;font-size:12px}
+.feature-card{transition:background .15s,box-shadow .15s}
+.feature-card:hover{background:#FFFCF0;box-shadow:inset 4px 0 0 var(--gold),0 6px 18px rgba(30,45,79,.10)}
+.feature-card::after{transition:transform .18s,border-color .18s}.feature-card:hover::after{transform:translateX(4px) rotate(45deg);border-color:var(--gold-text)}
+.topic-nav{border-radius:12px;box-shadow:var(--lift)}.topic-nav a{transition:background .15s,color .15s}
+.plink{border-radius:999px;padding:9px 14px;transition:background .15s,border-color .15s}.plink:hover{background:#FFF6D6;border-color:var(--gold-line)}
+.course-cta{transition:gap .18s}.course-card:hover .course-cta{gap:13px}
+::selection{background:#FFE08A;color:#1E2D4F}
+@media screen and (prefers-reduced-motion:no-preference){
+  .page-wrap>.hero,.page-wrap>.page-hdr,.page-wrap>.home-header{animation:ny-in .45s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes ny-in{from{opacity:0;transform:translateY(8px)}}
+}
+@media (prefers-reduced-motion:reduce){.unit-card,.course-card,.card-link,.doc-card,.unit-card::before,.course-card::before,.feature-card::after{transition:none}}
+@media print{.unit-card,.course-card,.section,.doc-card{box-shadow:none}}

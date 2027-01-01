@@ -92,13 +92,16 @@
   // Nov 17, 2026: Top Students ticker on the 8th grade hub pages (ticker.js decides where it shows)
   try { var tk = document.createElement("script"); tk.src = root + "ticker.js?v=20261222a"; document.head.appendChild(tk); } catch (e) {}
 
+  // Jan 1, 2027: the math facts line on the main pages (math-line.js decides where it shows)
+  try { var ml = document.createElement("script"); ml.src = root + "math-line.js?v=20270102a"; document.head.appendChild(ml); } catch (e) {}
+
   // Nov 13, 2026 (Zach: "lets try that as the menu for everyone"): the side menu (side-nav.js) is the menu on every page.
   // ?nav=top brings the old top bar back on that browser only (for checking); ?nav=side undoes it.
   try {
     var nv = (/[?&]nav=(side|top)\b/.exec(location.search) || [])[1];
     if (nv) localStorage.setItem("nav-style", nv);
     if (localStorage.getItem("nav-style") !== "top") {
-      var sn = document.createElement("script"); sn.src = root + "side-nav.js?v=20270101a"; document.head.appendChild(sn); return;
+      var sn = document.createElement("script"); sn.src = root + "side-nav.js?v=20270102a"; document.head.appendChild(sn); return;
     }
   } catch (e) {}
   var host = document.createElement("div");

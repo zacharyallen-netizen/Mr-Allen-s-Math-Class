@@ -267,7 +267,7 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (!/fx-print/.test(fx) || /'Printables ▾'/.test(fx)) fail('K1', 'student-fx.js', 'PDF / answer key buttons in a Print it bar at the TOP, not folded at the bottom');
     for (const id of ['today', 'learn', 'practice-review', 'my-progress', 'take-a-break']) if (!new RegExp('id="' + id + '"').test(home)) fail('K1', 'grade8/index.html', 'Start here today + the four groups (' + id + ')');
     if (!/site-config\.js/.test(home) || !/thisUnit:\s*\d/.test(cfg)) fail('K1', 'site-config.js', 'thisUnit drives the This unit button');
-    for (const t of ["title: 'Learn'", "title: 'Practice & Review'", "title: 'My Progress'", "title: 'Arcade, Music & Reset Room'", 'class="srch"']) if (sn.indexOf(t) < 0) fail('K1', 'side-nav.js', 'same four groups + search (' + t + ')');
+    for (const t of ["title: 'Units & Materials'", "title: 'Skill Builders'", "title: 'Math Fluency'", "title: 'Additional Practice and Review'", "title: 'NC Check-Ins & EOG'", "title: 'Math in Science'", "title: 'Math in Financial Literacy'", "title: 'My Progress'", "title: 'Arcade, Music & Reset Room'", 'class="srch"']) if (sn.indexOf(t) < 0) fail('K1', 'side-nav.js', 'one tab for each part of the site + search (' + t + ')');
     { const dg = rd('_build/student_work/Digit.gs'), sw = rd('_build/student_work/StudentWork.gs');
       if (!/getActiveUser\(\)/.test(dg) || !/teacher = owner && email === owner/.test(dg) || !/if \(teacher\) \{\s*if \(!p\.student\)/.test(dg)) fail('K2', 'Digit.gs', 'student only from the signed-in account; &student= only for the owner');
       if (!/digitEsc_/.test(dg) || /appendRow|setValue|insertSheet/.test(dg)) fail('K2', 'Digit.gs', 'escape sheet values; never write');
@@ -282,8 +282,8 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
       // (the In this unit row was removed Dec 11, 2026: rule N1)
       if (/section-label"[^>]*>Games[\s\S]*section-label"[^>]*>Games/.test(u)) fail('L2', 'grade8/unit' + n + '.html', 'two Games & Extras sections');
     }
-    { const li = sn.indexOf("X('Materials Index'"), fl = sn.indexOf("X('Math in Financial Literacy'");   // L2(b)
-      if (li < 0 || fl < 0 || li < fl) fail('L2', 'side-nav.js', 'Learn: Materials Index must be the last link, after Math in Financial Literacy');
+    { const li = sn.indexOf("X('Materials Index'"), fl = sn.indexOf("{ id: 'sk'"), le = sn.slice(sn.indexOf("{ id: 'le'"), fl);   // L2(b), Jan 1, 2027: last link of Units & Materials
+      if (li < 0 || fl < 0 || li > fl || /X\(/.test(sn.slice(li + 2, fl)) || /math-science|math-finlit/.test(le) || !/vocab-flashcards/.test(le) || !/'Unit 6'\) a\.push\(X\('Graphing Practice'/.test(le)) fail('L2', 'side-nav.js', 'Units & Materials: Materials Index last; Vocab Flashcards here; Graphing Practice under Unit 6; no Science or Financial Literacy');
       const hm = home.indexOf('href="materials_index.html"'), hf = home.indexOf('href="math-finlit/index.html"');
       if (hm < hf) fail('L2', 'grade8/index.html', 'Materials Index card after Math in Financial Literacy');
       const eog = rd('grade8/8th_grade_eog_hub.html');   // L2(c)
@@ -294,8 +294,8 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (!/window\.SITE_SEARCH = /.test(si) || si.indexOf('vocab-flashcards.html') < 0) fail('K1', 'search-index.js', 'rebuild with python3 _build/search_index.py');
     const homeLinks = (home.match(/href="([^"#]+)/g) || []).map(h => h.slice(6)); for (const h of ['anchor_charts.html', 'vocab-flashcards.html', 'skill-builders.html', 'arcade.html', 'reset-room.html', 'grading.html', 'benchmarks.html', '8th_grade_eog_hub.html', 'materials_index.html', 'winter-break-review-v2.html']) if (homeLinks.indexOf(h) < 0) fail('K1', 'grade8/index.html', 'missing card ' + h); }
   { const home = rd('grade8/index.html');   /* K3: doors + unit paths + Quick Checks */
-    if ((home.match(/class="door [^"]*" href="#[^"]+" data-door=/g) || []).length !== 4 || !/id="this-unit"/.test(home) || /class="jump"/.test(home)) fail('K3', 'grade8/index.html', 'gold This unit bar + four picture doors, no jump chips');
-    for (const id of ['learn', 'practice-review', 'my-progress', 'take-a-break']) if (!new RegExp('<section class="door-panel" id="' + id + '"').test(home)) fail('K3', 'grade8/index.html', 'door panel ' + id);
+    if ((home.match(/class="door [^"]*" href="#[^"]+" data-door=/g) || []).length !== 5 || (home.match(/<a class="door /g) || []).length !== 9 || !/id="this-unit"/.test(home) || /class="jump"/.test(home)) fail('K3', 'grade8/index.html', 'gold This unit bar + nine picture doors (same groups as the side bar; 5 open a group, 4 go to a page), no jump chips');
+    for (const id of ['learn', 'practice-review', 'check-ins', 'my-progress', 'take-a-break']) if (!new RegExp('<section class="door-panel" id="' + id + '"').test(home)) fail('K3', 'grade8/index.html', 'door panel ' + id);
     for (let n = 1; n <= 9; n++) { const u = rd('grade8/unit' + n + '.html');
       // (the In this unit row was removed Dec 11, 2026: rule N1)
       if (/-screener\.html/.test(u)) fail('K3', 'grade8/unit' + n + '.html', 'Quick Checks were removed (Nov 19, 2026); keep them off unless Zach asks');
@@ -326,6 +326,10 @@ const fail = (rule, where, what) => fails.push(`${rule}  ${where}: ${what}`);
     if (!/not graded/.test(w) || !/Mr\. Allen will see/.test(w) || !/winter-break-review\.html/.test(w) || !/winter-break-review-v2\.html/.test(w) || !/welcome-back-bonus\.html/.test(w)) fail('J8', 'grade8/welcome-back.js', 'break questions say who sees them and are not graded; the end links both Winter Break pages and the bonus');
     if (!/score-send\.js/.test(h) || !/Welcome Back Review also asks/.test(rd('privacy.html'))) fail('J8', 'grade8/welcome-back-review.html', 'Send my work + the privacy page line');
     if (!P.data || P.data.secs.length !== 7 || P.data.secs.some(s => !s.hint || s.probs.length !== 3 || (/8\.G\.5/.test(s.std) && s.probs.some(p => !p.fig)))) fail('J8', 'grade8/welcome-back-bonus.html', '7 sections of 3, hints, a picture on every angle problem'); }
+  /* K5 (Jan 1, 2027): math facts line on the main pages, built from math-facts.html */
+  { const ml = rd('math-line.js'), md = rd('math-line-data.js'), mf = rd('math-facts.html');
+    if (!/math-line\.js\?v=/.test(rd('site-bar.js')) || !/class="ml-x"/.test(ml) || !/class="ml-tab"/.test(ml) || !/prefers-reduced-motion/.test(ml) || /pretest|notes/.test((ml.match(/var SHOW = .*/) || [''])[0])) fail('K5', 'math-line.js', 'loaded by site-bar.js, can be folded, no motion for reduced motion, main pages only');
+    const D = JSON.parse((md.match(/MATH_LINE = (\{.*\});/) || [])[1] || '{}'); if (!D.facts || D.facts.length < 30 || D.hist.length !== (mf.match(/\{m:\s*\d+,\s*d:/g) || []).length || !/#fact-/.test(mf)) fail('K5', 'math-line-data.js', 'out of date (node _build/math_line/make.js)'); }
   /* L1 (Dec 9, 2026): the ownership notice on every page: copyright.js is loaded by site-bar.js and brand.js, links to terms.html, and stays off paper copies */
   {
     const c = rd('copyright.js');
