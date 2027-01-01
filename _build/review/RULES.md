@@ -368,4 +368,4 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **S5 (Zach, Jan 1, 2027: one menu, not a side bar plus a pop-up).** On laptops (1200px and wider) the navy menu is always there; tap a tab and its links open
   under it, one tab at a time, nothing pops up over the page. Phones and small windows keep a Menu button or the slim bar, and the games keep the slim bar; there the
   same menu slides over the page, with the same names, order, icons and colors. Settings and Music are at the bottom.
-- **S6 (Zach, Jan 1, 2027).** The home page has no Quick Links and no Math Connections (the menus have those pages): the two course cards, the tour video, a Settings button and the moving math picture (`home-motion.js`; Zach said yes the same day): Pause button, still pictures for reduced motion, stops off-screen.
+- **S6 (Zach, Jan 1, 2027).** The home page has no Quick Links and no Math Connections (the menus have those pages): the two course cards, the tour video, a Settings button and the moving math picture (`home-motion.js`; Zach said yes the same day): Pause button; reduced motion = a still picture with a Play button; stops off-screen.

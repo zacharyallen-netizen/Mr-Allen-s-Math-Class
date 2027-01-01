@@ -84,8 +84,8 @@
   function size() { var r = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * r; cv.height = h * r; c.setTransform(r, 0, 0, r, 0, 0); draw(); }
   function draw() { if (!w) return; c.clearRect(0, 0, w, h); A0 = still ? 1 : Math.min(cl(t / .5), cl((LEN - t) / .5)); c.globalAlpha = A0; SC[cur][0](t); c.globalAlpha = 1; }
   function tick(ts) { var dt = Math.min(.05, (ts - last) / 1000); last = ts; if (on && seen && !document.hidden) { t += dt; if (t >= LEN) go((cur + 1) % SC.length); else draw(); } requestAnimationFrame(tick); }
-  pb.onclick = function () { on = !on; pb.textContent = on ? 'Pause' : 'Play'; }; if (still) pb.hidden = true;
-  if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(cv);
+  pb.onclick = function () { if (still) { still = false; go(cur); } on = !on; pb.textContent = on ? 'Pause' : 'Play'; }; if (still) pb.textContent = 'Play';   // device asks for less motion: still picture until the student taps Play
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(cv);
   addEventListener('resize', size); go(0); size(); if (still) { t = LEN - .7; draw(); } requestAnimationFrame(tick);
   if (/[?&]debug/.test(location.search)) window.__MM = { go: go, set: function (i, s) { on = false; go(i); t = s; draw(); }, n: SC.length };
 })();
