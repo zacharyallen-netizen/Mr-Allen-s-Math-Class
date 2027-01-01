@@ -367,3 +367,4 @@ M2. Target review (Zach approved Dec 11, 2026; project doc "Target review vs NCD
 - **S5 (Zach, Jan 1, 2027: one menu, not a side bar plus a pop-up).** On laptops (1200px and wider) the navy menu is always there; tap a tab and its links open
   under it, one tab at a time, nothing pops up over the page. Phones and small windows keep a Menu button or the slim bar, and the games keep the slim bar; there the
   same menu slides over the page, with the same names, order, icons and colors. Settings and Music are at the bottom.
+- **S6 (Zach, Jan 1, 2027).** The home page has no Quick Links list; the menu already has those pages. The two course cards, the tour video and Math Connections stay.
